@@ -9,10 +9,10 @@
         content="مواقيت قطارات SNTF في الجزائر: ابحث عن رحلة بين محطتين، وتابع مواعيد المغادرة والوصول حسب المحطة والاتجاه، واستكشف خريطة محطات القطارات والجداول المجدولة.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <script>
-      // روابط اختيار المحطة للاستخدام داخل التطبيق فقط؛ لا تُفهرس كصفحات مستقلة.
-      if (new URLSearchParams(location.search).has('station')) {
-        document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex,follow');
-      }
+        // روابط اختيار المحطة للاستخدام داخل التطبيق فقط؛ لا تُفهرس كصفحات مستقلة.
+        if (new URLSearchParams(location.search).has('station')) {
+            document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex,follow');
+        }
     </script>
     <link rel="icon" href="../assets/images/icon.png">
     <link rel="canonical" href="https://imadtbn.github.io/dz_portal/sectors/sntf-trains.html">
@@ -26,10 +26,13 @@
     <meta property="og:image" content="https://imadtbn.github.io/dz_portal/assets/images/sntf.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="مواقيت قطارات SNTF 2026 | البحث عن رحلة ومحطات القطارات">
-    <meta name="twitter:description" content="ابحث عن رحلة قطار بين محطتين، واعرض المغادرات والوصول وخريطة محطات SNTF في الجزائر.">
+    <meta name="twitter:description"
+        content="ابحث عن رحلة قطار بين محطتين، واعرض المغادرات والوصول وخريطة محطات SNTF في الجزائر.">
     <link rel="stylesheet" href="../assets/css/sntf-trains.css?v=20261018-mobile-overflow-fix">
 
     <link rel="stylesheet" href="../assets/css/style-main.css">
+    <link rel="stylesheet" href="../assets/css/Internal-Linking.css">
+    <link rel="stylesheet" href="../assets/css/style-sector.css">
 
 
     <script type="application/ld+json">
@@ -328,7 +331,7 @@
     <!-- DZ Share: responsive page sharing -->
     <link rel="stylesheet" href="../assets/css/dz-share.css">
     <script defer src="../assets/js/dz-share.js"></script>
-  <link rel="stylesheet" href="../assets/css/sntf-chrome.css?v=20261013">
+    <link rel="stylesheet" href="../assets/css/sntf-chrome.css?v=20261013">
 </head>
 
 <body>
@@ -440,7 +443,8 @@
                     <label>بعد الساعة<input id="journey-after" type="time" value="00:00" required></label>
                     <button id="journey-submit" type="submit" class="button" disabled>ابحث عن القطارات</button>
                 </form>
-                <p class="minor">تظهر الرحلات المباشرة ذات وقت مغادرة منشور، ويُوضّح وقت الوصول عندما لا يكون منشورًا. التبديل في المحطة نفسها
+                <p class="minor">تظهر الرحلات المباشرة ذات وقت مغادرة منشور، ويُوضّح وقت الوصول عندما لا يكون منشورًا.
+                    التبديل في المحطة نفسها
                     بمهلة 30 إلى 180 دقيقة بين القطارين.</p>
                 <p id="journey-reminder-status" class="minor" role="status"></p>
                 <div id="journey-results" aria-live="polite">
@@ -597,47 +601,60 @@
                 data-ad-slot="3143411927" data-ad-format="auto" data-full-width-responsive="true"></ins>
         </div>
 
-    <section id="related-services" class="section-card related-services-wrapper"
-                aria-label="خدمات إدارية ورقمية ذات صلة">
-                <div class="section-header-card">
-                    <h3 class="section-title">
-                        <i class="fas fa-link"></i> خدمات قد تحتاجها أيضاً
-                    </h3>
-                </div>
-                <div class="services-grid">
-                    <a href="poste.html" class="service-item" title="بريد الجزائر">
-                        <div class="service-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="service-info">
-                            <h4>بريد الجزائر</h4>
-                            <p>الخدمات البريدية والحسابات والدفع الإلكتروني عن بعد</p>
-                        </div>
-                        <i class="fas fa-chevron-left service-arrow"></i>
-                    </a>
-                    <a href="education.html" class="service-item" title="student-dz">
-                        <div class="service-icon">
-                            <i class="fas fa-circle-question" aria-hidden="true"></i>
-                        </div>
-                        <div class="service-info">
-                            <h4>مساعد الطالب</h4>
-                            <p>كل ما يحتاجه الطالب الجزائري في مكان واحد</p>
-                        </div>
-                        <i class="fas fa-chevron-left service-arrow"></i>
-                    </a>
-                    <a href="../pages/tools/index.html" class="service-item" title="Tools">
-                        <div class="service-icon">
-                            <i class="fas fa-tools"></i>
-                        </div>
-                        <div class="service-info">
-                            <h4>Tools-DZ</h4>
-                            <p>كل الأدوات التي تحتاجها في مكان واحد</p>
-                        </div>
-                        <i class="fas fa-chevron-left service-arrow"></i>
-                    </a>
-                </div>
-            </section>
-</main>
+        <section id="related-services" class="section-card related-services-wrapper"
+            aria-label="خدمات إدارية ورقمية ذات صلة">
+            <div class="section-header-card">
+                <h3 class="section-title">
+                    <i class="fas fa-link"></i> خدمات قد تحتاجها أيضاً
+                </h3>
+            </div>
+            <div class="services-grid">
+                <a href="poste.html" class="service-item" title="بريد الجزائر">
+                    <div class="service-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="service-info">
+                        <h4>بريد الجزائر</h4>
+                        <p>الخدمات البريدية والحسابات والدفع الإلكتروني عن بعد</p>
+                    </div>
+                    <i class="fas fa-chevron-left service-arrow"></i>
+                </a>
+                <a href="https://imadtbn.github.io/weather-today/?city=gps-location" class="service-item"
+                    title="Weather Today | الطقس اليوم">
+                    <div class="service-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="service-info">
+                        <h4>Weather Today | الطقس اليوم</h4>
+                        <p>تابع حالة الطقس حولك، أينما كنت.</p>
+                    </div>
+                    <i class="fas fa-chevron-left service-arrow"></i>
+                </a>
+
+                <a href="../pages/tools/index.html" class="service-item" title="Tools">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="service-info">
+                        <h4>Tools-DZ</h4>
+                        <p>كل الأدوات التي تحتاجها في مكان واحد</p>
+                    </div>
+                    <i class="fas fa-chevron-left service-arrow"></i>
+                </a>
+
+                <a href="https://imadtbn.github.io/quran-mp3/" class="service-item" title="القرآن الكريم">
+                    <div class="service-icon">
+                        <i class="fas fa-quran"></i>
+                    </div>
+                    <div class="service-info">
+                        <h4>القرآن الكريم</h4>
+                        <p>القرآن الكريم متوفر على الإنترنت</p>
+                    </div>
+                    <i class="fas fa-chevron-left service-arrow"></i>
+                </a>
+            </div>
+        </section>
+    </main>
 
     <footer class="site-foot">
         <div class="shell"><span>خدمة معلوماتية ضمن البوابة الجزائرية، وليست موقعًا رسميًا لـ SNTF.</span><a
