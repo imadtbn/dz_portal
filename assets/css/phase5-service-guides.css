@@ -37,3 +37,19 @@
  .phase5-guide .p5-link{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.phase5-guide *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Tabioucom guide — same component system, finance-oriented accent */
+#tabioucom-guide{--p5-accent:#8a681f;--p5-soft:#fbf6e8;--p5-border:#eee2c4}
+#tabioucom-guide .p5-heading{color:#735515}
+#tabioucom-guide .p5-card{border-inline-start-color:#a78332}
+#tabioucom-guide .p5-card h4{color:#624d1d}
+#tabioucom-guide .p5-card h4 i{color:#92701f}
+#tabioucom-guide .p5-link{border-color:#e6d6ac;background:#fffaf0;color:#705519!important}
+#tabioucom-guide .p5-link:hover{background:#f7efd9;border-color:#a78332}
+@media(max-width:640px){
+ #tabioucom-guide{padding:15px}
+ #tabioucom-guide .p5-heading{align-items:flex-start}
+ #tabioucom-guide .p5-heading i{flex-basis:38px;width:38px;height:38px}
+ #tabioucom-guide .p5-card{min-width:0}
+ #tabioucom-guide .p5-card ol li{overflow-wrap:anywhere}
+}
