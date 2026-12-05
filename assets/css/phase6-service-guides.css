@@ -130,3 +130,13 @@
 #guide-campuce{--guide-accent:#6b4b8e;--guide-accent-dark:#493362;--guide-soft:#f5f0fa;--guide-border:#e5dced}
 
 #guide-madr{--guide-accent:#53713a;--guide-accent-dark:#354a25;--guide-soft:#f2f6ec;--guide-border:#dfe8d2}
+
+/* GSC batch 3: page-specific guide accents */
+
+#guide-mjustice{--guide-accent:#315b82;--guide-accent-dark:#203f5b;--guide-soft:#eef4f9;--guide-border:#d6e2ec}
+#guide-mesrs{--guide-accent:#28659a;--guide-accent-dark:#19476e;--guide-soft:#edf5fb;--guide-border:#d5e5f0}
+#guide-emahata{--guide-accent:#a65b1b;--guide-accent-dark:#744014;--guide-soft:#fbf2e9;--guide-border:#efdfcf}
+#guide-cnep{--guide-accent:#28658b;--guide-accent-dark:#19445f;--guide-soft:#eef5f9;--guide-border:#d7e5ed}
+#guide-bdl{--guide-accent:#255b75;--guide-accent-dark:#183d50;--guide-soft:#eef5f7;--guide-border:#d5e4e9}
+#guide-cpa{--guide-accent:#8a3b36;--guide-accent-dark:#612824;--guide-soft:#faf0ef;--guide-border:#ecd9d7}
+#guide-sonelgaz{--guide-accent:#a56a19;--guide-accent-dark:#704711;--guide-soft:#fbf6e9;--guide-border:#eee3c8}
