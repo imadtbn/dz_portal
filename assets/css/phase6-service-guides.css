@@ -1,0 +1,112 @@
+/* Guide-only styling for MDN, AADL and Djezzy sector pages.
+   Intentionally scoped to .service-guide; shared page layout is untouched. */
+.service-guide{
+  --guide-accent:#17613b;
+  --guide-accent-dark:#0d472a;
+  --guide-soft:#edf6ef;
+  --guide-border:#d6e6da;
+  direction:rtl;
+  min-width:0;
+  margin:1.25rem 0 1.75rem;
+  padding:clamp(1rem,2.5vw,1.6rem);
+  color:inherit;
+  background:#fff;
+  border:1px solid var(--guide-border);
+  border-radius:18px;
+  box-shadow:0 5px 20px rgba(20,55,35,.055);
+}
+#recruitment-guide{--guide-accent:#17613b;--guide-accent-dark:#0d472a;--guide-soft:#edf6ef;--guide-border:#d6e6da}
+#aadl3-guide{--guide-accent:#087b78;--guide-accent-dark:#075c5a;--guide-soft:#eaf7f6;--guide-border:#d2e9e7}
+#djezzy-guide{--guide-accent:#c62828;--guide-accent-dark:#8f1717;--guide-soft:#fff0f0;--guide-border:#f0d7d7}
+.service-guide *{box-sizing:border-box}
+.service-guide .guide-heading{margin-bottom:1.1rem}
+.service-guide .guide-kicker{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.35rem .75rem;border-radius:999px;
+  color:var(--guide-accent-dark);background:var(--guide-soft);
+  font-size:.85rem;font-weight:700
+}
+.service-guide h3{
+  margin:.7rem 0 .45rem;color:var(--guide-accent-dark);
+  font-size:clamp(1.15rem,2.3vw,1.45rem);line-height:1.55
+}
+.service-guide .guide-heading p{margin:0;line-height:1.9;color:#52615a}
+.service-guide .guide-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.85rem;margin:1rem 0
+}
+.service-guide .guide-card{
+  position:relative;min-width:0;padding:1rem;
+  background:#fff;border:1px solid var(--guide-border);
+  border-radius:14px;line-height:1.8
+}
+.service-guide .guide-step{
+  display:inline-grid;place-items:center;width:2rem;height:2rem;
+  margin-bottom:.5rem;border-radius:10px;
+  color:#fff;background:var(--guide-accent);font-weight:800;
+  font-size:.82rem;font-variant-numeric:tabular-nums
+}
+.service-guide .guide-card h4{
+  margin:.1rem 0 .4rem;color:var(--guide-accent-dark);
+  font-size:1rem;line-height:1.6
+}
+.service-guide .guide-card p{margin:0;color:#4b5751;line-height:1.85}
+.service-guide .guide-card ol{margin:.35rem 0 .65rem;padding-inline-start:1.25rem}
+.service-guide .guide-card li{margin:.25rem 0;padding-inline-start:.15rem}
+.service-guide .guide-timeline{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.8rem;margin:1rem 0;padding:0;list-style:none
+}
+.service-guide .guide-inline-link{
+  display:inline-flex;align-items:center;gap:.4rem;
+  margin-top:.6rem;color:var(--guide-accent-dark);
+  font-weight:700;text-decoration:underline;text-underline-offset:3px
+}
+.service-guide .guide-actions{
+  display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem
+}
+.service-guide .guide-action{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:44px;padding:.65rem .9rem;border:1px solid var(--guide-border);
+  border-radius:10px;background:#fff;color:var(--guide-accent-dark);
+  text-decoration:none;font-weight:700;line-height:1.5
+}
+.service-guide .guide-action-primary{
+  color:#fff;background:var(--guide-accent-dark);border-color:var(--guide-accent-dark)
+}
+.service-guide .guide-action:focus-visible,
+.service-guide .guide-inline-link:focus-visible{
+  outline:3px solid var(--guide-accent);outline-offset:3px
+}
+.service-guide .guide-note{
+  display:flex;align-items:flex-start;gap:.55rem;
+  margin:1rem 0 0;padding:.8rem .9rem;
+  border-radius:10px;background:var(--guide-soft);
+  color:var(--guide-accent-dark);line-height:1.8
+}
+.service-guide .guide-note i{margin-top:.35rem;flex:0 0 auto}
+.service-guide .guide-contact{
+  margin-top:1rem;padding:1rem;border:1px solid var(--guide-border);
+  border-radius:14px;background:var(--guide-soft)
+}
+.service-guide .guide-contact h4{margin:0 0 .8rem;color:var(--guide-accent-dark)}
+.service-guide .guide-contact-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem
+}
+.service-guide .guide-contact-grid>div{
+  display:flex;flex-direction:column;gap:.25rem;min-width:0;
+  padding:.75rem;border-radius:10px;background:#fff;text-align:center
+}
+.service-guide .guide-contact-grid strong{font-size:1.2rem;color:var(--guide-accent-dark)}
+.service-guide .guide-contact-grid span{font-size:.88rem;line-height:1.6}
+@media(max-width:680px){
+  .service-guide{margin:1rem 0;padding:.9rem;border-radius:14px}
+  .service-guide .guide-grid,.service-guide .guide-timeline{grid-template-columns:minmax(0,1fr);gap:.65rem}
+  .service-guide .guide-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .service-guide .guide-action{width:100%;text-align:center}
+  .service-guide .guide-contact-grid{grid-template-columns:minmax(0,1fr)}
+  .service-guide .guide-contact-grid>div{flex-direction:row;align-items:center;justify-content:space-between;text-align:right}
+}
+@media(prefers-reduced-motion:reduce){
+  .service-guide *{scroll-behavior:auto!important;transition:none!important}
+}
