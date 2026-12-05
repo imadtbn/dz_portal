@@ -1,6 +1,10 @@
 /* Guide-only styling for MDN, AADL and Djezzy sector pages.
    Intentionally scoped to .service-guide; shared page layout is untouched. */
 .service-guide{
+  box-sizing:border-box;
+  width:100%;max-width:100%;
+  overflow-wrap:anywhere;
+
   --guide-accent:#17613b;
   --guide-accent-dark:#0d472a;
   --guide-soft:#edf6ef;
@@ -18,7 +22,9 @@
 #recruitment-guide{--guide-accent:#17613b;--guide-accent-dark:#0d472a;--guide-soft:#edf6ef;--guide-border:#d6e6da}
 #aadl3-guide{--guide-accent:#087b78;--guide-accent-dark:#075c5a;--guide-soft:#eaf7f6;--guide-border:#d2e9e7}
 #djezzy-guide{--guide-accent:#c62828;--guide-accent-dark:#8f1717;--guide-soft:#fff0f0;--guide-border:#f0d7d7}
-.service-guide *{box-sizing:border-box}
+.service-guide *{box-sizing:border-box;min-width:0;max-width:100%}
+.service-guide a,.service-guide p,.service-guide li,.service-guide h3,.service-guide h4{overflow-wrap:anywhere;word-break:normal}
+.service-guide .guide-grid>*,.service-guide .guide-timeline>*,.service-guide .guide-contact-grid>div{min-width:0;max-width:100%}
 .service-guide .guide-heading{margin-bottom:1.1rem}
 .service-guide .guide-kicker{
   display:inline-flex;align-items:center;gap:.45rem;
@@ -63,7 +69,7 @@
   font-weight:700;text-decoration:underline;text-underline-offset:3px
 }
 .service-guide .guide-actions{
-  display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem
+  display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem;min-width:0;max-width:100%
 }
 .service-guide .guide-action{
   display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
