@@ -6,9 +6,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>حاسبة استهلاك الوقود والبنزين وتكلفة الرحلة | البوابة الجزائرية</title>
+        <title>حاسبة استهلاك الوقود وتكلفة الرحلة بالدينار الجزائري</title>
 
-        <meta name="description" content="احسب استهلاك البنزين أو المازوت أو GPL وتكلفة الرحلة بالدينار الجزائري حسب المسافة واستهلاك السيارة وسعر اللتر.">
+        <meta name="description" content="احسب كمية البنزين أو المازوت أو GPL اللازمة للرحلة وتكلفتها بالدينار الجزائري حسب المسافة واستهلاك السيارة لكل 100 كم، مع إمكانية إدخال سعر اللتر يدوياً.">
 
         <meta name="keywords" content="حاسبة الوقود، استهلاك البنزين، استهلاك المازوت، تكلفة الرحلة، حساب لتر لكل 100 كم، سعر الوقود الجزائر">
 
@@ -25,8 +25,8 @@
         <meta property="og:locale" content="ar_DZ">
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="البوابة الجزائرية للخدمات الرقمية">
-        <meta property="og:title" content="حاسبة استهلاك الوقود والبنزين وتكلفة الرحلة | البوابة الجزائرية">
-        <meta property="og:description" content="احسب استهلاك البنزين أو المازوت أو GPL وتكلفة الرحلة بالدينار الجزائري حسب المسافة واستهلاك السيارة وسعر اللتر.">
+        <meta property="og:title" content="حاسبة استهلاك الوقود وتكلفة الرحلة بالدينار الجزائري">
+        <meta property="og:description" content="احسب كمية البنزين أو المازوت أو GPL اللازمة للرحلة وتكلفتها بالدينار الجزائري حسب المسافة واستهلاك السيارة لكل 100 كم، مع إمكانية إدخال سعر اللتر يدوياً.">
         <meta property="og:url" content="https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html">
         <meta property="og:image" content="https://imadtbn.github.io/dz_portal/assets/images/icon.png">
         <meta property="og:image:secure_url" content="https://imadtbn.github.io/dz_portal/assets/images/icon.png">
@@ -37,110 +37,124 @@
 
         <!-- ===== Twitter Card ===== -->
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="حاسبة استهلاك الوقود والبنزين وتكلفة الرحلة | البوابة الجزائرية">
-        <meta name="twitter:description" content="احسب استهلاك البنزين أو المازوت أو GPL وتكلفة الرحلة بالدينار الجزائري حسب المسافة واستهلاك السيارة وسعر اللتر.">
+        <meta name="twitter:title" content="حاسبة استهلاك الوقود وتكلفة الرحلة بالدينار الجزائري">
+        <meta name="twitter:description" content="احسب كمية البنزين أو المازوت أو GPL اللازمة للرحلة وتكلفتها بالدينار الجزائري حسب المسافة واستهلاك السيارة لكل 100 كم، مع إمكانية إدخال سعر اللتر يدوياً.">
         <meta name="twitter:image" content="https://imadtbn.github.io/dz_portal/assets/images/icon.png">
         <meta name="twitter:image:alt" content="حاسبة الوقود - البوابة الجزائرية للخدمات الرقمية">
 
         <!-- ===== Structured Data ===== -->
         <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Organization",
+      "@id": "https://imadtbn.github.io/dz_portal/#organization",
+      "name": "البوابة الجزائرية للخدمات الرقمية",
+      "alternateName": "منصة الأدوات الجزائرية",
+      "url": "https://imadtbn.github.io/dz_portal/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://imadtbn.github.io/dz_portal/#logo",
+        "url": "https://imadtbn.github.io/dz_portal/assets/images/icon.png",
+        "contentUrl": "https://imadtbn.github.io/dz_portal/assets/images/icon.png",
+        "width": 512,
+        "height": 512,
+        "caption": "البوابة الجزائرية للخدمات الرقمية"
+      },
+      "image": {
+        "@id": "https://imadtbn.github.io/dz_portal/#logo"
+      },
+      "description": "منصة أدوات رقمية جزائرية مجانية لتسهيل الحياة اليومية، العمل، الدراسة، السيارة وإدارة المصاريف."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://imadtbn.github.io/dz_portal/#website",
+      "url": "https://imadtbn.github.io/dz_portal/",
+      "name": "البوابة الجزائرية للخدمات الرقمية",
+      "alternateName": "منصة الأدوات الجزائرية",
+      "description": "منصة أدوات رقمية مجانية مصممة لتسهيل حياتك اليومية، العمل، الدراسة، السيارة وإدارة المصاريف.",
+      "inLanguage": "ar",
+      "publisher": {
+        "@id": "https://imadtbn.github.io/dz_portal/#organization"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#webapp",
+      "url": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html",
+      "name": "حاسبة استهلاك الوقود وتكلفة الرحلة بالدينار الجزائري",
+      "description": "احسب كمية البنزين أو المازوت أو GPL اللازمة للرحلة وتكلفتها بالدينار الجزائري حسب المسافة واستهلاك السيارة لكل 100 كم، مع إمكانية إدخال سعر اللتر يدوياً.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ar",
+      "isPartOf": {
+        "@id": "https://imadtbn.github.io/dz_portal/#website"
+      },
+      "about": {
+        "@id": "https://imadtbn.github.io/dz_portal/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "DZD"
+      },
+      "featureList": [
+        "حساب كمية الوقود المطلوبة للرحلة",
+        "حساب التكلفة الإجمالية بالدينار الجزائري",
+        "دعم البنزين والمازوت و GPL",
+        "إمكانية إدخال سعر مخصص",
+        "حساب تكلفة كل 100 كم"
+      ],
+      "primaryImageOfPage": {
+        "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#primaryimage"
+      },
+      "image": {
+        "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#primaryimage"
+      },
+      "datePublished": "2024-01-01",
+      "dateModified": "2026-12-05",
+      "breadcrumb": {
+        "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#primaryimage",
+      "url": "https://imadtbn.github.io/dz_portal/assets/images/icon.png",
+      "contentUrl": "https://imadtbn.github.io/dz_portal/assets/images/icon.png",
+      "width": 512,
+      "height": 512,
+      "caption": "حاسبة الوقود - البوابة الجزائرية للخدمات الرقمية"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#breadcrumb",
+      "itemListElement": [
         {
-          "@type": "Organization",
-          "@id": "https://imadtbn.github.io/dz_portal/#organization",
-          "name": "البوابة الجزائرية للخدمات الرقمية",
-          "alternateName": "منصة الأدوات الجزائرية",
-          "url": "https://imadtbn.github.io/dz_portal/",
-          "logo": {
-            "@type": "ImageObject",
-            "@id": "https://imadtbn.github.io/dz_portal/#logo",
-            "url": "https://imadtbn.github.io/dz_portal/assets/images/icon.png",
-            "contentUrl": "https://imadtbn.github.io/dz_portal/assets/images/icon.png",
-            "width": 512,
-            "height": 512,
-            "caption": "البوابة الجزائرية للخدمات الرقمية"
-          },
-          "image": { "@id": "https://imadtbn.github.io/dz_portal/#logo" },
-          "description": "منصة أدوات رقمية جزائرية مجانية لتسهيل الحياة اليومية، العمل، الدراسة، السيارة وإدارة المصاريف."
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الرئيسية",
+          "item": "https://imadtbn.github.io/dz_portal/"
         },
         {
-          "@type": "WebSite",
-          "@id": "https://imadtbn.github.io/dz_portal/#website",
-          "url": "https://imadtbn.github.io/dz_portal/",
-          "name": "البوابة الجزائرية للخدمات الرقمية",
-          "alternateName": "منصة الأدوات الجزائرية",
-          "description": "منصة أدوات رقمية مجانية مصممة لتسهيل حياتك اليومية، العمل، الدراسة، السيارة وإدارة المصاريف.",
-          "inLanguage": "ar",
-          "publisher": { "@id": "https://imadtbn.github.io/dz_portal/#organization" }
+          "@type": "ListItem",
+          "position": 2,
+          "name": "جميع الأدوات",
+          "item": "https://imadtbn.github.io/dz_portal/pages/tools.html"
         },
         {
-          "@type": "WebApplication",
-          "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#webapp",
-          "url": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html",
+          "@type": "ListItem",
+          "position": 3,
           "name": "حاسبة الوقود",
-          "description": "أداة مجانية لحساب كمية الوقود المطلوبة وتكلفة الرحلة بالدينار الجزائري حسب نوع الوقود (بنزين، مازوت، GPL) ومسافة السفر واستهلاك السيارة لكل 100 كم.",
-          "applicationCategory": "UtilityApplication",
-          "operatingSystem": "All",
-          "browserRequirements": "Requires JavaScript",
-          "inLanguage": "ar",
-          "isPartOf": { "@id": "https://imadtbn.github.io/dz_portal/#website" },
-          "about": { "@id": "https://imadtbn.github.io/dz_portal/#organization" },
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "DZD"
-          },
-          "featureList": [
-            "حساب كمية الوقود المطلوبة للرحلة",
-            "حساب التكلفة الإجمالية بالدينار الجزائري",
-            "دعم البنزين والمازوت و GPL",
-            "إمكانية إدخال سعر مخصص",
-            "حساب تكلفة كل 100 كم"
-          ],
-          "primaryImageOfPage": { "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#primaryimage" },
-          "image": { "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#primaryimage" },
-          "datePublished": "2024-01-01",
-          "dateModified": "2026-11-02",
-          "breadcrumb": { "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#breadcrumb" }
-        },
-        {
-          "@type": "ImageObject",
-          "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#primaryimage",
-          "url": "https://imadtbn.github.io/dz_portal/assets/images/icon.png",
-          "contentUrl": "https://imadtbn.github.io/dz_portal/assets/images/icon.png",
-          "width": 512,
-          "height": 512,
-          "caption": "حاسبة الوقود - البوابة الجزائرية للخدمات الرقمية"
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "الرئيسية",
-              "item": "https://imadtbn.github.io/dz_portal/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "جميع الأدوات",
-              "item": "https://imadtbn.github.io/dz_portal/pages/tools.html"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "حاسبة الوقود",
-              "item": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html"
-            }
-          ]
+          "item": "https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html"
         }
       ]
     }
-    </script>
+  ]
+}
+</script>
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <link rel="stylesheet" href="/dz_portal/assets/css/tools/health/base.css">
@@ -165,6 +179,7 @@
       <link rel="stylesheet" href="/dz_portal/assets/css/tools/health/hero.css">
 <link rel="stylesheet" href="https://imadtbn.github.io/dz_portal/assets/css/tools/portal-shell.css">
     <meta name="twitter:url" content="https://imadtbn.github.io/dz_portal/pages/tools/calculators/fuel-calculator.html">
+    <meta name="article:modified_time" content="2026-12-05T21:00:00+01:00">
 </head>
 
 <body>

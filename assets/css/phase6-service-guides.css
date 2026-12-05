@@ -149,3 +149,13 @@
 #guide-mhuv{--guide-accent:#78613a;--guide-accent-dark:#554427;--guide-soft:#f8f4ec;--guide-border:#e9dfcd}
 #guide-mtess{--guide-accent:#4d7544;--guide-accent-dark:#35522f;--guide-soft:#f1f6ef;--guide-border:#dce8d7}
 #guide-education{--guide-accent:#316b8b;--guide-accent-dark:#214a60;--guide-soft:#eef5f9;--guide-border:#d6e5ed}
+
+/* Phase 5 batch: dedicated accents for the ten-page expansion */
+#guide-bnh{--guide-accent:#285b84;--guide-accent-dark:#1c405e;--guide-soft:#eef5fa;--guide-border:#d7e5ef}
+#guide-seaal{--guide-accent:#167c83;--guide-accent-dark:#10575c;--guide-soft:#edf8f8;--guide-border:#d2e9e9}
+#guide-trust{--guide-accent:#276b8a;--guide-accent-dark:#1b4a60;--guide-soft:#eff6f9;--guide-border:#d8e7ed}
+#guide-ina{--guide-accent:#376c4c;--guide-accent-dark:#254a34;--guide-soft:#eff6f0;--guide-border:#d9e8dc}
+#guide-axa{--guide-accent:#315c9a;--guide-accent-dark:#203e69;--guide-soft:#eef3fa;--guide-border:#d8e1f0}
+#guide-777{--guide-accent:#6b568d;--guide-accent-dark:#493a63;--guide-soft:#f5f1fa;--guide-border:#e4dced}
+#guide-caar{--guide-accent:#246b68;--guide-accent-dark:#194b49;--guide-soft:#eef7f6;--guide-border:#d5e9e7}
+#guide-rent{--guide-accent:#91611e;--guide-accent-dark:#684515;--guide-soft:#fbf5e9;--guide-border:#eee2c9}
