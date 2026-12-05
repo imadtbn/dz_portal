@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_from": "imadtbn/dz_portal main",
-  "generated_at": "2026-11-22",
+  "generated_at": "2026-12-05",
   "records": [
     {
       "section_name": "صفحات البوابة",
@@ -2994,6 +2994,18 @@
         "yandex_eedcfd7f491ddd14.html صفحات البوابة"
       ],
       "status": "excluded"
+    },
+    {
+      "section_name": "الإجراءات الرقمية",
+      "sector_name": null,
+      "title": "تطبيق الهناء CNAS: التسجيل والخدمات الإلكترونية",
+      "path": "pages/process/cnas-elhanaa.html",
+      "content_type": "procedure",
+      "parent_sector_path": "sectors/cnas.html",
+      "keywords": [
+        "تطبيق الهناء CNAS، التسجيل في فضاء الهناء، EL HANAA Mobile، شهادة الانتساب CNAS، متابعة التعويضات، الخدمات الإلكترونية للضمان الاجتماعي"
+      ],
+      "status": "displayable"
     }
   ],
   "summary": {
