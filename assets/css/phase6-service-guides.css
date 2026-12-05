@@ -1,4 +1,4 @@
-/* Guide-only styling for MDN, AADL and Djezzy sector pages.
+/* Shared, guide-only styling for sector and service pages.
    Intentionally scoped to .service-guide; shared page layout is untouched. */
 .service-guide{
   box-sizing:border-box;
@@ -116,3 +116,17 @@
 @media(prefers-reduced-motion:reduce){
   .service-guide *{scroll-behavior:auto!important;transition:none!important}
 }
+
+#guide-dgfp{--guide-accent:#245a85;--guide-accent-dark:#173d5c;--guide-soft:#edf4fa;--guide-border:#d5e3ef}
+
+#guide-opgi{--guide-accent:#176b63;--guide-accent-dark:#104b46;--guide-soft:#edf7f5;--guide-border:#d5e9e5}
+
+#guide-douane{--guide-accent:#805a20;--guide-accent-dark:#5d4117;--guide-soft:#fbf5e9;--guide-border:#eadfc8}
+
+#guide-enpi{--guide-accent:#246b9b;--guide-accent-dark:#17496a;--guide-soft:#eef6fb;--guide-border:#d6e7f1}
+
+#guide-hcn{--guide-accent:#28654b;--guide-accent-dark:#1d4937;--guide-soft:#eef6f0;--guide-border:#d8e8dc}
+
+#guide-campuce{--guide-accent:#6b4b8e;--guide-accent-dark:#493362;--guide-soft:#f5f0fa;--guide-border:#e5dced}
+
+#guide-madr{--guide-accent:#53713a;--guide-accent-dark:#354a25;--guide-soft:#f2f6ec;--guide-border:#dfe8d2}
