@@ -1,0 +1,39 @@
+/* Phase 5 service guides — scoped components only */
+.phase5-guide{
+  --p5-accent:#006233;--p5-soft:#edf7f1;--p5-border:#d9e8df;
+  position:relative;isolation:isolate;min-width:0;overflow:hidden;
+  margin:24px 0;padding:clamp(16px,2.4vw,26px);
+  border:1px solid var(--p5-border);border-radius:18px;
+  background:linear-gradient(145deg,#fff 0%,#f7fbf8 100%);
+  color:#26382e;line-height:1.9;box-shadow:0 7px 22px rgba(0,65,38,.06)
+}
+.phase5-guide::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--p5-accent),#d7b34c)}
+.phase5-guide .p5-heading{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--p5-border);color:var(--p5-accent);font-size:clamp(1.08rem,2.5vw,1.35rem);line-height:1.55}
+.phase5-guide .p5-heading i{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:var(--p5-soft);font-size:1.1rem}
+.phase5-guide>p{margin:10px 0;color:#4c5d53}
+.phase5-guide .p5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}
+.phase5-guide .p5-card{min-width:0;padding:16px;border:1px solid var(--p5-border);border-inline-start:4px solid var(--p5-accent);border-radius:14px;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.035)}
+.phase5-guide .p5-card h4{display:flex;align-items:center;gap:9px;margin:0 0 9px;color:#17452e;font-size:1rem;line-height:1.6}
+.phase5-guide .p5-card h4 i{color:var(--p5-accent)}
+.phase5-guide .p5-card p{margin:7px 0;color:#526258;font-size:.93rem}
+.phase5-guide ol,.phase5-guide ul{display:grid;gap:9px;margin:12px 0;padding:0;list-style:none;counter-reset:p5-step}
+.phase5-guide ol li{position:relative;min-width:0;padding:10px 45px 10px 12px;border:1px solid #e5eee8;border-radius:10px;background:#fff;color:#405248}
+.phase5-guide ol li::before{counter-increment:p5-step;content:counter(p5-step,decimal-leading-zero);position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--p5-soft);color:var(--p5-accent);font-size:.76rem;font-weight:800}
+.phase5-guide .p5-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.phase5-guide .p5-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 14px;border:1px solid #bcd8c7;border-radius:10px;background:#f4faf6;color:#005b32!important;font-weight:800;text-decoration:none!important}
+.phase5-guide .p5-link:hover{background:#e7f4ec;border-color:var(--p5-accent)}
+.phase5-guide .p5-note{margin:14px 0 0;padding:12px 14px;border:1px solid #efdcae;border-inline-start:4px solid #c28a1b;border-radius:11px;background:#fff9e9;color:#684e1d}
+.phase5-guide a:focus-visible{outline:3px solid #d5a52e;outline-offset:3px;border-radius:5px}
+#fadaeldjazair-guide{--p5-accent:#176a48}
+#mobilis-guide{--p5-accent:#0871a8;--p5-soft:#edf7fc;--p5-border:#d7e9f3}
+#onpo-guide{--p5-accent:#85631c;--p5-soft:#fbf5e7;--p5-border:#eee3c8}
+#naftal-payment-guide{--p5-accent:#a52828;--p5-soft:#fff1f0;--p5-border:#f0dada}
+#bill-payment-guide{--p5-accent:#006b45}
+@media(max-width:640px){
+ .phase5-guide{margin:18px 0;padding:15px;border-radius:14px}
+ .phase5-guide .p5-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .phase5-guide .p5-card{padding:13px}
+ .phase5-guide .p5-links{display:grid;grid-template-columns:minmax(0,1fr)}
+ .phase5-guide .p5-link{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.phase5-guide *{scroll-behavior:auto!important;transition:none!important}}
