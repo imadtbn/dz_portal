@@ -140,3 +140,12 @@
 #guide-bdl{--guide-accent:#255b75;--guide-accent-dark:#183d50;--guide-soft:#eef5f7;--guide-border:#d5e4e9}
 #guide-cpa{--guide-accent:#8a3b36;--guide-accent-dark:#612824;--guide-soft:#faf0ef;--guide-border:#ecd9d7}
 #guide-sonelgaz{--guide-accent:#a56a19;--guide-accent-dark:#704711;--guide-soft:#fbf6e9;--guide-border:#eee3c8}
+
+/* GSC batch 4: dedicated accents */
+#guide-interieur{--guide-accent:#285f83;--guide-accent-dark:#1c425d;--guide-soft:#eef5fa;--guide-border:#d7e5ef}
+#guide-ade{--guide-accent:#167c83;--guide-accent-dark:#10575c;--guide-soft:#edf8f8;--guide-border:#d2e9e9}
+#guide-agb{--guide-accent:#276a9b;--guide-accent-dark:#1a4768;--guide-soft:#eef5fb;--guide-border:#d5e5f0}
+#guide-albaraka{--guide-accent:#26715d;--guide-accent-dark:#194d40;--guide-soft:#eef7f3;--guide-border:#d6e9e0}
+#guide-mhuv{--guide-accent:#78613a;--guide-accent-dark:#554427;--guide-soft:#f8f4ec;--guide-border:#e9dfcd}
+#guide-mtess{--guide-accent:#4d7544;--guide-accent-dark:#35522f;--guide-soft:#f1f6ef;--guide-border:#dce8d7}
+#guide-education{--guide-accent:#316b8b;--guide-accent-dark:#214a60;--guide-soft:#eef5f9;--guide-border:#d6e5ed}
