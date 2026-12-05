@@ -1,0 +1,107 @@
+/* Visual layer for the three SEO guide sections — scoped, no global overrides */
+#emergency-guide,#ooredoo-guide,#qassimatouka-guide{
+  --guide-green:#006233;--guide-red:#c8102e;--guide-border:#dce9e1;
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:28px auto;padding:clamp(16px,2.5vw,28px);
+  border:1px solid var(--guide-border);border-radius:20px;
+  background:linear-gradient(145deg,#fff 0%,#f7fbf8 100%);
+  box-shadow:0 8px 26px rgba(0,60,35,.07);
+  color:#26352d;line-height:1.85;
+}
+#emergency-guide{--guide-accent:#c62828;--guide-soft:#fff1f1;--guide-border:#f0d6d6}
+#ooredoo-guide{--guide-accent:#006b45;--guide-soft:#eaf7f0}
+#qassimatouka-guide{--guide-accent:#006233;--guide-soft:#edf7f1}
+#emergency-guide::before,#ooredoo-guide::before,#qassimatouka-guide::before{
+  content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,var(--guide-accent),#d8b34a);z-index:-1
+}
+#emergency-guide .section-header-card,#ooredoo-guide .section-header-card,#qassimatouka-guide .section-header-card{
+  margin:-2px 0 18px;padding:0 0 14px;background:transparent!important;
+  border:0;border-bottom:1px solid var(--guide-border);border-radius:0;box-shadow:none
+}
+#emergency-guide .section-title,#ooredoo-guide .section-title,#qassimatouka-guide .section-title{
+  display:flex;align-items:center;gap:11px;margin:0;padding:0;background:transparent!important;
+  color:var(--guide-accent)!important;font-size:clamp(1.08rem,2.5vw,1.35rem);line-height:1.5
+}
+#emergency-guide .section-title i,#ooredoo-guide .section-title i,#qassimatouka-guide .section-title i{
+  display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+  border-radius:13px;background:var(--guide-soft);color:var(--guide-accent);font-size:1.05rem
+}
+#emergency-guide>p,#ooredoo-guide>p,#qassimatouka-guide>p{margin:12px 0;color:#43534a}
+#emergency-guide .services-grid,#ooredoo-guide .services-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 22px
+}
+#emergency-guide .service-item,#ooredoo-guide .service-item{
+  display:flex;align-items:center;gap:12px;min-width:0;min-height:88px;
+  padding:14px;border:1px solid var(--guide-border);border-inline-start:4px solid var(--guide-accent);
+  border-radius:14px;background:#fff;color:inherit;text-decoration:none;
+  box-shadow:0 3px 12px rgba(0,0,0,.035);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+}
+#emergency-guide .service-item:hover,#ooredoo-guide .service-item:hover{
+  transform:translateY(-2px);border-color:var(--guide-accent);box-shadow:0 7px 18px rgba(0,60,35,.09)
+}
+#emergency-guide .service-icon,#ooredoo-guide .service-icon{
+  display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;margin:0;
+  border-radius:12px;background:var(--guide-soft);color:var(--guide-accent);font-size:1.1rem
+}
+#emergency-guide .service-info,#ooredoo-guide .service-info{min-width:0;flex:1}
+#emergency-guide .service-info h4,#ooredoo-guide .service-info h4{
+  margin:0 0 3px;color:#173d2b;font-size:.98rem;line-height:1.5
+}
+#emergency-guide .service-info p,#ooredoo-guide .service-info p{margin:0;color:#64736a;font-size:.88rem;line-height:1.6}
+#emergency-guide>h4,#ooredoo-guide>h4,#qassimatouka-guide>h4{
+  display:flex;align-items:center;gap:9px;margin:22px 0 10px;padding:10px 13px;
+  border-radius:10px;background:var(--guide-soft);color:var(--guide-accent);font-size:1rem
+}
+#emergency-guide>h4::before{content:"✓";font-weight:800}
+#emergency-guide>ul,#ooredoo-guide>ul,#qassimatouka-guide>ul{
+  display:grid;gap:8px;max-height:none;overflow:visible;opacity:1;
+  margin:10px 0 18px;padding:0;list-style:none
+}
+#emergency-guide>ul li,#ooredoo-guide>ul li,#qassimatouka-guide>ul li{
+  position:relative;margin:0;padding:10px 38px 10px 12px;border:1px solid #e8eee9;
+  border-radius:10px;background:rgba(255,255,255,.85);color:#43534a;line-height:1.75
+}
+#emergency-guide>ul li::before,#ooredoo-guide>ul li::before,#qassimatouka-guide>ul li::before{
+  content:"";position:absolute;right:14px;top:19px;width:9px;height:9px;
+  border-radius:50%;background:var(--guide-accent);box-shadow:0 0 0 4px var(--guide-soft)
+}
+#emergency-guide a:not(.service-item),#ooredoo-guide a:not(.service-item),#qassimatouka-guide a{
+  color:var(--guide-accent);font-weight:700;text-decoration:underline;text-underline-offset:3px
+}
+#ooredoo-guide .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ooredoo-guide>p:nth-of-type(1){padding:12px 14px;border:1px dashed #b8d9c7;border-radius:12px;background:#f4fbf6}
+#qassimatouka-guide>ol{
+  display:grid;gap:12px;counter-reset:purchase-step;max-height:none;overflow:visible;opacity:1;
+  margin:20px 0;padding:0;list-style:none
+}
+#qassimatouka-guide>ol li{
+  position:relative;counter-increment:purchase-step;min-height:58px;
+  margin:0;padding:13px 62px 13px 14px;border:1px solid #dce9e1;border-radius:13px;
+  background:#fff;color:#35473c;box-shadow:0 3px 10px rgba(0,60,35,.035)
+}
+#qassimatouka-guide>ol li::before{
+  content:counter(purchase-step,decimal-leading-zero);position:absolute;right:13px;top:50%;
+  transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;
+  border-radius:11px;background:#e8f5ed;color:#006233;font-weight:800;font-size:.9rem
+}
+#qassimatouka-guide>h4{margin-top:24px}
+#qassimatouka-guide>ul li{padding-right:42px}
+#qassimatouka-guide>ul li::before{content:"✓";top:9px;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;color:#006233;font-size:.8rem;font-weight:900;box-shadow:none;background:#e5f4ea}
+#qassimatouka-guide>p:last-child{
+  margin-top:20px;padding:14px 16px;border:1px solid #f0d8a5;border-inline-start:4px solid #c58b19;
+  border-radius:12px;background:#fff9e9;color:#694d17
+}
+#emergency-guide a:focus-visible,#ooredoo-guide a:focus-visible,#qassimatouka-guide a:focus-visible{
+  outline:3px solid #d8a62c;outline-offset:3px;border-radius:5px
+}
+@media(max-width:640px){
+  #emergency-guide,#ooredoo-guide,#qassimatouka-guide{margin:20px 0;padding:15px;border-radius:15px}
+  #emergency-guide .services-grid,#ooredoo-guide .services-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  #emergency-guide .service-item,#ooredoo-guide .service-item{min-height:76px;padding:11px}
+  #emergency-guide .section-title,#ooredoo-guide .section-title,#qassimatouka-guide .section-title{font-size:1.03rem}
+  #qassimatouka-guide>ol li{padding:12px 56px 12px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+  #emergency-guide .service-item,#ooredoo-guide .service-item{transition:none}
+}
