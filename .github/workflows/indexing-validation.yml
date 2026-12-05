@@ -1,0 +1,55 @@
+name: Indexing validation
+
+on:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'assets/data/sntf/trips.json'
+      - 'scripts/rebuild_indexing_files.py'
+      - 'scripts/validate_indexing_files.py'
+      - 'requirements.txt'
+      - '.github/workflows/indexing-validation.yml'
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'assets/data/sntf/trips.json'
+      - 'scripts/rebuild_indexing_files.py'
+      - 'scripts/validate_indexing_files.py'
+      - 'requirements.txt'
+      - '.github/workflows/indexing-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexing-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Generate and validate sitemap
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install indexing dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Validate committed sitemap
+        run: python scripts/validate_indexing_files.py
+      - name: Regenerate sitemap
+        run: python scripts/rebuild_indexing_files.py
+      - name: Validate generated sitemap
+        run: python scripts/validate_indexing_files.py

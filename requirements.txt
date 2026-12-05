@@ -1,0 +1,2 @@
+# Dependencies for sitemap generation and indexing validation.
+beautifulsoup4==4.13.4

@@ -2095,19 +2095,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-    <url>
-    <loc>https://imadtbn.github.io/dz_portal/pages/education-notices/index.html</loc>
-    <lastmod>2026-11-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-    <url>
+  <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/education-notices/notice-09.html</loc>
     <lastmod>2026-11-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-    <url>
+  <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/education-notices/notice-08.html</loc>
     <lastmod>2026-11-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -2568,5 +2562,35 @@
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/pages/education-notices/notice-10.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/pages/favorites.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/pages/video/dronet.mdn.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/dronet.mdn.png</video:thumbnail_loc>
+      <video:title>تعرف عن المركز الوطني لمنظومات الطائرات بدون طيار على المتن</video:title>
+      <video:description>فيديو تعريفي بالمركز الوطني لمنظومات الطائرات بدون طيار على المتن (Dronet) - شرح لأهم مهامه وقدراته في المجال الدفاعي والتكنولوجي.</video:description>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/4133914470240754&amp;show_text=false</video:player_loc>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/dronet.mdn.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
