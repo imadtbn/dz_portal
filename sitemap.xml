@@ -2539,4 +2539,34 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/sntf-trip.html?trip=sntf-oran-chlef-1600-20260921</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/sntf-trip.html?trip=sntf-chlef-oran-0545-20260921</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/sntf-trip.html?trip=sntf-telagh-oran-0709</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/sntf-trip.html?trip=sntf-oran-telagh-1520</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/sntf-trip.html?trip=sntf-telagh-saida-frenda-1717</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
