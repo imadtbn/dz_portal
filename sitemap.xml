@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Updated 2026-12-05: added the dedicated CNAS EL-HANAA guide and refreshed batch six pages. -->
+<!-- Updated 2026-12-06: added the dedicated ECCP guide and refreshed phase 11 sector pages. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://imadtbn.github.io/dz_portal/</loc>
@@ -169,7 +169,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+    <url>
+    <loc>https://imadtbn.github.io/dz_portal/pages/process/eccp.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
     <loc>https://imadtbn.github.io/dz_portal/pages/process/idlaa.html</loc>
     <lastmod>2026-11-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -465,7 +471,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/sectors/cnr.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -477,7 +483,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/sectors/creg.gov.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -549,7 +555,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/sectors/educationdz.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -567,7 +573,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/sectors/etudpdf.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -597,7 +603,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/sectors/hatplc.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -759,13 +765,13 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/sectors/ostad-education.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/sectors/poste.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -837,7 +843,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/sectors/ufc.dz.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
