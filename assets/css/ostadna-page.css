@@ -1,0 +1,28 @@
+/* Ostadna page — scoped styling for the usage guide */
+.phase11-related{position:relative;isolation:isolate;overflow:hidden;margin-block:28px;padding:clamp(18px,3vw,30px);border:1px solid #cfe5d8;border-radius:18px;background:linear-gradient(145deg,#f7fcf8 0%,#fff 58%,#f2f8ff 100%);box-shadow:0 10px 28px rgba(0,75,45,.07)}
+.phase11-related:before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:linear-gradient(180deg,#087443,#d9a441)}
+.phase11-related .section-header-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.phase11-related .section-title{display:flex;align-items:center;gap:10px;margin:0;color:#075c3b;line-height:1.6}
+.phase11-related .section-title i{color:#bd8b2d}
+.phase11-related>.phase11-intro{max-width:850px;margin:0 0 20px;color:#43564d;line-height:1.9}
+.phase11-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.phase11-steps li{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:16px;border:1px solid #e0ebe4;border-radius:13px;background:rgba(255,255,255,.9)}
+.phase11-step-number{display:inline-grid;flex:0 0 34px;width:34px;height:34px;place-items:center;border-radius:50%;background:#087443;color:#fff;font-weight:800}
+.phase11-steps li div{display:grid;gap:5px;min-width:0}
+.phase11-steps strong{color:#174b35;line-height:1.5}
+.phase11-steps li div span{color:#596b62;font-size:.92rem;line-height:1.75}
+.phase11-note{display:flex;align-items:flex-start;gap:10px;margin-top:18px;padding:13px 15px;border-inline-start:4px solid #c49435;border-radius:10px;background:#fff9e9;color:#68542b}
+.phase11-note>i{flex:0 0 auto;margin-top:4px;color:#a8791e}
+.phase11-note p{margin:0;line-height:1.8}
+.phase11-related-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.phase11-related-links a{display:inline-flex;align-items:center;gap:8px;min-width:0;padding:10px 13px;border:1px solid #d5e6dc;border-radius:10px;background:#fff;color:#08613e;font-weight:700;line-height:1.6;text-decoration:none;transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
+.phase11-related-links a:hover{border-color:#087443;background:#edf8f1;transform:translateY(-2px)}
+.phase11-related-links a:focus-visible{outline:3px solid rgba(8,116,67,.3);outline-offset:3px}
+@media(max-width:760px){.phase11-steps{grid-template-columns:1fr}.phase11-related{padding:18px 16px}}
+@media(max-width:420px){.phase11-related .section-header-card{align-items:flex-start}.phase11-related-links{display:grid;grid-template-columns:1fr}.phase11-related-links a{width:100%;box-sizing:border-box}}
+@media(prefers-reduced-motion:reduce){.phase11-related-links a{transition:none}.phase11-related-links a:hover{transform:none}}
+body.dark-mode .phase11-related{border-color:#365b49;background:linear-gradient(145deg,#1e3329,#242d2a 60%,#202c37)}
+body.dark-mode .phase11-related .section-title,body.dark-mode .phase11-steps strong{color:#c9ead7}
+body.dark-mode .phase11-related>.phase11-intro,body.dark-mode .phase11-steps li div span{color:#d0ddd5}
+body.dark-mode .phase11-steps li,body.dark-mode .phase11-related-links a{border-color:#40594b;background:#293a31;color:#d7f0e0}
+body.dark-mode .phase11-note{background:#403823;color:#f2dfb1}
