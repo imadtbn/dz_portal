@@ -63,3 +63,153 @@
 @media(prefers-reduced-motion:reduce){
  .poste-sector-page *, .eccp-guide-page *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* Focused layout for the CCP / ECCP decision guide */
+.poste-sector-page #ccp-guide{
+  --ccp-green:#087a43;
+  --ccp-green-dark:#07572f;
+  --ccp-soft:#edf7f0;
+  --ccp-border:#d6e8dc;
+  overflow:hidden;
+  border:1px solid var(--ccp-border);
+  border-radius:20px;
+  background:linear-gradient(180deg,#fff 0%,#fcfefc 100%);
+  box-shadow:0 10px 28px rgba(18,76,43,.07);
+}
+.poste-sector-page #ccp-guide .section-header-card{
+  display:block;
+  min-height:0;
+  padding:clamp(1rem,2.4vw,1.5rem);
+  background:linear-gradient(115deg,#eaf6ee 0%,#f8fcf9 72%,#fff 100%);
+  border-bottom:1px solid var(--ccp-border);
+  border-inline-start:5px solid var(--ccp-green);
+}
+.poste-sector-page #ccp-guide .section-title{
+  align-items:center;
+  gap:.8rem;
+  color:var(--ccp-green-dark);
+  font-size:clamp(1.08rem,2vw,1.35rem);
+  line-height:1.65;
+}
+.poste-sector-page #ccp-guide .section-title i{
+  flex:0 0 42px;
+  width:42px;height:42px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:13px;
+  background:var(--ccp-green);
+  box-shadow:0 4px 12px rgba(8,122,67,.16);
+}
+.poste-sector-page #ccp-guide .ccp-guide-intro{
+  margin:0;
+  padding:1.1rem clamp(1rem,2.4vw,1.5rem) .45rem;
+  color:#405249;
+  font-size:1rem;
+  font-weight:600;
+  line-height:1.9;
+}
+.poste-sector-page #ccp-guide .ccp-guide-reference{
+  display:flex;align-items:flex-start;gap:.7rem;
+  margin:.6rem clamp(1rem,2.4vw,1.5rem) 1rem;
+  padding:.85rem 1rem;
+  border:1px solid #cfe5d5;
+  border-radius:13px;
+  background:#f0f8f2;
+  color:#205b39;
+  line-height:1.85;
+}
+.poste-sector-page #ccp-guide .ccp-guide-reference>i{
+  flex:0 0 auto;margin-top:.35rem;color:var(--ccp-green);font-size:1.05rem;
+}
+.poste-sector-page #ccp-guide .ccp-guide-reference a,
+.poste-sector-page #ccp-guide .ccp-password-note a{
+  color:var(--ccp-green-dark);
+  font-weight:800;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.poste-sector-page #ccp-guide .ccp-guide-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.8rem;
+  margin:0;
+  padding:.25rem clamp(1rem,2.4vw,1.5rem) 1.1rem;
+  list-style:none;
+  counter-reset:ccp-guide-step;
+}
+.poste-sector-page #ccp-guide .ccp-guide-list li{
+  position:relative;
+  min-width:0;
+  margin:0;
+  padding:1rem 3.2rem 1rem 1rem;
+  border:1px solid #e1ece4;
+  border-radius:14px;
+  background:#fff;
+  color:#46564c;
+  line-height:1.9;
+  box-shadow:0 3px 12px rgba(24,72,43,.035);
+  counter-increment:ccp-guide-step;
+}
+.poste-sector-page #ccp-guide .ccp-guide-list li::before{
+  content:counter(ccp-guide-step);
+  position:absolute;top:1rem;right:1rem;
+  display:grid;place-items:center;
+  width:1.65rem;height:1.65rem;
+  border-radius:9px;
+  background:var(--ccp-soft);
+  color:var(--ccp-green-dark);
+  font-size:.82rem;font-weight:800;
+}
+.poste-sector-page #ccp-guide .ccp-guide-list li strong{
+  color:#174e31;
+  font-weight:800;
+}
+.poste-sector-page #ccp-guide .ccp-guide-list a{
+  color:#087044;
+  font-weight:700;
+  text-decoration:underline;
+  text-decoration-color:#a9cdb5;
+  text-underline-offset:3px;
+}
+.poste-sector-page #ccp-guide .ccp-security-note{
+  display:flex;align-items:flex-start;gap:.75rem;
+  margin:.1rem clamp(1rem,2.4vw,1.5rem) 1rem;
+  padding:1rem 1.1rem;
+  border:1px solid #f0d6b8;
+  border-inline-start:4px solid #c87924;
+  border-radius:13px;
+  background:#fff8ef;
+  color:#704719;
+  line-height:1.9;
+}
+.poste-sector-page #ccp-guide .ccp-security-note>i{
+  flex:0 0 auto;margin-top:.35rem;color:#b66b19;font-size:1.1rem;
+}
+.poste-sector-page #ccp-guide .ccp-security-note code{
+  padding:.1rem .35rem;border-radius:5px;
+  background:#f7ead8;color:#67400f;direction:ltr;unicode-bidi:embed;
+}
+.poste-sector-page #ccp-guide .ccp-password-note{
+  margin:0;
+  padding:0 clamp(1rem,2.4vw,1.5rem) 1.35rem;
+  color:#526158;
+  line-height:1.9;
+}
+.poste-sector-page #ccp-guide a:focus-visible{
+  outline:3px solid #087a43;outline-offset:3px;border-radius:4px;
+}
+@media(max-width:680px){
+  .poste-sector-page #ccp-guide{border-radius:15px}
+  .poste-sector-page #ccp-guide .section-header-card{padding:1rem;border-inline-start-width:4px}
+  .poste-sector-page #ccp-guide .section-title{align-items:flex-start;font-size:1.05rem}
+  .poste-sector-page #ccp-guide .section-title i{flex-basis:38px;width:38px;height:38px}
+  .poste-sector-page #ccp-guide .ccp-guide-list{grid-template-columns:minmax(0,1fr);gap:.65rem;padding-inline:.85rem}
+  .poste-sector-page #ccp-guide .ccp-guide-list li{padding:.85rem 3rem .85rem .85rem}
+  .poste-sector-page #ccp-guide .ccp-guide-reference,
+  .poste-sector-page #ccp-guide .ccp-security-note{margin-inline:.85rem;padding:.8rem}
+  .poste-sector-page #ccp-guide .ccp-guide-intro,
+  .poste-sector-page #ccp-guide .ccp-password-note{padding-inline:.85rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .poste-sector-page #ccp-guide *{transition:none!important}
+}
