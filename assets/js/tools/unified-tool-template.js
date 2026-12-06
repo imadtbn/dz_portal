@@ -103,7 +103,13 @@
     const containers = [];
     candidates.forEach(slot => {
       const container = slot.closest('.ad-container, .ads-container, .ads-container--content') || slot.parentElement;
-      if (container && !containers.includes(container)) containers.push(container);
+      // Never move an ad wrapper that is itself the hero/footer or an ancestor
+      // of either target: doing so would create an invalid DOM hierarchy.
+      if (!container || container === hero || container === footer ||
+          container === main || container === document.body ||
+          container.contains(hero) || container.contains(footer) ||
+          containers.includes(container)) return;
+      containers.push(container);
     });
 
     const createContainer = placement => {
@@ -119,7 +125,7 @@
     };
 
     const topAd = containers[0] || createContainer('top');
-    const bottomAd = containers[1] || createContainer('bottom');
+    const bottomAd = containers.find(container => container !== topAd) || createContainer('bottom');
 
     const configure = (container, placement) => {
       container.classList.add('ad-container', 'dz-tool-ad', 'dz-tool-ad-' + placement);

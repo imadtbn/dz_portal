@@ -72,8 +72,13 @@ function init(){
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- // Apply the unified visual template to individual tool pages only.
- if (location.pathname.indexOf('/pages/tools/') !== -1 && !location.pathname.endsWith('/pages/tools/index.html')) {
+ // Load the unified visual template on individual tool pages only.
+ // The directory landing page is /pages/tools/ (or /pages/tools/index.html)
+ // and must keep its own layout and directory filters.
+ const normalizedPath = location.pathname.replace(/\/+$/, '');
+ const isToolsDirectory = normalizedPath.endsWith('/pages/tools') ||
+   normalizedPath.endsWith('/pages/tools/index.html');
+ if (normalizedPath.includes('/pages/tools/') && !isToolsDirectory) {
    window.__dzUnifiedTemplateLoader = true;
    const src = 'https://imadtbn.github.io/dz_portal/assets/js/tools/unified-tool-template.js';
    if (!document.querySelector('script[src="' + src + '"]')) {
