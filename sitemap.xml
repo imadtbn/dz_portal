@@ -577,6 +577,12 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+    <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/ostadna.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/sectors/exam-compos.html</loc>
     <lastmod>2026-12-06</lastmod>
