@@ -117,3 +117,14 @@ body.education-notice-page{margin:0;direction:rtl;font-family:"Tajawal",system-u
 .reader-footer__bottom{border-top:1px solid #ffffff30;text-align:center;padding:14px 12px;color:#dcebe3;font-size:.83rem}
 @media(max-width:650px){.reader-footer__inner{grid-template-columns:1fr;gap:18px}.reader-footer__links{gap:8px 16px}.reader-footer__brand{font-size:.95rem}}
 @media print{.reader-footer{display:none!important}}
+
+/* Text summaries make scanned official bulletins readable and indexable. */
+.reader-summary{padding:clamp(16px,3vw,28px);border-top:1px solid #e9efeb;background:#fff;color:#29463a}
+.reader-summary h2{margin:0 0 12px;color:var(--notice-dark);font-size:clamp(1.1rem,2.2vw,1.4rem);line-height:1.5}
+.reader-summary p{margin:0 0 12px;line-height:1.9}
+.reader-summary ul{margin:0;padding-inline-start:1.35rem;line-height:1.9}
+.reader-summary li{margin:0 0 7px;padding-inline-start:3px}
+.reader-summary__source{margin-top:14px!important;padding-top:10px;border-top:1px solid #e9efeb;color:#607065;font-size:.86rem}
+.reader-summary__source a{color:var(--notice-green);font-weight:700;text-underline-offset:3px}
+.reader-summary a:focus-visible{outline:3px solid var(--notice-gold);outline-offset:3px}
+@media print{.reader-summary{break-inside:avoid;padding:12px 0;border-top:1px solid #999}.reader-summary h2{font-size:12pt}.reader-summary p,.reader-summary li{font-size:10pt}}
