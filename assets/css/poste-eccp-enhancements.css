@@ -1,0 +1,65 @@
+/* Algeria Post and ECCP guide presentation layer — page-scoped, content-safe */
+.poste-sector-page,
+.eccp-guide-page{overflow-x:clip}
+.poste-sector-page .main-content{gap:1.5rem;padding-block:2.25rem}
+.poste-sector-page .content-area{gap:1.5rem;min-width:0}
+.poste-sector-page .hero-text h2{line-height:1.35}
+.poste-sector-page .hero-stats{flex-wrap:wrap;gap:.75rem}
+.poste-sector-page .hero-stat{min-width:112px;flex:1;padding:.85rem 1rem}
+.poste-sector-page .quick-links{padding:.85rem 1rem}
+.poste-sector-page .quick-links-content{gap:.65rem}
+.poste-sector-page .quick-link{min-height:44px}
+.poste-sector-page .exam-banner{border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 28px rgba(0,70,35,.14)}
+.poste-sector-page .section-card{border:1px solid #e4ece6;box-shadow:0 8px 24px rgba(25,65,42,.055)}
+.poste-sector-page .section-header-card{gap:1rem;flex-wrap:wrap}
+.poste-sector-page .services-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.9rem;padding:clamp(.9rem,2vw,1.4rem)}
+.poste-sector-page .service-item{min-width:0;min-height:126px;align-items:center;padding:1rem;border:1px solid #e7eee9;background:linear-gradient(145deg,#fff,#f8fbf9)}
+.poste-sector-page .service-item:focus-visible{outline:3px solid #0b7542;outline-offset:3px}
+.poste-sector-page .service-info{min-width:0}
+.poste-sector-page .service-info h4{line-height:1.55}
+.poste-sector-page .service-info p{line-height:1.75}
+.poste-sector-page .service-count{white-space:nowrap;background:#e8f5ec;color:#075b31;border:1px solid #cfe5d5}
+.eccp-guide-page .main-content{display:block;max-width:1120px;padding:clamp(1rem,3vw,2.5rem) clamp(.8rem,2vw,1.5rem)}
+.eccp-guide-page .content-area{gap:1.25rem;min-width:0}
+.eccp-guide-page .section-card{border:1px solid #e3ece6;box-shadow:0 8px 24px rgba(25,65,42,.055)}
+.eccp-guide-page .section-card>p{padding-inline:clamp(1rem,2.5vw,1.6rem);line-height:1.95}
+.eccp-guide-page .section-card>p:last-child{padding-bottom:1.25rem}
+.eccp-guide-page .service-guide{--guide-accent:#087a43;--guide-accent-dark:#07572f;--guide-soft:#edf7f0;--guide-border:#d5e8da;margin-block:0}
+.eccp-guide-page .guide-card{box-shadow:0 3px 12px rgba(25,65,42,.035);transition:transform .2s ease,box-shadow .2s ease}
+.eccp-guide-page .guide-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(25,65,42,.08)}
+.eccp-guide-page .guide-actions{gap:.75rem}
+.eccp-guide-page .guide-action{min-height:48px}
+.eccp-guide-page .guide-action-primary{box-shadow:0 5px 14px rgba(7,87,47,.16)}
+.eccp-guide-page .guide-note{border:1px solid #d5e8da}
+.eccp-guide-page .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:1rem}
+.eccp-guide-page .service-item{min-width:0;min-height:112px;border:1px solid #e3ece6;background:#fbfdfb}
+.eccp-guide-page .service-item:focus-visible{outline:3px solid #087a43;outline-offset:3px}
+.eccp-guide-page .service-info{min-width:0}
+.eccp-guide-page .section-card>p a{color:#075f35;font-weight:700;text-underline-offset:3px}
+.eccp-guide-page .section-card>p a:focus-visible{outline:3px solid #087a43;outline-offset:3px}
+@media(max-width:760px){
+ .poste-sector-page .main-content{padding:1.25rem .85rem}
+ .poste-sector-page .sector-hero{padding:2rem 1rem}
+ .poste-sector-page .hero-content{gap:1rem}
+ .poste-sector-page .hero-text h2{justify-content:center;font-size:clamp(1.35rem,5vw,1.8rem)}
+ .poste-sector-page .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+ .poste-sector-page .hero-stat{min-width:0;padding:.65rem .35rem}
+ .poste-sector-page .hero-stat-number{font-size:1.35rem}
+ .poste-sector-page .hero-stat-label{font-size:.72rem}
+ .poste-sector-page .exam-banner{align-items:flex-start;flex-wrap:wrap;padding:1rem;gap:.8rem}
+ .poste-sector-page .exam-banner-btn{width:100%;margin:0;text-align:center}
+ .poste-sector-page .section-header-card{padding:1rem}
+ .poste-sector-page .section-title{font-size:1.05rem}
+ .poste-sector-page .services-grid{grid-template-columns:minmax(0,1fr);padding:.85rem}
+ .poste-sector-page .service-item{min-height:unset;padding:.9rem}
+ .poste-sector-page .service-arrow{opacity:1}
+ .eccp-guide-page .breadcrumb{padding:.75rem .85rem}
+ .eccp-guide-page .breadcrumb-content{flex-wrap:wrap;font-size:.9rem;gap:.4rem}
+ .eccp-guide-page .sector-hero{padding:2rem 1rem}
+ .eccp-guide-page .hero-text h2{font-size:clamp(1.35rem,5vw,1.8rem);line-height:1.5}
+ .eccp-guide-page .services-grid{grid-template-columns:minmax(0,1fr);padding:.85rem}
+ .eccp-guide-page .service-item{min-height:unset}
+}
+@media(prefers-reduced-motion:reduce){
+ .poste-sector-page *, .eccp-guide-page *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
