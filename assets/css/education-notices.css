@@ -143,3 +143,5 @@
   .education-notice-card, .education-notice-card__preview img,
   .education-notice-card__read, .education-notice-card__share { transition: none; }
 }
+
+.education-notices .education-notices-intro{margin:0 clamp(12px,2vw,22px) 4px;padding:0 2px;color:#43534d;font-size:.94rem;line-height:1.85}
