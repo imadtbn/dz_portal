@@ -279,3 +279,23 @@
         flex-basis: 44px;
     }
 }
+
+
+/* Practical guide sections shared by video detail pages */
+.video-guide{margin:2rem auto 0;padding:clamp(1rem,3vw,2rem);max-width:980px;background:#fff;border:1px solid #e3e9e4;border-radius:18px;color:#243329;line-height:1.9;overflow-wrap:anywhere}
+.video-guide__head>span{display:inline-block;color:#176b3a;font-weight:800;font-size:.88rem;margin-bottom:.35rem}
+.video-guide h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.5;margin:.1rem 0 .65rem;color:#12452a}
+.video-guide h3{font-size:1.12rem;margin:1.35rem 0 .45rem;color:#174d30}
+.video-guide p{margin:.5rem 0}
+.video-guide ol,.video-guide ul{padding-inline-start:1.5rem;margin:.5rem 0}
+.video-guide li{padding-inline-start:.2rem;margin:.35rem 0}
+.video-guide__actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}
+.video-guide__actions a{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1rem;border-radius:10px;background:#176b3a;color:#fff;text-decoration:none;font-weight:700}
+.video-guide__actions a:hover{background:#10542d}
+.video-guide__note{padding:1rem;border-inline-start:4px solid #c58b20;background:#fff8e8;border-radius:8px;margin:1rem 0}
+.video-guide details{border:1px solid #e3e9e4;border-radius:9px;padding:.7rem .9rem;margin:.55rem 0}
+.video-guide summary{font-weight:700;cursor:pointer}
+.video-guide__source{font-size:.9rem;color:#53645a;border-top:1px solid #e3e9e4;padding-top:.8rem;margin-top:1.2rem!important}
+.video-guide__source a{color:#176b3a;text-decoration:underline}
+@media(max-width:600px){.video-guide{border-radius:12px;margin-top:1.25rem}.video-guide__actions{display:grid;grid-template-columns:1fr}.video-guide__actions a{text-align:center}}
+
