@@ -172,10 +172,14 @@
 
 @media (max-width: 1050px) {
     .hero-emblem {
-        right: 1.1rem;
+        position: relative;
+        top: auto;
+        right: auto;
         width: 112px;
         min-height: 132px;
+        margin: 0 auto 1rem;
         padding: .8rem .55rem .6rem;
+        transform: none;
     }
     .hero-emblem img {
         width: 68px;
