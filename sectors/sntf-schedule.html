@@ -15,12 +15,6 @@
 
     <!-- ==== توجيهات الفهرسة ==== -->
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <script>
-      // صفحات عرض الجداول ذات المعامل schedule حالات ديناميكية وليست صفحات مستقلة للفهرسة.
-      if (new URLSearchParams(location.search).has('schedule')) {
-        document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex,follow');
-      }
-    </script>
 
     <!-- ==== Manifest & Icons ==== -->
     <link rel="manifest" href="../manifest.json">
