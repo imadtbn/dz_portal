@@ -41,9 +41,14 @@
     link.dataset.record = "true";
     link.dataset.section = record.section_name;
     link.dataset.path = record.path;
+    const cleanSearchText = value => String(value || "")
+      .replace(/البوابة الجزائرية(?:\\s+للخدمات الرقمية)?/g, " ")
+      .replace(/\\s+/g, " ").trim();
+    const searchName = record.title || record.sector_name || record.path.split("/").pop();
+    const keywordTerms = (Array.isArray(record.keywords) ? record.keywords : [])
+      .map(cleanSearchText).filter(Boolean);
     link.dataset.search = normalize([
-      record.title, record.section_name, record.sector_name,
-      ...(Array.isArray(record.keywords) ? record.keywords : [])
+      searchName, record.sector_name, record.section_name, ...keywordTerms
     ].filter(Boolean).join(" "));
     const title = make("span", "link-title", record.title || record.path);
     const type = make("span", "link-type", typeLabels[record.content_type] || "صفحة");
