@@ -264,3 +264,34 @@ body.education-resource-page .section-card.phase11-related a {
     transform: none;
   }
 }
+
+
+/* Shared phase 11 related-guides component — used across sector pages */
+.phase11-related{position:relative;isolation:isolate;overflow:hidden;margin-block:1.75rem;padding:clamp(1rem,3vw,1.8rem);border:1px solid #cfe5d8;border-radius:18px;background:linear-gradient(145deg,#f4fbf6 0%,#fff 62%,#f4f8fc 100%);box-shadow:0 9px 26px rgba(0,75,45,.065)}
+.phase11-related:before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:linear-gradient(180deg,#087443,#d9a441);pointer-events:none}
+.phase11-related .section-header-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin:0 0 1rem;padding:0 0 .85rem;border-bottom:1px solid #dcebe1;background:transparent}
+.phase11-related .section-title{display:flex;align-items:center;gap:.65rem;margin:0;color:#075c3b;line-height:1.6}
+.phase11-related .section-title i{display:inline-grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;color:#fff;background:#087443}
+.phase11-related .phase11-intro,.phase11-related>p{max-width:82ch;margin:0 0 1rem;color:#43564d;line-height:1.9}
+.phase11-related .phase11-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.1rem 0;padding:0;list-style:none}
+.phase11-related .phase11-steps li{display:flex;align-items:flex-start;gap:.7rem;min-width:0;padding:.95rem;border:1px solid #e0ebe4;border-radius:13px;background:rgba(255,255,255,.9)}
+.phase11-related .phase11-step-number{display:inline-grid;flex:0 0 32px;width:32px;height:32px;place-items:center;border-radius:50%;color:#fff;background:#087443;font-weight:800}
+.phase11-related .phase11-steps li>div{display:grid;gap:.3rem;min-width:0}
+.phase11-related .phase11-steps strong{color:#174b35;line-height:1.55}
+.phase11-related .phase11-steps li>div span{color:#596b62;font-size:.92rem;line-height:1.75}
+.phase11-related .phase11-note{display:flex;align-items:flex-start;gap:.65rem;margin-top:1rem;padding:.8rem .95rem;border-inline-start:4px solid #c49435;border-radius:10px;color:#68542b;background:#fff9e9}
+.phase11-related .phase11-note>i{flex:0 0 auto;margin-top:.25rem;color:#a8791e}
+.phase11-related .phase11-note p{margin:0;line-height:1.8}
+.phase11-related .phase11-related-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.phase11-related .phase11-related-links a{display:inline-flex;align-items:center;gap:.5rem;min-width:0;min-height:42px;padding:.6rem .8rem;border:1px solid #d5e6dc;border-radius:10px;color:#08613e;background:#fff;font-weight:700;line-height:1.6;text-decoration:none;transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
+.phase11-related .phase11-related-links a:hover{border-color:#087443;background:#edf8f1;transform:translateY(-2px)}
+.phase11-related .phase11-related-links a:focus-visible{outline:3px solid rgba(8,116,67,.3);outline-offset:3px}
+.phase11-related .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.dark-mode .phase11-related{border-color:#365b49;background:linear-gradient(145deg,#1e3329,#242d2a 60%,#202c37)}
+body.dark-mode .phase11-related .section-title,body.dark-mode .phase11-related .phase11-steps strong{color:#c9ead7}
+body.dark-mode .phase11-related .phase11-intro,body.dark-mode .phase11-related>p,body.dark-mode .phase11-related .phase11-steps li>div span{color:#d0ddd5}
+body.dark-mode .phase11-related .phase11-steps li,body.dark-mode .phase11-related .phase11-related-links a{border-color:#40594b;background:#293a31;color:#d7f0e0}
+body.dark-mode .phase11-related .phase11-note{background:#403823;color:#f2dfb1}
+@media(max-width:760px){.phase11-related .phase11-steps,.phase11-related .services-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.phase11-related .section-header-card{align-items:flex-start}.phase11-related .phase11-related-links{display:grid;grid-template-columns:minmax(0,1fr)}.phase11-related .phase11-related-links a{width:100%;box-sizing:border-box}}
+@media(prefers-reduced-motion:reduce){.phase11-related .phase11-related-links a{transition:none}.phase11-related .phase11-related-links a:hover{transform:none}}
