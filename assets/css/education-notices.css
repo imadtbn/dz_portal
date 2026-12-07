@@ -1,3 +1,5 @@
+@import url("./site-zellige-atmosphere.css?v=20261207-1");
+
 /* Education notices — scoped to education.html only; no global card overrides. */
 .education-notices .education-notices-grid {
   display: grid;
