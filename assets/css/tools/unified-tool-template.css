@@ -1,3 +1,5 @@
+@import url("../../site-zellige-atmosphere.css?v=20261207-1");
+
 /* Shared responsive tool-page template aligned with the age calculator. */
 .dz-unified-tool-page{margin:0;max-width:100%;overflow-x:clip;background:#f8faf8;color:#23372d;font-family:Tajawal,"Noto Sans Arabic",Arial,sans-serif}
 .dz-unified-tool-page *{box-sizing:border-box}

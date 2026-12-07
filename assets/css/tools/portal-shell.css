@@ -1,3 +1,5 @@
+@import url("../../site-zellige-atmosphere.css?v=20261207-1");
+
 /* Portal-owned shell guards for standalone tools pages. */
 body{max-width:100%;overflow-x:clip}
 body>header:not(.dz-unified-header),body>footer:not(.dz-unified-footer),main>footer{display:none!important}
