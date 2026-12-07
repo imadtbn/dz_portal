@@ -36,9 +36,9 @@ def canonical_pages() -> dict[str, Path]:
         soup = BeautifulSoup(path.read_text(encoding="utf-8", errors="ignore"), "html.parser")
         if not soup.head or not soup.title:
             continue
-        robots = " ".join((m.get("content") or "") for m in soup.find_all("meta", attrs={"name": ["robots", "googlebot", "bingbot"]})).lower()
-        if "noindex" in robots:
-            continue
+        robots_meta = soup.find_all("meta", attrs={"name": ["robots", "googlebot", "bingbot"]})
+        if any("noindex" in (meta.get("content") or "").lower() for meta in robots_meta):
+            fail(f"noindex directive found in public HTML page: {path}")
         links = soup.find_all("link", rel=lambda value: value and "canonical" in (value if isinstance(value, str) else " ".join(value)).lower())
         if len(links) != 1 or not links[0].get("href"):
             continue
@@ -78,11 +78,9 @@ def main() -> None:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if "User-agent: *" not in robots or f"Sitemap: {BASE}sitemap.xml" not in robots:
         fail("robots.txt is missing the wildcard group or canonical sitemap declaration")
-    if any(line.strip().lower().startswith("disallow: /*?*") for line in robots.splitlines()):
-        fail("robots.txt blocks query URLs; SNTF trip canonicals must remain crawlable")
-    for rule in ("Disallow: /private/", "Disallow: /tmp/", "Disallow: /cgi-bin/"):
-        if rule not in robots:
-            fail(f"robots.txt missing private-path protection: {rule}")
+    directives = [line.strip().lower() for line in robots.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+    if "allow: /" not in directives or any(line.startswith("disallow:") for line in directives):
+        fail("robots.txt must allow all paths without Disallow rules")
     for node in nodes:
         loc = node.findtext(f"{{{SM}}}loc")
         path = expected.get(loc)
