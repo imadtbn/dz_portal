@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import copy
 import json
-import re
 import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
@@ -40,13 +39,6 @@ def page_url(path: Path) -> str:
     return urljoin(BASE, relative)
 
 
-def is_noindex(soup: BeautifulSoup) -> bool:
-    for meta in soup.find_all("meta", attrs={"name": re.compile(r"^(robots|googlebot|bingbot)$", re.I)}):
-        if "noindex" in (meta.get("content") or "").lower():
-            return True
-    return False
-
-
 def canonical_pages() -> dict[str, tuple[Path, BeautifulSoup]]:
     pages: dict[str, tuple[Path, BeautifulSoup]] = {}
     excluded_parts = {".git", "node_modules", ".venv", "venv", "_site"}
@@ -54,7 +46,7 @@ def canonical_pages() -> dict[str, tuple[Path, BeautifulSoup]]:
         if excluded_parts.intersection(path.parts):
             continue
         soup = BeautifulSoup(path.read_text(encoding="utf-8", errors="ignore"), "html.parser")
-        if not soup.head or not soup.title or is_noindex(soup):
+        if not soup.head or not soup.title:
             continue
         links = soup.find_all("link", rel=lambda value: value and "canonical" in (value if isinstance(value, str) else " ".join(value)).lower())
         if len(links) != 1 or not links[0].get("href"):
