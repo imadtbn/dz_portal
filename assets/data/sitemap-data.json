@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_from": "imadtbn/dz_portal main",
-  "generated_at": "2026-12-06",
+  "generated_at": "2026-12-07",
   "records": [
     {
       "section_name": "صفحات البوابة",
@@ -18,7 +18,7 @@
     {
       "section_name": "الأدلة",
       "sector_name": null,
-      "title": "البوابة الجزائرية للخدمات الرقمية",
+      "title": "دليل استخدام البوابة الجزائرية للخدمات الرقمية",
       "path": "guide.html",
       "content_type": "guide",
       "parent_sector_path": null,
@@ -31,7 +31,7 @@
     {
       "section_name": "الصفحة الرئيسية",
       "sector_name": null,
-      "title": "البوابة الجزائرية للخدمات الرقمية",
+      "title": "الرئيسية | البوابة الجزائرية للخدمات الرقمية",
       "path": "index.html",
       "content_type": "home",
       "parent_sector_path": null,
@@ -48,7 +48,7 @@
     {
       "section_name": "صفحات البوابة",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "من نحن",
       "path": "pages/about.html",
       "content_type": "page",
       "parent_sector_path": null,
@@ -61,7 +61,7 @@
     {
       "section_name": "صفحات البوابة",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "اتصل بنا",
       "path": "pages/contact.html",
       "content_type": "page",
       "parent_sector_path": null,
@@ -73,7 +73,7 @@
     {
       "section_name": "الإشعارات",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "منشورات وبلاغات وزارة التربية الوطنية",
       "path": "pages/education-notices/index.html",
       "content_type": "notices-index",
       "parent_sector_path": null,
@@ -223,7 +223,7 @@
     {
       "section_name": "صفحات البوابة",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "سياسة الخصوصية",
       "path": "pages/privacy.html",
       "content_type": "page",
       "parent_sector_path": null,
@@ -235,7 +235,7 @@
     {
       "section_name": "الإجراءات الرقمية",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "أضاحي العيد DZ",
       "path": "pages/process/adhahi.dz.html",
       "content_type": "procedure",
       "parent_sector_path": null,
@@ -247,7 +247,7 @@
     {
       "section_name": "الإجراءات الرقمية",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "الوكالة الوطنية للمقاول الذاتي",
       "path": "pages/process/anae.html",
       "content_type": "procedure",
       "parent_sector_path": null,
@@ -260,7 +260,7 @@
     {
       "section_name": "الإجراءات الرقمية",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "منصة أبوستيل",
       "path": "pages/process/apostille.html",
       "content_type": "procedure",
       "parent_sector_path": null,
@@ -272,7 +272,7 @@
     {
       "section_name": "الإجراءات الرقمية",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "برنامج جيل لجيل 777: التسجيل ومتابعة التكوين الرقمي",
       "path": "pages/process/arpce.html",
       "content_type": "procedure",
       "parent_sector_path": null,
@@ -286,7 +286,7 @@
     {
       "section_name": "الإجراءات الرقمية",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "منصة جيل لجيل 777 (ARPCE)",
       "path": "pages/process/arpce2.html",
       "content_type": "procedure",
       "parent_sector_path": null,
@@ -298,7 +298,7 @@
     {
       "section_name": "الإجراءات الرقمية",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "فضاء الأولياء: التسجيل والدخول ومتابعة التلاميذ",
       "path": "pages/process/awlyaa-process.html",
       "content_type": "procedure",
       "parent_sector_path": null,
@@ -324,7 +324,7 @@
     {
       "section_name": "الإجراءات الرقمية",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "تصريح بالضياع",
       "path": "pages/process/e-declaration.html",
       "content_type": "procedure",
       "parent_sector_path": null,
@@ -337,7 +337,7 @@
     {
       "section_name": "الإجراءات الرقمية",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "منصة محطتي نفطال E-Mahata: تسجيل طلب العجلات ومتابعته",
       "path": "pages/process/e-mahata.naftal.html",
       "content_type": "procedure",
       "parent_sector_path": null,
@@ -370,7 +370,7 @@
     {
       "section_name": "الإجراءات الرقمية",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "إدلاء بشاهادة",
       "path": "pages/process/idlaa.html",
       "content_type": "procedure",
       "parent_sector_path": null,
@@ -383,7 +383,7 @@
     {
       "section_name": "الإجراءات الرقمية",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "مركبتي DZ: فحص المركبات والخدمات الرقمية",
       "path": "pages/process/markabatidz.html",
       "content_type": "procedure",
       "parent_sector_path": null,
@@ -396,7 +396,7 @@
     {
       "section_name": "الإجراءات الرقمية",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "التسجيل في التكوين المهني 2026",
       "path": "pages/process/takwin.html",
       "content_type": "procedure",
       "parent_sector_path": null,
@@ -411,7 +411,7 @@
     {
       "section_name": "صفحات البوابة",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "إحصائيات الخدمات الرقمية وتوزيعها على القطاعات",
       "path": "pages/statistics.html",
       "content_type": "page",
       "parent_sector_path": null,
@@ -423,7 +423,7 @@
     {
       "section_name": "صفحات البوابة",
       "sector_name": null,
-      "title": "البوابة الجزائرية",
+      "title": "شروط الاستخدام",
       "path": "pages/terms.html",
       "content_type": "page",
       "parent_sector_path": null,
@@ -3088,19 +3088,51 @@
         "yandex_eedcfd7f491ddd14.html صفحات البوابة"
       ],
       "status": "excluded"
+    },
+    {
+      "section_name": "القطاعات والخدمات",
+      "sector_name": "منصة أستاذنا التعليمية",
+      "title": "أستاذنا التعليمية: الفروض والاختبارات وحساب المعدل",
+      "path": "sectors/ostadna.html",
+      "content_type": "sector",
+      "parent_sector_path": null,
+      "keywords": [
+        "أستاذنا التعليمية",
+        "منصة أستاذنا",
+        "فروض واختبارات الابتدائي والمتوسط والبكالوريا",
+        "دروس وملخصات",
+        "حساب المعدل",
+        "تقييم المكتسبات",
+        "أدوات الأستاذ"
+      ],
+      "status": "displayable"
+    },
+    {
+      "section_name": "صفحات البوابة",
+      "sector_name": null,
+      "title": "خريطة الموقع",
+      "path": "sitemap.html",
+      "content_type": "page",
+      "parent_sector_path": null,
+      "keywords": [
+        "خريطة الموقع",
+        "دليل صفحات البوابة",
+        "القطاعات والخدمات والأدوات والإجراءات والإشعارات والفيديوهات"
+      ],
+      "status": "displayable"
     }
   ],
   "summary": {
-    "html_files_in_tree": 217,
-    "records": 218,
-    "displayable": 216,
+    "html_files_in_tree": 220,
+    "records": 220,
+    "displayable": 218,
     "excluded": 2,
     "duplicate_paths": 0,
     "missing_records": 0,
     "stale_records": 0,
     "invalid_parent_paths": 0,
     "by_content_type": {
-      "page": 8,
+      "page": 9,
       "guide": 1,
       "home": 1,
       "notices-index": 1,
@@ -3110,19 +3142,19 @@
       "tools-index": 1,
       "video": 9,
       "video-index": 1,
-      "sector": 81,
+      "sector": 82,
       "service": 30,
       "dynamic-service": 1
     },
     "by_section": {
-      "صفحات البوابة": 8,
+      "صفحات البوابة": 9,
       "الأدلة": 1,
       "الصفحة الرئيسية": 1,
       "الإشعارات": 11,
       "الإجراءات الرقمية": 13,
       "الأدوات الرقمية": 62,
       "الفيديوهات والشروحات": 10,
-      "القطاعات والخدمات": 112
+      "القطاعات والخدمات": 113
     }
   },
   "validation": {
