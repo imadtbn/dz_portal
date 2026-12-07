@@ -1,3 +1,5 @@
+@import url("./site-zellige-atmosphere.css?v=20261207-1");
+
 :root{color-scheme:light;--sm-primary:#006233;--sm-primary-dark:#004d26;--sm-bg:#f4f8f5;--sm-surface:#fff;--sm-text:#20352a;--sm-muted:#687b70;--sm-border:#dce9e0;--sm-soft:#eaf5ed;--sm-shadow:0 8px 24px rgba(14,57,31,.07)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
