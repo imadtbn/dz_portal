@@ -478,63 +478,83 @@
     </div>
 
     <!-- Sonelgaz Alert -->
-    <!--
-        <div id="securityAlert" class="alert-modal sonelgaz-theme">
+    <!-- تنبيه السلامة من التسمم بأحادي أكسيد الكربون -->
+    <div id="securityAlert" class="alert-modal sonelgaz-theme" role="alertdialog" aria-modal="true"
+        aria-labelledby="securityAlertTitle" aria-describedby="securityAlertIntro">
         <div class="alert-content">
-            <button class="alert-close" aria-label="إغلاق">
+            <button class="alert-close" type="button" aria-label="إغلاق">
                 &times;
             </button>
+
             <div class="alert-icon">
-                <i class="fas fa-bolt"></i>
+                <i class="fas fa-house-medical" aria-hidden="true"></i>
             </div>
+
             <span class="alert-badge">
-                <i class="fas fa-sun"></i>
-                حملة الترشيد الصيفية
+                <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+                تنبيه للوقاية من الاختناق
             </span>
-            <h2>معًا لصيف مريح واستهلاك مسؤول</h2>
-            <p class="alert-intro">
-                خلال فترات الذروة، يساهم ترشيد استهلاك الكهرباء في ضمان استمرارية التموين لجميع المواطنين.
+
+            <h2 id="securityAlertTitle">احمِ عائلتك من التسمم بأحادي أكسيد الكربون</h2>
+
+            <p class="alert-intro" id="securityAlertIntro">
+                أحادي أكسيد الكربون (CO) غاز سام لا لون له ولا رائحة، وقد ينتج عن الاحتراق غير الكامل في المدافئ
+                وسخانات المياه وأجهزة الغاز. لا تنتظر ظهور رائحة لاكتشافه؛ فقد يكون وجوده خطيراً دون أن تشعر.
             </p>
+
             <div class="tips-list">
                 <div class="tip-item">
-                    <i class="fas fa-clock"></i>
+                    <i class="fas fa-heart-pulse" aria-hidden="true"></i>
                     <span>
-                        <strong>أوقات الذروة:</strong><br>
-                        من <strong>13:00 إلى 16:00</strong>
-                        ومن <strong>20:00 إلى 22:00</strong>.
+                        <strong>انتبه إلى الأعراض:</strong>
+                        صداع مفاجئ، دوخة، غثيان أو قيء، تعب غير معتاد، اضطراب الرؤية أو صعوبة التنفس.
+                        ظهور هذه العلامات لدى أكثر من شخص داخل المنزل يستدعي مغادرته فوراً.
                     </span>
                 </div>
 
                 <div class="tip-item">
-                    <i class="fas fa-snowflake"></i>
+                    <i class="fas fa-shield-heart" aria-hidden="true"></i>
                     <span>
-                        اضبطوا جهاز التكييف على <strong>25°</strong> للحصول على راحة أفضل مع تقليل استهلاك الطاقة.
+                        <strong>للوقاية داخل المنزل:</strong>
+                        لا تسد فتحات التهوية، وهوِّ المنزل بانتظام، واطلب صيانة المدافئ وسخانات المياه
+                        وقنوات تصريف الغازات من تقني مؤهل ومعتمد.
                     </span>
                 </div>
 
                 <div class="tip-item">
-                    <i class="fas fa-plug"></i>
+                    <i class="fas fa-house-chimney" aria-hidden="true"></i>
                     <span>
-                        أجّلوا تشغيل الأجهزة الكهربائية غير الضرورية وافصلوا الأجهزة غير المستعملة.
+                        <strong>تجنب مصادر الخطر:</strong>
+                        لا تستعمل الطابونة أو موقد الطبخ للتدفئة، ولا تشغّل محرك سيارة داخل مرآب مغلق،
+                        وثبّت كاشفاً لأحادي أكسيد الكربون وتأكد من سلامة بطاريته.
                     </span>
                 </div>
 
+                <div class="tip-item">
+                    <i class="fas fa-person-walking-arrow-right" aria-hidden="true"></i>
+                    <span>
+                        <strong>عند الاشتباه في التسمم:</strong>
+                        أخرج جميع الموجودين إلى الهواء الطلق فوراً دون تعريض نفسك للخطر، واتصل بالحماية المدنية
+                        من مكان آمن على <strong>14</strong> أو الرقم الأخضر <strong>1021</strong>.
+                        لا تعد إلى المنزل قبل التأكد من زوال الخطر والسماح بذلك من الجهات المختصة.
+                    </span>
+                </div>
             </div>
 
             <button class="alert-btn" type="button">
-                <i class="fas fa-check-circle"></i>
-                فهمت
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                فهمت، سألتزم بإجراءات السلامة
             </button>
 
             <p class="alert-footer">
-                <i class="fas fa-lightbulb"></i>
-                الاقتصاد في الطاقة مسؤولية الجميع • سونلغاز ترافقكم 24/24
+                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                إرشادات الوقاية وفق توجيهات
+                <a href="https://dgpc.dz/إجراءات-وقائية-للحد-من-خطرحوادث-غاز-أح/"
+                    target="_blank" rel="noopener noreferrer">المديرية العامة للحماية المدنية</a>.
+                الوقاية والصيانة الدورية تنقذ الأرواح.
             </p>
-
         </div>
-
     </div>
-     -->
 
 
     <!-- Main Content -->
