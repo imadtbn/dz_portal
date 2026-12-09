@@ -195,3 +195,10 @@
 #guide-hsbc{--guide-accent:#db292f;--guide-accent-dark:#9c1f25;--guide-soft:#fff1f1;--guide-border:#f0d7d8}
 #guide-citi{--guide-accent:#2864a0;--guide-accent-dark:#1b456e;--guide-soft:#eef4fa;--guide-border:#d7e3ef}
 #guide-fransabank{--guide-accent:#34715d;--guide-accent-dark:#234d40;--guide-soft:#eff7f3;--guide-border:#d8e9e1}
+
+
+/* Insurance digital guides — phase 2 */
+#guide-amana{--guide-accent:#28735a;--guide-accent-dark:#1c503e;--guide-soft:#eef7f2;--guide-border:#d7e9df}
+#guide-gig{--guide-accent:#2876a0;--guide-accent-dark:#1b506d;--guide-soft:#eef6fa;--guide-border:#d7e7ef}
+#guide-macir-vie{--guide-accent:#4f7658;--guide-accent-dark:#35523d;--guide-soft:#f0f6f0;--guide-border:#dce9dc}
+#guide-saa{--guide-accent:#286b83;--guide-accent-dark:#1c4b5d;--guide-soft:#eef7fa;--guide-border:#d6e8ee}
