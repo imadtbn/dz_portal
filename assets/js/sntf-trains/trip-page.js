@@ -69,6 +69,9 @@ function updateIndexing(){
  document.querySelector('meta[name="description"]').content=description;
  document.querySelector('meta[property="og:title"]').content=name;
  document.querySelector('meta[property="og:description"]').content=description;
+ document.querySelector('meta[name="twitter:title"]').content=name;
+ document.querySelector('meta[name="twitter:description"]').content=description;
+ document.querySelector('meta[name="twitter:url"]').content=url;
 }
 const clock=value=>{
  if(!Number.isFinite(mins(value)))return '<span class="unknown">غير منشور</span>';

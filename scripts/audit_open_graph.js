@@ -34,7 +34,19 @@ function isAbsoluteHttpUrl(value) {
   try { const url = new URL(value); return url.protocol === 'http:' || url.protocol === 'https:'; }
   catch { return false; }
 }
-function main() {
+async function checkImageUrl(url) {
+  if (!isAbsoluteHttpUrl(url)) return { reachable: false, status: '', error: 'invalid URL' };
+  try {
+    let response = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(12000) });
+    if (response.status === 405 || response.status === 403) {
+      response = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-0' }, redirect: 'follow', signal: AbortSignal.timeout(12000) });
+    }
+    return { reachable: response.ok, status: response.status, error: response.ok ? '' : response.statusText || 'HTTP error' };
+  } catch (error) {
+    return { reachable: false, status: '', error: error.name === 'TimeoutError' ? 'timeout' : error.message };
+  }
+}
+async function main() {
   if (!fs.existsSync(SITEMAP_PATH)) throw new Error('Missing assets/data/sitemap-data.json');
   const sitemap = JSON.parse(fs.readFileSync(SITEMAP_PATH, 'utf8'));
   const pages = (sitemap.records || []).filter(record => TARGET_TYPES.has(record.content_type) && record.status === 'displayable');
@@ -45,8 +57,9 @@ function main() {
       path: page.path, title: page.title || '', content_type: page.content_type,
       file_exists: fs.existsSync(absolutePath), og_present: false, og_complete: false,
       og_duplicate_keys: [], og_missing: [], og_empty: [], og_image_valid: false,
-      og_url_valid: false, canonical: '', og_url: '', canonical_matches_og: '',
-      twitter_present: false, twitter_missing: [], twitter_duplicate_keys: [],
+      og_url_valid: false, og_image_reachable: false, og_image_http_status: '', og_image_check_error: '',
+      canonical: '', og_url: '', canonical_matches_og: '',
+      twitter_present: false, twitter_complete: false, twitter_missing: [], twitter_duplicate_keys: [],
       status: 'missing-file', notes: ''
     };
     if (!row.file_exists) {
@@ -68,8 +81,9 @@ function main() {
     row.og_missing = OG_REQUIRED.filter(key => !counts.has(key));
     row.og_empty = OG_REQUIRED.filter(key => counts.has(key) && !(values.get(key) || []).some(Boolean));
     row.og_duplicate_keys = ogKeys.filter(key => counts.get(key) > 1);
-    row.twitter_missing = TWITTER_REQUIRED.filter(key => !counts.has(key));
+    row.twitter_missing = TWITTER_REQUIRED.filter(key => !counts.has(key) || !(values.get(key) || []).some(Boolean));
     row.twitter_duplicate_keys = twitterKeys.filter(key => counts.get(key) > 1);
+    row.twitter_complete = row.twitter_missing.length === 0 && row.twitter_duplicate_keys.length === 0;
     row.og_url = (values.get('og:url') || [''])[0];
     row.og_image_valid = isAbsoluteHttpUrl((values.get('og:image') || [''])[0]);
     row.og_url_valid = isAbsoluteHttpUrl(row.og_url);
@@ -95,8 +109,26 @@ function main() {
     rows.push(row);
   }
 
+  const imageUrls = [...new Set(rows.filter(row => row.file_exists).map(row => row.path).map(pagePath => {
+    const html = fs.readFileSync(path.resolve(ROOT, pagePath), 'utf8');
+    return (extractMeta(html).find(item => item.key === 'og:image') || {}).content || '';
+  }).filter(isAbsoluteHttpUrl))];
+  const imageChecks = new Map(await Promise.all(imageUrls.map(async url => [url, await checkImageUrl(url)])));
+  for (const row of rows) {
+    if (!row.file_exists) continue;
+    const html = fs.readFileSync(path.resolve(ROOT, row.path), 'utf8');
+    const image = (extractMeta(html).find(item => item.key === 'og:image') || {}).content || '';
+    const check = imageChecks.get(image);
+    if (check) {
+      row.og_image_reachable = check.reachable;
+      row.og_image_http_status = check.status;
+      row.og_image_check_error = check.error;
+      if (!check.reachable) row.notes = [row.notes, 'og:image unreachable: ' + (check.status || check.error)].filter(Boolean).join(' | ');
+    }
+  }
+
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  const columns = ['path','title','content_type','file_exists','og_present','og_complete','status','og_missing','og_empty','og_duplicate_keys','og_url','og_url_valid','og_image_valid','canonical','canonical_matches_og','twitter_present','twitter_missing','twitter_duplicate_keys','notes'];
+  const columns = ['path','title','content_type','file_exists','og_present','og_complete','status','og_missing','og_empty','og_duplicate_keys','og_url','og_url_valid','og_image_valid','og_image_reachable','og_image_http_status','og_image_check_error','canonical','canonical_matches_og','twitter_present','twitter_complete','twitter_missing','twitter_duplicate_keys','notes'];
   const csv = [columns.map(csvCell).join(','), ...rows.map(row => columns.map(column => csvCell(Array.isArray(row[column]) ? row[column].join('; ') : row[column])).join(','))].join('\n') + '\n';
   fs.writeFileSync(path.join(OUTPUT_DIR, 'open-graph-audit.csv'), csv);
   const count = predicate => rows.filter(predicate).length;
@@ -105,14 +137,22 @@ function main() {
     ogPresent: count(row => row.og_present), ogMissing: count(row => !row.og_present),
     ogComplete: count(row => row.og_complete), ogIncompleteOrDuplicate: count(row => row.og_present && !row.og_complete),
     twitterPresent: count(row => row.twitter_present), twitterMissing: count(row => !row.twitter_present),
+    twitterComplete: count(row => row.twitter_complete),
+    twitterIncompleteOrDuplicate: count(row => row.twitter_present && !row.twitter_complete),
+    duplicateTwitterPages: count(row => row.twitter_duplicate_keys.length > 0),
+    ogImagesReachable: count(row => row.og_image_reachable),
+    ogImagesUnreachable: count(row => row.file_exists && row.og_image_valid && !row.og_image_reachable),
     duplicateOgPages: count(row => row.og_duplicate_keys.length > 0),
     canonicalOgMismatch: count(row => row.canonical_matches_og === 'false'),
     duplicateOgPaths: rows.filter(row => row.og_duplicate_keys.length > 0).map(row => row.path),
     incompleteOgPaths: rows.filter(row => row.og_present && !row.og_complete).map(row => row.path),
+    incompleteTwitterPaths: rows.filter(row => row.twitter_present && !row.twitter_complete).map(row => row.path),
+    canonicalMismatchPaths: rows.filter(row => row.canonical_matches_og === 'false').map(row => row.path),
+    unreachableImagePaths: rows.filter(row => row.file_exists && row.og_image_valid && !row.og_image_reachable).map(row => row.path),
     byType: Object.fromEntries([...TARGET_TYPES].map(type => [type, count(row => row.content_type === type)]))
   };
   const missingTagCounts = Object.fromEntries(OG_REQUIRED.map(key => [key, count(row => row.og_missing.includes(key) || row.og_empty.includes(key))]));
-  const problemRows = rows.filter(row => !row.og_complete || !row.twitter_present || row.twitter_missing.length || row.canonical_matches_og === 'false');
+  const problemRows = rows.filter(row => !row.og_complete || !row.twitter_complete || row.canonical_matches_og === 'false' || (row.og_image_valid && !row.og_image_reachable));
   const lines = [
     '# Open Graph audit — DZ Portal', '',
     '- Scope: displayable sector, service and dynamic-service HTML pages listed in assets/data/sitemap-data.json.',
@@ -127,6 +167,11 @@ function main() {
     '| Pages with incomplete or duplicate OG tags | ' + summary.ogIncompleteOrDuplicate + ' |',
     '| Pages with Twitter metadata | ' + summary.twitterPresent + ' |',
     '| Pages with no Twitter metadata | ' + summary.twitterMissing + ' |',
+    '| Pages with complete, non-duplicated Twitter Cards | ' + summary.twitterComplete + ' |',
+    '| Pages with incomplete or duplicate Twitter Cards | ' + summary.twitterIncompleteOrDuplicate + ' |',
+    '| Pages with duplicate Twitter keys | ' + summary.duplicateTwitterPages + ' |',
+    '| OG image URLs reachable over HTTP | ' + summary.ogImagesReachable + ' |',
+    '| OG image URLs unreachable or not verified | ' + summary.ogImagesUnreachable + ' |',
     '| Pages with duplicate OG keys | ' + summary.duplicateOgPages + ' |',
     '| Canonical / og:url mismatches | ' + summary.canonicalOgMismatch + ' |', '',
     '## Pages by content type', '', '| Type | Pages |', '|---|---:|',
@@ -138,10 +183,12 @@ function main() {
     '', '## Interpretation', '',
     '- complete-og means all five required OG tags exist exactly once with non-empty values, and og:url / og:image are absolute HTTP(S) URLs.',
     '- This is a source-code audit; it does not verify that social platforms can fetch images or render previews.',
+    '- Twitter completeness requires card, title, description and image exactly once with non-empty values.',
+    '- Image reachability is checked against the public URL using HTTP HEAD (or a minimal ranged GET fallback); this does not guarantee that every social crawler accepts the image.',
     '- Dynamic pages are assessed from their initial HTML; metadata injected later by JavaScript is not treated as crawler-visible metadata.', ''
   ];
   fs.writeFileSync(path.join(OUTPUT_DIR, 'open-graph-audit.md'), lines.join('\n'));
   console.log(JSON.stringify({ ...summary, missingRequiredTags: missingTagCounts, reports: OUTPUT_DIR }, null, 2));
   if (summary.filesMissing > 0) process.exitCode = 1;
 }
-main();
+main().catch(error => { console.error(error); process.exitCode = 1; });
