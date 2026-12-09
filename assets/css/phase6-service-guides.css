@@ -211,3 +211,16 @@
 #guide-sntf-overview,#guide-sntf-trains,#guide-sntf-schedule{--guide-accent:#9a6a18;--guide-accent-dark:#67460f;--guide-soft:#fbf6eb;--guide-border:#eee2c7}
 #guide-ooredoo-estorm{--guide-accent:#c32035;--guide-accent-dark:#861725;--guide-soft:#fff0f2;--guide-border:#f0d7dc}
 #guide-dgsn-e-declaration{--guide-accent:#245b8b;--guide-accent-dark:#183d5e;--guide-soft:#eef4fa;--guide-border:#d7e3ef}
+
+
+/* Phase 4 — official public-service and education guide accents */
+#guide-dronet-appointment{--guide-accent:#42657d;--guide-accent-dark:#2c4556;--guide-soft:#eef4f7;--guide-border:#d7e3e9}
+#guide-aapi-investor{--guide-accent:#28765d;--guide-accent-dark:#1b513f;--guide-soft:#eef7f2;--guide-border:#d6e9de}
+#guide-anpdp-complaint{--guide-accent:#53658f;--guide-accent-dark:#374563;--guide-soft:#f0f3fa;--guide-border:#dce3f0}
+#guide-cnr-retirement{--guide-accent:#36735d;--guide-accent-dark:#254f40;--guide-soft:#eff7f2;--guide-border:#d9e9df}
+#guide-environment-waste-exchange{--guide-accent:#477c4a;--guide-accent-dark:#315432;--guide-soft:#f0f7ef;--guide-border:#dce9d9}
+#guide-commerce-tawassol{--guide-accent:#98652b;--guide-accent-dark:#68451d;--guide-soft:#fbf5eb;--guide-border:#eee1cd}
+#guide-msport-taksport{--guide-accent:#315f91;--guide-accent-dark:#203f63;--guide-soft:#eef4fb;--guide-border:#d7e3f0}
+#guide-youthconnect-membership{--guide-accent:#77539a;--guide-accent-dark:#50386b;--guide-soft:#f5f0fa;--guide-border:#e4daee}
+#guide-ostad-platform{--guide-accent:#316b8b;--guide-accent-dark:#214a60;--guide-soft:#eef5f9;--guide-border:#d6e5ed}
+#guide-ostadna-learning{--guide-accent:#9a6a18;--guide-accent-dark:#67460f;--guide-soft:#fbf6eb;--guide-border:#eee2c9}
