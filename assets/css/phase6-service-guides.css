@@ -187,3 +187,11 @@
 #guide-cardif{--guide-accent:#3d7658;--guide-accent-dark:#2a523d;--guide-soft:#eff7f1;--guide-border:#d8e9dd}
 #guide-telephon{--guide-accent:#2f6c9b;--guide-accent-dark:#204b6c;--guide-soft:#eef5fb;--guide-border:#d7e6f0}
 #guide-nif{--guide-accent:#4c6686;--guide-accent-dark:#33475e;--guide-soft:#f0f4f8;--guide-border:#dce4ec}
+
+
+/* Bank digital guides — scoped accents for phase 1 */
+#guide-bank-abc{--guide-accent:#a8792a;--guide-accent-dark:#684a18;--guide-soft:#fbf6e9;--guide-border:#eee2c9}
+#guide-bna{--guide-accent:#245b91;--guide-accent-dark:#193e64;--guide-soft:#eef4fa;--guide-border:#d7e3f0}
+#guide-hsbc{--guide-accent:#db292f;--guide-accent-dark:#9c1f25;--guide-soft:#fff1f1;--guide-border:#f0d7d8}
+#guide-citi{--guide-accent:#2864a0;--guide-accent-dark:#1b456e;--guide-soft:#eef4fa;--guide-border:#d7e3ef}
+#guide-fransabank{--guide-accent:#34715d;--guide-accent-dark:#234d40;--guide-soft:#eff7f3;--guide-border:#d8e9e1}
