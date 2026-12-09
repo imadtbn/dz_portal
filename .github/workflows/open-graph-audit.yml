@@ -1,0 +1,43 @@
+name: Open Graph audit
+
+on:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - 'assets/data/sitemap-data.json'
+      - 'scripts/audit_open_graph.js'
+      - 'package.json'
+      - '.github/workflows/open-graph-audit.yml'
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'assets/data/sitemap-data.json'
+      - 'scripts/audit_open_graph.js'
+      - 'package.json'
+      - '.github/workflows/open-graph-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-graph-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Audit sector and service metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run Open Graph audit
+        run: npm run audit
+      - name: Upload audit reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-graph-audit-reports
+          path: reports/open-graph-audit/
+          if-no-files-found: error

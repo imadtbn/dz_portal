@@ -6,7 +6,8 @@
     "dev": "node server.js",
     "build": "echo 'Static site ready'",
     "start": "node server.js",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "audit": "node scripts/audit_open_graph.js"
   },
   "dependencies": {
     "express": "^4.21.2"
