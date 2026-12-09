@@ -1,0 +1,43 @@
+name: Sector guides inventory audit
+
+on:
+  pull_request:
+    paths:
+      - 'sectors/**/*.html'
+      - 'assets/data/sitemap-data.json'
+      - 'scripts/audit_sector_guides.js'
+      - 'package.json'
+      - '.github/workflows/sector-guides-audit.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'sectors/**/*.html'
+      - 'assets/data/sitemap-data.json'
+      - 'scripts/audit_sector_guides.js'
+      - 'package.json'
+      - '.github/workflows/sector-guides-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sector-guides-audit-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Inventory guides across sector pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run sector guides audit
+        run: npm run audit:guides
+      - name: Upload audit reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: sector-guides-audit-reports
+          path: reports/sector-guides-audit/
+          if-no-files-found: error
