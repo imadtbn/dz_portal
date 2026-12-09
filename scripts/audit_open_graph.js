@@ -123,6 +123,7 @@ async function main() {
       row.og_image_reachable = check.reachable;
       row.og_image_http_status = check.status;
       row.og_image_check_error = check.error;
+      if (!check.reachable) row.notes = [row.notes, 'og:image unreachable: ' + (check.status || check.error)].filter(Boolean).join(' | ');
     }
   }
 
@@ -145,6 +146,9 @@ async function main() {
     canonicalOgMismatch: count(row => row.canonical_matches_og === 'false'),
     duplicateOgPaths: rows.filter(row => row.og_duplicate_keys.length > 0).map(row => row.path),
     incompleteOgPaths: rows.filter(row => row.og_present && !row.og_complete).map(row => row.path),
+    incompleteTwitterPaths: rows.filter(row => row.twitter_present && !row.twitter_complete).map(row => row.path),
+    canonicalMismatchPaths: rows.filter(row => row.canonical_matches_og === 'false').map(row => row.path),
+    unreachableImagePaths: rows.filter(row => row.file_exists && row.og_image_valid && !row.og_image_reachable).map(row => row.path),
     byType: Object.fromEntries([...TARGET_TYPES].map(type => [type, count(row => row.content_type === type)]))
   };
   const missingTagCounts = Object.fromEntries(OG_REQUIRED.map(key => [key, count(row => row.og_missing.includes(key) || row.og_empty.includes(key))]));
