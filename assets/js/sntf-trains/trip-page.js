@@ -63,7 +63,7 @@ function updateIndexing(){
    {'@type':'ListItem',position:3,name,item:url}
   ]},service
  ]};
- $('trip-canonical').href=url;
+ $('canonical-link').href=url;
  $('trip-og-url').content=url;
  $('trip-schema').textContent=JSON.stringify(schema);
  document.querySelector('meta[name="description"]').content=description;
