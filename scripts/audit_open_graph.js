@@ -107,6 +107,8 @@ function main() {
     twitterPresent: count(row => row.twitter_present), twitterMissing: count(row => !row.twitter_present),
     duplicateOgPages: count(row => row.og_duplicate_keys.length > 0),
     canonicalOgMismatch: count(row => row.canonical_matches_og === 'false'),
+    duplicateOgPaths: rows.filter(row => row.og_duplicate_keys.length > 0).map(row => row.path),
+    incompleteOgPaths: rows.filter(row => row.og_present && !row.og_complete).map(row => row.path),
     byType: Object.fromEntries([...TARGET_TYPES].map(type => [type, count(row => row.content_type === type)]))
   };
   const missingTagCounts = Object.fromEntries(OG_REQUIRED.map(key => [key, count(row => row.og_missing.includes(key) || row.og_empty.includes(key))]));
