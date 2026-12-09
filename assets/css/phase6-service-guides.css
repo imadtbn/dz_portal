@@ -202,3 +202,12 @@
 #guide-gig{--guide-accent:#2876a0;--guide-accent-dark:#1b506d;--guide-soft:#eef6fa;--guide-border:#d7e7ef}
 #guide-macir-vie{--guide-accent:#4f7658;--guide-accent-dark:#35523d;--guide-soft:#f0f6f0;--guide-border:#dce9dc}
 #guide-saa{--guide-accent:#286b83;--guide-accent-dark:#1c4b5d;--guide-soft:#eef7fa;--guide-border:#d6e8ee}
+
+
+/* Digital services guides — phase 3 */
+#guide-seor-payment{--guide-accent:#167c82;--guide-accent-dark:#0d5559;--guide-soft:#edf8f8;--guide-border:#d1e9e9}
+#guide-creg-iltimess{--guide-accent:#315f91;--guide-accent-dark:#203f63;--guide-soft:#eef4fb;--guide-border:#d7e3f0}
+#guide-hatplc-balighna{--guide-accent:#7756a5;--guide-accent-dark:#4e3870;--guide-soft:#f5f0fb;--guide-border:#e5dcf0}
+#guide-sntf-overview,#guide-sntf-trains,#guide-sntf-schedule{--guide-accent:#9a6a18;--guide-accent-dark:#67460f;--guide-soft:#fbf6eb;--guide-border:#eee2c7}
+#guide-ooredoo-estorm{--guide-accent:#c32035;--guide-accent-dark:#861725;--guide-soft:#fff0f2;--guide-border:#f0d7dc}
+#guide-dgsn-e-declaration{--guide-accent:#245b8b;--guide-accent-dark:#183d5e;--guide-soft:#eef4fa;--guide-border:#d7e3ef}
