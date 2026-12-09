@@ -21,7 +21,7 @@ function inspect(filePath) {
   if (!absolute.startsWith(ROOT + path.sep) || !fs.existsSync(absolute)) return { path:filePath, exists:false, classification:'missing-file', evidence:[] };
   const html = read(absolute);
   const body = (html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i) || [null, html])[1];
-  const clean = body.replace(/<!--[\s\S]*?-->/g, ' ');
+  const clean = body.replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
   const classes = [...clean.matchAll(/\bclass\s*=\s*["']([^"']+)["']/gi)].map(m => m[1]);
   const explicit = classes.filter(value => EXPLICIT_GUIDE.test(value));
   const related = classes.filter(value => RELATED_ONLY.test(value));
