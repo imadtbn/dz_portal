@@ -101,6 +101,6 @@ function main() {
     '- التصنيف آلي مبني على HTML؛ يلزم تدقيق تحريري للحالات النصية غير النمطية قبل تعميم القالب.',''
   ].join('\n');
   fs.writeFileSync(path.join(OUT,'sector-guides-audit.md'),md);
-  console.log(JSON.stringify(summary,null,2));
+  console.log(JSON.stringify({...summary,by_sector:groupRows.map(({sector_path,sector,total,with_guides,without_guides,related_only,mention_only,pages_with_guides,pages_without_guides})=>({sector_path,sector,total,with_guides,without_guides,related_only,mention_only,pages_with_guides,pages_without_guides}))},null,2));
 }
 main();
