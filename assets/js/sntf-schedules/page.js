@@ -11,8 +11,14 @@ if(!schedule){
  const url=new URL('sntf-schedule.html',location.href);url.searchParams.set('schedule',schedule.id);const canonicalURL=new URL('sntf-schedule.html',location.href);
  const imageURL=new URL(schedule.image,location.href).href,title='جدول قطارات '+schedule.title,description='راجع الجدول المصوّر لخط '+schedule.title+' ضمن '+schedule.category+' مع التكبير والسحب وملء الشاشة.';
  document.title=title+' | البوابة الجزائرية';document.querySelector('meta[name="description"]').content=description;document.querySelector('link[rel="canonical"]').href=canonicalURL.href;
- for(const [key,value] of Object.entries({title:document.title,description,url:url.href,image:imageURL}))document.querySelector('meta[property="og:'+key+'"]').content=key==='url'?canonicalURL.href:value;
- for(const [key,value] of Object.entries({title:document.title,description,image:imageURL})){const meta=document.createElement('meta');meta.name='twitter:'+key;meta.content=value;document.head.append(meta)}
+ for(const [key,value] of Object.entries({title:document.title,description,url:canonicalURL.href,image:imageURL}))document.querySelector('meta[property="og:'+key+'"]').content=value;
+ const imageAlt='جدول قطارات '+schedule.title;
+ for(const [key,value] of Object.entries({title:document.title,description,url:canonicalURL.href,image:imageURL,'image:alt':imageAlt})){
+  const meta=document.querySelector('meta[name="twitter:'+key+'"]');
+  if(meta)meta.content=value;
+ }
+ const ogImageAlt=document.querySelector('meta[property="og:image:alt"]');
+ if(ogImageAlt)ogImageAlt.content=imageAlt;
  $('schedule-title').textContent=title;$('schedule-category').textContent=schedule.category;$('crumb-category').textContent=schedule.category;$('crumb-category').href='sntf.html#'+schedule.anchor;$('crumb-title').textContent=schedule.title;
  $('info-title').textContent=schedule.title;$('info-category').textContent=schedule.category;$('hero-image').src=schedule.hero;$('hero-image').alt=schedule.anchor==='suburban'?'قطار ضاحية الجزائر':'السكك الحديدية الجزائرية';$('dialog-title').textContent=title;
  const favoriteButton=document.createElement('button');favoriteButton.type='button';favoriteButton.className='schedule-button';favoriteButton.dataset.favoriteToggle='true';favoriteButton.dataset.favoriteType='schedule';favoriteButton.dataset.favoriteId=schedule.id;favoriteButton.dataset.favoriteTitle=schedule.title;favoriteButton.dataset.favoriteUrl=url.href;favoriteButton.dataset.favoriteCategory=schedule.category;favoriteButton.dataset.favoriteFrom=schedule.from||'';favoriteButton.dataset.favoriteTo=schedule.to||'';favoriteButton.dataset.favoriteRouteId=schedule.routeId||'';favoriteButton.innerHTML='<i class="fa-regular fa-heart" aria-hidden="true"></i> <span data-favorite-label>إضافة للمفضلات</span>';favoriteButton.setAttribute('aria-label','إضافة جدول '+schedule.title+' إلى المفضلات');document.querySelector('.schedule-info').append(favoriteButton);window.DZFavorites?.refreshButtons();
