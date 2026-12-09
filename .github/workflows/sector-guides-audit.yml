@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sector-guides-audit-\${{ github.ref }}
+  group: sector-guides-audit-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
