@@ -316,7 +316,7 @@ body.dark-mode .phase11-related .phase11-note{background:#403823;color:#f2dfb1}
 .phase11-related .service-info{min-width:0;flex:1}
 .phase11-related .service-info h4{margin:0 0 .3rem;color:#145b3b;line-height:1.55;overflow-wrap:anywhere}
 .phase11-related .service-info p{margin:0;color:#586b60;font-size:.92rem;line-height:1.7;overflow-wrap:anywhere}
-.phase11-related a:not(.service-item):not(.phase11-related-links a){color:#087443;font-weight:750;text-decoration-thickness:1px;text-underline-offset:3px}
+.phase11-related > p a{color:#087443;font-weight:750;text-decoration-thickness:1px;text-underline-offset:3px}
 .phase11-related a:focus-visible{outline:3px solid rgba(8,116,67,.35);outline-offset:3px}
 body.dark-mode .phase11-related .service-count{border-color:#40594b;color:#c9ead7;background:#293a31}
 body.dark-mode .phase11-related .service-item{border-color:#40594b;color:#d7f0e0;background:#293a31}
