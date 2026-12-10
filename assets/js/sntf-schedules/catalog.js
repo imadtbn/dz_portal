@@ -478,6 +478,32 @@ export const schedules = [
     "height": 1522
   },
   {
+    "id": "oran-chlef-oran",
+    "title": "الشلف - وهران - الشلف",
+    "category": "الخطوط الجهوية الغربية",
+    "anchor": "western-regional",
+    "image": "../assets/train-schedules/Western/oran-chlef-oran.jpg",
+    "hero": "../assets/images/sntf.jpg",
+    "from": "",
+    "to": "",
+    "fromId": "",
+    "toId": "",
+    "routeId": ""
+  },
+  {
+    "id": "telagh-oran-saida-frenda",
+    "title": "تلاغ - وهران - سعيدة - فرندة",
+    "category": "الخطوط الجهوية الغربية",
+    "anchor": "western-regional",
+    "image": "../assets/train-schedules/Western/telagh-oran-saida-frenda.jpg",
+    "hero": "../assets/images/sntf.jpg",
+    "from": "",
+    "to": "",
+    "fromId": "",
+    "toId": "",
+    "routeId": ""
+  },
+  {
     "id": "agha-batna",
     "title": "آغا - باتنة",
     "category": "الخطوط الجهوية الشرقية",
@@ -493,7 +519,7 @@ export const schedules = [
     "height": 1536
   }
 ];
-const legacyScheduleAliases = Object.freeze({"alger-annaba-tj":"alger-annaba"});
+const legacyScheduleAliases = Object.freeze({"alger-annaba-tj":"alger-annaba","agha":"agha-chlef-oran","chlef-oran":"oran-chlef-oran","telagh":"telagh-oran-saida-frenda"});
 export const findSchedule = value => {
  const id = typeof value === 'string'
   ? value.trim().toLowerCase().replace(/[\s_]+/g, '-').replace(/-+/g, '-')
