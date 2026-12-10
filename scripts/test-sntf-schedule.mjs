@@ -43,6 +43,6 @@ assert.equal(findSchedule('agha').id,'agha-chlef-oran','Legacy Agha card ID reso
 assert.equal(findSchedule('chlef'),undefined,'Station name Chlef is not guessed as a timetable ID');
 assert.equal(module.schedulePageForImage('../assets/train-schedules/Western/oran-chlef-oran.jpg'),'sntf-schedule.html?schedule=oran-chlef-oran');
 assert.equal(module.schedulePageForImage('../assets/train-schedules/Western/telagh-oran-saida-frenda.jpg'),'sntf-schedule.html?schedule=telagh-oran-saida-frenda');
-assert(sector.includes('sntf-schedule.html?schedule=oran-chlef-oran'),'Chlef-Oran card links to its canonical timetable');
-assert(sector.includes('sntf-schedule.html?schedule=telagh-oran-saida-frenda'),'Telagh card links to its canonical timetable');
-assert(sector.includes('sntf-schedule.html?schedule=agha-chlef-oran'),'Agha card links to its canonical timetable');
+assert(gallery.includes('sntf-schedule.html?schedule=oran-chlef-oran'),'Chlef-Oran card links to its canonical timetable');
+assert(gallery.includes('sntf-schedule.html?schedule=telagh-oran-saida-frenda'),'Telagh card links to its canonical timetable');
+assert(gallery.includes('sntf-schedule.html?schedule=agha-chlef-oran'),'Agha card links to its canonical timetable');
