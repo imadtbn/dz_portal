@@ -496,7 +496,7 @@ export const schedules = [
 const legacyScheduleAliases = Object.freeze({"alger-annaba-tj":"alger-annaba"});
 export const findSchedule = value => {
  const id = typeof value === 'string'
-  ? value.trim().toLowerCase().replace(/[\\s_]+/g, '-').replace(/-+/g, '-')
+  ? value.trim().toLowerCase().replace(/[\s_]+/g, '-').replace(/-+/g, '-')
   : '';
  if (!id) return undefined;
  return schedules.find(s => s.id === id)
