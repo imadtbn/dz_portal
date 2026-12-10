@@ -494,7 +494,15 @@ export const schedules = [
   }
 ];
 const legacyScheduleAliases = Object.freeze({"alger-annaba-tj":"alger-annaba"});
-export const findSchedule = id => schedules.find(s => s.id === id) || schedules.find(s => s.id === legacyScheduleAliases[id]) || schedules.find(s => s.id + "-" + ({suburban:"suburban","eastern-regional":"eastern","western-regional":"western","sahara-plateau-regional":"sahara",international:"international"}[s.anchor]) === id);
+export const findSchedule = value => {
+ const id = typeof value === 'string'
+  ? value.trim().toLowerCase().replace(/[\\s_]+/g, '-').replace(/-+/g, '-')
+  : '';
+ if (!id) return undefined;
+ return schedules.find(s => s.id === id)
+  || schedules.find(s => s.id === legacyScheduleAliases[id])
+  || schedules.find(s => s.id + "-" + ({suburban:"suburban","eastern-regional":"eastern","western-regional":"western","sahara-plateau-regional":"sahara",international:"international"}[s.anchor]) === id);
+};
 
 // Only known timetable images on this project can resolve to a viewer page.
 export function schedulePageForImage(value){
