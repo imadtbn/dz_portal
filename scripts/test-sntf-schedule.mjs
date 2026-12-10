@@ -35,3 +35,14 @@ assert(catalogSource.includes('replace(/[\\s_]+/g'),'Schedule normalization hand
 assert.equal(html.match(/name="robots"/g)?.length,1,'Exactly one static robots directive exists');
 assert(html.includes('name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"'),'Static robots directive permits indexing');
 assert.equal((html.match(/id="schedule-schema"/g)||[]).length,1,'Only one dynamic schedule schema target exists');
+
+assert.equal(findSchedule('chlef-oran').id,'oran-chlef-oran','Legacy Chlef-Oran image ID resolves to its verified timetable');
+assert.equal(findSchedule('telagh-oran-saida-frenda').image,'../assets/train-schedules/Western/telagh-oran-saida-frenda.jpg','Telagh timetable resolves to the original image');
+assert.equal(findSchedule('telagh').id,'telagh-oran-saida-frenda','Legacy Telagh card ID resolves safely');
+assert.equal(findSchedule('agha').id,'agha-chlef-oran','Legacy Agha card ID resolves to its original image');
+assert.equal(findSchedule('chlef'),undefined,'Station name Chlef is not guessed as a timetable ID');
+assert.equal(module.schedulePageForImage('../assets/train-schedules/Western/oran-chlef-oran.jpg'),'sntf-schedule.html?schedule=oran-chlef-oran');
+assert.equal(module.schedulePageForImage('../assets/train-schedules/Western/telagh-oran-saida-frenda.jpg'),'sntf-schedule.html?schedule=telagh-oran-saida-frenda');
+assert(sector.includes('sntf-schedule.html?schedule=oran-chlef-oran'),'Chlef-Oran card links to its canonical timetable');
+assert(sector.includes('sntf-schedule.html?schedule=telagh-oran-saida-frenda'),'Telagh card links to its canonical timetable');
+assert(sector.includes('sntf-schedule.html?schedule=agha-chlef-oran'),'Agha card links to its canonical timetable');
