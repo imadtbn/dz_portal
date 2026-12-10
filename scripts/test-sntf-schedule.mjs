@@ -27,3 +27,11 @@ assert.equal(module.schedulePageForImage('https://imadtbn.github.io/dz_portal/as
 assert.equal(module.schedulePageForImage('../assets/train-schedules/Eastern/agha-batna.png'),'sntf-schedule.html?schedule=agha-batna');
 assert.equal(module.schedulePageForImage('https://evil.example/assets/train-schedules/suburban/alger-thenia.png'),'');
 assert.equal(module.schedulePageForImage('../assets/train-schedules/missing.png'),'');
+
+const pageJs=readFileSync('assets/js/sntf-schedules/page.js','utf8');
+const catalogSource=readFileSync('assets/js/sntf-schedules/catalog.js','utf8');
+assert(pageJs.includes('const canonicalURL=url;'),'Valid schedule canonical retains its schedule query parameter');
+assert(catalogSource.includes('replace(/[\\s_]+/g'),'Schedule normalization handles whitespace and underscores');
+assert.equal(html.match(/name="robots"/g)?.length,1,'Exactly one static robots directive exists');
+assert(html.includes('name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"'),'Static robots directive permits indexing');
+assert.equal((html.match(/id="schedule-schema"/g)||[]).length,1,'Only one dynamic schedule schema target exists');
