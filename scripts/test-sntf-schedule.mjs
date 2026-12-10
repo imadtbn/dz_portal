@@ -5,6 +5,9 @@ const {schedules,findSchedule}=module,html=readFileSync('sectors/sntf-schedule.h
 assert.equal(new Set(schedules.map(s=>s.id)).size,schedules.length,'Schedule IDs are unique');
 assert.equal(findSchedule('alger-thenia').image,'../assets/train-schedules/suburban/alger-thenia.png');
 assert.equal(findSchedule('alger-thenia-suburban'),findSchedule('alger-thenia'),'Old gallery IDs resolve to the canonical schedule');
+assert.equal(findSchedule(' ALGER-THENIA '),findSchedule('alger-thenia'),'Query identifiers ignore surrounding whitespace and case');
+assert.equal(findSchedule('alger_thenia'),findSchedule('alger-thenia'),'Legacy underscore identifiers resolve safely');
+assert.equal(findSchedule('alger-annaba-tj'),findSchedule('alger-annaba'),'Known legacy aliases remain supported');
 for(const id of ['',null,'../evil.png','https://example.com/image.png'])assert.equal(findSchedule(id),undefined,'Unknown IDs cannot choose a free image path');
 for(const s of schedules){
  assert(existsSync(s.image.replace('../','')),'Registered image exists: '+s.id);
