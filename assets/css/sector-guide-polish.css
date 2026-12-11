@@ -325,3 +325,37 @@ body.dark-mode .phase11-related .service-info p{color:#d0ddd5}
 body.dark-mode .phase11-related .service-item:hover{border-color:#6a9b7c;background:#304638}
 @media(max-width:600px){.phase11-related{margin-block:1.1rem;padding:1rem;border-radius:15px}.phase11-related .section-header-card{align-items:flex-start}.phase11-related .phase11-steps{grid-template-columns:minmax(0,1fr)}.phase11-related .phase11-related-links,.phase11-related .services-grid{grid-template-columns:minmax(0,1fr)}.phase11-related .phase11-related-links a,.phase11-related .service-item{width:100%;min-width:0}}
 @media(prefers-reduced-motion:reduce){.phase11-related .phase11-related-links a,.phase11-related .service-item{transition:none}.phase11-related .phase11-related-links a:hover,.phase11-related .service-item:hover{transform:none}}
+
+
+/* ANEM guide: shared phase11 layout for steps, security notes, FAQ and related paths */
+.anem-guide .phase11-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.anem-guide .phase11-steps li{min-height:118px}
+.anem-guide .phase11-steps li>div span{display:block}
+.anem-guide .phase11-steps li a{color:#087443;font-weight:800;text-decoration-thickness:1px;text-underline-offset:3px}
+.anem-guide .phase11-note{align-items:flex-start}
+.anem-guide .phase11-note p{line-height:1.85}
+.anem-guide .anem-security-note{border-inline-start-color:#087443;color:#315442;background:#edf8f1}
+.anem-guide .anem-security-note>i{color:#087443}
+.anem-guide code{padding:.1rem .35rem;border:1px solid #d8e8dd;border-radius:6px;color:#075c3b;background:#f1f8f3;direction:ltr;unicode-bidi:isolate}
+.anem-guide .phase11-faq{margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid #dcebe1}
+.anem-guide .phase11-faq h4{display:flex;align-items:center;gap:.55rem;margin:0 0 .85rem;color:#145b3b;font-size:1.05rem;line-height:1.7}
+.anem-guide .phase11-faq h4 i{color:#087443}
+.anem-guide .phase11-faq details{margin:.65rem 0;border:1px solid #dce9e0;border-radius:12px;background:rgba(255,255,255,.82);overflow:hidden}
+.anem-guide .phase11-faq summary{position:relative;padding:.85rem 2.6rem .85rem .9rem;color:#234b36;font-weight:800;line-height:1.7;cursor:pointer;list-style:none}
+.anem-guide .phase11-faq summary::-webkit-details-marker{display:none}
+.anem-guide .phase11-faq summary:before{content:"+";position:absolute;inset-inline-start:.9rem;top:50%;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;color:#087443;background:#eaf5ee;font-size:1.15rem;transform:translateY(-50%)}
+.anem-guide .phase11-faq details[open] summary{border-bottom:1px solid #e4eee7;background:#f6fbf7}
+.anem-guide .phase11-faq details[open] summary:before{content:"−"}
+.anem-guide .phase11-faq details p{margin:0;padding:.85rem .95rem;color:#4b6054;line-height:1.9}
+.anem-guide .phase11-faq a{color:#087443;font-weight:750;text-decoration-thickness:1px;text-underline-offset:3px}
+.anem-guide .phase11-related-links{margin-top:1.1rem}
+body.dark-mode .anem-guide .anem-security-note{border-color:#4e8a66;color:#d2ead9;background:#263c2e}
+body.dark-mode .anem-guide code{border-color:#40594b;color:#d7f0e0;background:#293a31}
+body.dark-mode .anem-guide .phase11-faq{border-color:#40594b}
+body.dark-mode .anem-guide .phase11-faq h4{color:#c9ead7}
+body.dark-mode .anem-guide .phase11-faq details{border-color:#40594b;background:#293a31}
+body.dark-mode .anem-guide .phase11-faq summary{color:#d7f0e0}
+body.dark-mode .anem-guide .phase11-faq details[open] summary{border-color:#40594b;background:#304638}
+body.dark-mode .anem-guide .phase11-faq details p{color:#d0ddd5}
+@media(max-width:760px){.anem-guide .phase11-steps{grid-template-columns:minmax(0,1fr)}.anem-guide .phase11-steps li{min-height:0}}
+@media(prefers-reduced-motion:reduce){.anem-guide .phase11-faq summary:before{transition:none}}
