@@ -359,3 +359,17 @@ body.dark-mode .anem-guide .phase11-faq details[open] summary{border-color:#4059
 body.dark-mode .anem-guide .phase11-faq details p{color:#d0ddd5}
 @media(max-width:760px){.anem-guide .phase11-steps{grid-template-columns:minmax(0,1fr)}.anem-guide .phase11-steps li{min-height:0}}
 @media(prefers-reduced-motion:reduce){.anem-guide .phase11-faq summary:before{transition:none}}
+
+/* Progres MESRS guide — unified phase11 guide and accessible FAQ */
+.progres-guide .phase11-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.progres-guide .phase11-steps li{min-height:112px}
+.progres-guide .phase11-steps li>div span{display:block}
+.progres-guide .progres-security-note{border-inline-start-color:#087443;color:#315442;background:#edf8f1}
+.progres-guide .progres-security-note>i{color:#087443}
+.progres-guide .progres-guide-shortcuts{margin-top:1rem}
+.progres-guide-faq .phase11-faq{margin-top:0;padding-top:0;border-top:0}
+.progres-guide-faq .phase11-faq details{margin:.7rem 0}
+.progres-guide-faq .phase11-faq summary{padding-inline-start:2.8rem;padding-inline-end:.95rem}
+.progres-guide-faq .phase11-faq summary:before{inset-inline-start:auto;inset-inline-end:.9rem}
+body.dark-mode .progres-guide .progres-security-note{border-color:#4e8a66;color:#d2ead9;background:#263c2e}
+@media(max-width:760px){.progres-guide .phase11-steps{grid-template-columns:minmax(0,1fr)}.progres-guide .phase11-steps li{min-height:0}}
