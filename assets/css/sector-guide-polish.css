@@ -404,3 +404,39 @@ body.dark-mode .dzexams-guide-faq .phase11-faq{border-color:#40594b}
 body.dark-mode .dzexams-guide-faq .phase11-faq h4{color:#c9ead7}
 @media(max-width:900px){.dzexams-guide .phase11-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.dzexams-guide .phase11-steps{grid-template-columns:minmax(0,1fr)}.dzexams-guide .phase11-steps li{min-height:0}}
+
+
+/* Unified procedural guides for vocational training and ARPCE services */
+.sector-service-guide{box-sizing:border-box;color:var(--text-color,#263b30)}
+.sector-service-guide *{box-sizing:border-box}
+.sector-service-guide .section-header-card{align-items:center}
+.sector-service-guide .phase11-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sector-service-guide .phase11-steps li{min-height:116px}
+.sector-service-guide .phase11-steps li>div{min-width:0}
+.sector-service-guide .phase11-steps li>div span{display:block}
+.sector-service-guide .phase11-steps li a{display:inline-flex;align-items:center;gap:.4rem;margin-top:.55rem;color:#087443;font-weight:800;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.sector-service-guide .phase11-note{align-items:flex-start}
+.sector-service-guide .phase11-note p{margin:0;line-height:1.9}
+.sector-service-guide .phase11-note a{color:#087443;font-weight:800;text-decoration-thickness:1px;text-underline-offset:3px}
+.sector-service-guide .phase11-related-links{margin-top:1rem}
+.sector-service-guide .phase11-related-links a{min-height:46px}
+.sector-service-guide .arpce-guide-path{margin-top:1.25rem;padding-top:1.1rem;border-top:1px solid #dcebe1}
+.sector-service-guide .arpce-guide-path h4{display:flex;align-items:center;gap:.6rem;margin:0 0 .85rem;color:#145b3b;font-size:1.05rem;line-height:1.7}
+.sector-service-guide .arpce-guide-path h4 i{display:inline-grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;color:#fff;background:#087443}
+.sector-service-guide .mfp-guide-note{border-inline-start-color:#087443;color:#315442;background:#edf8f1}
+.sector-service-guide .mfp-guide-note>i{color:#087443}
+.sector-service-guide .arpce-guide-note{margin-top:.9rem}
+body.dark-mode .sector-service-guide .arpce-guide-path{border-color:#40594b}
+body.dark-mode .sector-service-guide .arpce-guide-path h4{color:#c9ead7}
+body.dark-mode .sector-service-guide .phase11-steps li a,
+body.dark-mode .sector-service-guide .phase11-note a{color:#9bd7b0}
+body.dark-mode .sector-service-guide .mfp-guide-note{border-color:#4e8a66;color:#d2ead9;background:#263c2e}
+@media(max-width:760px){
+ .sector-service-guide .phase11-steps{grid-template-columns:minmax(0,1fr)}
+ .sector-service-guide .phase11-steps li{min-height:0}
+ .sector-service-guide .section-header-card{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ .sector-service-guide .phase11-related-links a{transition:none}
+ .sector-service-guide .phase11-related-links a:hover{transform:none}
+}
