@@ -386,3 +386,21 @@ body.dark-mode .progres-guide .progres-security-note{border-color:#4e8a66;color:
 body.dark-mode .awlyaa-guide .awlyaa-security-note{border-color:#4e8a66;color:#d2ead9;background:#263c2e}
 body.dark-mode .awlyaa-guide .awlyaa-security-note strong{color:#c9ead7}
 @media(max-width:760px){.awlyaa-guide .phase11-steps{grid-template-columns:minmax(0,1fr)}.awlyaa-guide .phase11-steps li{min-height:0}}
+
+
+/* DzExams guide — unified with the shared phase11 guide system */
+.dzexams-guide .phase11-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dzexams-guide .phase11-steps li{min-height:132px}
+.dzexams-guide .phase11-steps li>div span{display:block}
+.dzexams-guide .dzexams-resource-note{border-inline-start-color:#087443;color:#315442;background:#edf8f1}
+.dzexams-guide .dzexams-resource-note>i{color:#087443}
+.dzexams-guide-faq .phase11-faq{margin-top:0;padding-top:0;border-top:0}
+.dzexams-guide-faq .phase11-faq details{margin:.7rem 0}
+.dzexams-guide-faq .phase11-faq summary{padding-inline-start:2.8rem;padding-inline-end:.95rem}
+.dzexams-guide-faq .phase11-faq summary:before{inset-inline-start:auto;inset-inline-end:.9rem}
+.dzexams-guide-faq .phase11-faq details p{margin:0;padding:.85rem .95rem;line-height:1.9}
+body.dark-mode .dzexams-guide .dzexams-resource-note{border-color:#4e8a66;color:#d2ead9;background:#263c2e}
+body.dark-mode .dzexams-guide-faq .phase11-faq{border-color:#40594b}
+body.dark-mode .dzexams-guide-faq .phase11-faq h4{color:#c9ead7}
+@media(max-width:900px){.dzexams-guide .phase11-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.dzexams-guide .phase11-steps{grid-template-columns:minmax(0,1fr)}.dzexams-guide .phase11-steps li{min-height:0}}
