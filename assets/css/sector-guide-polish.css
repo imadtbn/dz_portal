@@ -373,3 +373,16 @@ body.dark-mode .anem-guide .phase11-faq details p{color:#d0ddd5}
 .progres-guide-faq .phase11-faq summary:before{inset-inline-start:auto;inset-inline-end:.9rem}
 body.dark-mode .progres-guide .progres-security-note{border-color:#4e8a66;color:#d2ead9;background:#263c2e}
 @media(max-width:760px){.progres-guide .phase11-steps{grid-template-columns:minmax(0,1fr)}.progres-guide .phase11-steps li{min-height:0}}
+
+/* Awlyaa Education guide — unified phase11 steps and account-safety note */
+.awlyaa-guide .phase11-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.awlyaa-guide .phase11-steps li{min-height:116px}
+.awlyaa-guide .phase11-steps li>div span{display:block}
+.awlyaa-guide .phase11-steps li a{color:#087443;font-weight:800;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.awlyaa-guide .awlyaa-security-note{border-inline-start-color:#087443;color:#315442;background:#edf8f1}
+.awlyaa-guide .awlyaa-security-note>i{color:#087443}
+.awlyaa-guide .awlyaa-security-note strong{color:#174b35}
+.awlyaa-guide .awlyaa-guide-followup{margin-top:1rem}
+body.dark-mode .awlyaa-guide .awlyaa-security-note{border-color:#4e8a66;color:#d2ead9;background:#263c2e}
+body.dark-mode .awlyaa-guide .awlyaa-security-note strong{color:#c9ead7}
+@media(max-width:760px){.awlyaa-guide .phase11-steps{grid-template-columns:minmax(0,1fr)}.awlyaa-guide .phase11-steps li{min-height:0}}
