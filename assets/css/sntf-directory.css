@@ -6,7 +6,7 @@
 
 .sntf-directory-intro,
 .sntf-directory-note {
-    max-width: 78ch;
+    max-width: 125ch;
     margin: 0 0 1.1rem;
     color: var(--text-secondary, #526273);
     line-height: 1.9;
