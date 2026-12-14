@@ -21,3 +21,34 @@
 @media(max-width:980px){.sntf-directory-page .train-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.sntf-directory-page .train-gallery,.sntf-directory-page .sntf-faq-grid{grid-template-columns:minmax(0,1fr)}.sntf-directory-page .train-thumbnail{min-height:135px}.sntf-directory-page .promo-image{min-height:150px}.sntf-directory-page .breadcrumb-content{gap:6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.sntf-directory-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Shared SNTF data notice used by all regional and service pages. */
+.sntf-directory-page .sntf-data-note {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    width: min(1400px, calc(100% - 28px));
+    margin: 1rem auto 1.5rem;
+    padding: .9rem 1.1rem;
+    border: 1px solid rgba(0, 98, 51, .16);
+    border-inline-start: 4px solid #006233;
+    border-radius: 12px;
+    background: #f0f8f3;
+    color: #234b35;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+.sntf-directory-page .sntf-data-note i {
+    flex: 0 0 auto;
+    margin-top: .35rem;
+    color: #006233;
+}
+@media (max-width: 680px) {
+    .sntf-directory-page .sntf-data-note {
+        width: calc(100% - 24px);
+        margin: .85rem auto 1.2rem;
+        padding: .8rem;
+        font-size: .94rem;
+    }
+}
