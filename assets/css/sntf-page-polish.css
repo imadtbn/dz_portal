@@ -1,0 +1,23 @@
+/* SNTF page polish: cards, timetable imagery, FAQ and responsive navigation. */
+.sntf-directory-page{min-inline-size:0;overflow-x:clip}
+.sntf-directory-page .breadcrumb-content{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-inline-size:0}
+.sntf-directory-page .breadcrumb-link,.sntf-directory-page .breadcrumb .current{min-width:0;overflow-wrap:anywhere}
+.sntf-directory-page .sntf-faq{margin-block:24px;padding:clamp(14px,2.4vw,24px);border:1px solid #d7e6eb;border-radius:16px;background:#fff}
+.sntf-directory-page .sntf-faq .section-title{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.5}
+.sntf-directory-page .sntf-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.sntf-directory-page .sntf-faq-grid details{min-width:0;border:1px solid #dce8ed;border-radius:12px;background:#f8fbfc;padding:12px 14px}
+.sntf-directory-page .sntf-faq-grid summary{cursor:pointer;color:#16485b;font-weight:800;line-height:1.6}
+.sntf-directory-page .sntf-faq-grid p{margin:9px 0 0;color:#526a78;line-height:1.8;font-size:14px}
+.sntf-directory-page .train-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.sntf-directory-page .train-card,.sntf-directory-page .promo-card{min-width:0;max-width:100%;overflow:hidden;border-radius:14px}
+.sntf-directory-page .train-thumbnail{display:grid;place-items:center;overflow:hidden;min-height:150px;background:#f2f7f9;aspect-ratio:16/9}
+.sntf-directory-page .train-thumbnail img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center}
+.sntf-directory-page .promo-image{display:grid;place-items:center;overflow:hidden;min-height:160px;aspect-ratio:4/3;background:#f7f9fa}
+.sntf-directory-page .promo-image img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center}
+.sntf-directory-page .train-content,.sntf-directory-page .promo-content{min-width:0;overflow-wrap:anywhere}
+.sntf-directory-page .view-schedule-btn{max-width:100%;white-space:normal}
+.sntf-directory-page .hero-icon{max-width:min(100%,480px);height:auto;object-fit:contain}
+.sntf-directory-page img{max-inline-size:100%}
+@media(max-width:980px){.sntf-directory-page .train-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.sntf-directory-page .train-gallery,.sntf-directory-page .sntf-faq-grid{grid-template-columns:minmax(0,1fr)}.sntf-directory-page .train-thumbnail{min-height:135px}.sntf-directory-page .promo-image{min-height:150px}.sntf-directory-page .breadcrumb-content{gap:6px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sntf-directory-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
