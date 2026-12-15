@@ -415,3 +415,137 @@ body > .ad-container ins.adsbygoogle,
 .reader-footer__bottom{border-top:1px solid #ffffff30;text-align:center;padding:14px 12px;color:#dcebe3;font-size:.83rem}
 @media(max-width:650px){.reader-footer__inner{grid-template-columns:1fr;gap:18px}.reader-footer__links{gap:8px 16px}.reader-footer__brand{font-size:.95rem}}
 @media print{.reader-footer{display:none!important}}
+
+
+/* Qassimatouka watch-page guide: readable, structured and responsive. */
+.video-watch-page .video-guide:not(.video-guide-related){
+    box-sizing:border-box;
+    width:100%;
+    margin:28px auto;
+    padding:clamp(20px,3.2vw,34px);
+    color:#203b31;
+    background:linear-gradient(180deg,#ffffff 0%,#f7fbf8 100%);
+    border:1px solid #d7e7dc;
+    border-radius:18px;
+    box-shadow:0 12px 32px rgba(0,65,39,.07);
+    line-height:1.9;
+}
+.video-watch-page .video-guide__head{
+    padding:0 0 20px;
+    margin:0 0 20px;
+    border-bottom:1px solid #dce9e0;
+}
+.video-watch-page .video-guide__head > span{
+    display:inline-block;
+    margin-bottom:8px;
+    color:#8a5a08;
+    font-size:.9rem;
+    font-weight:800;
+}
+.video-watch-page .video-guide__head h2{
+    margin:0 0 10px;
+    color:#005d42;
+    font-size:clamp(1.35rem,3vw,2rem);
+    line-height:1.5;
+}
+.video-watch-page .video-guide__head p{
+    margin:0;
+    color:#40564b;
+    line-height:1.95;
+}
+.video-watch-page .video-guide h3{
+    margin:24px 0 10px;
+    color:#075b40;
+    font-size:1.12rem;
+    line-height:1.6;
+}
+.video-watch-page .video-guide ol,
+.video-watch-page .video-guide ul{
+    margin:10px 0 18px;
+    padding-inline-start:1.5rem;
+}
+.video-watch-page .video-guide li{
+    margin:0 0 10px;
+    padding-inline-start:4px;
+    line-height:1.9;
+}
+.video-watch-page .video-guide li::marker{color:#08734d;font-weight:800}
+.video-watch-page .video-guide a{
+    color:#006b4b;
+    font-weight:700;
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:3px;
+    overflow-wrap:anywhere;
+}
+.video-watch-page .video-guide__actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:18px 0 24px;
+}
+.video-watch-page .video-guide__actions a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:46px;
+    padding:10px 16px;
+    color:#fff;
+    background:#006344;
+    border:1px solid #006344;
+    border-radius:10px;
+    text-align:center;
+    text-decoration:none;
+    line-height:1.5;
+}
+.video-watch-page .video-guide__actions a:hover,
+.video-watch-page .video-guide__actions a:focus-visible{
+    color:#fff;
+    background:#004b34;
+}
+.video-watch-page .video-guide__note{
+    margin:20px 0;
+    padding:15px 18px;
+    color:#59420e;
+    background:#fff8e6;
+    border:1px solid #f0dfad;
+    border-inline-start:4px solid #d5a32d;
+    border-radius:10px;
+    line-height:1.9;
+}
+.video-watch-page .video-guide details{
+    margin:10px 0;
+    padding:12px 15px;
+    background:#fff;
+    border:1px solid #dce9e0;
+    border-radius:10px;
+}
+.video-watch-page .video-guide summary{
+    color:#075b40;
+    font-weight:800;
+    cursor:pointer;
+    line-height:1.7;
+}
+.video-watch-page .video-guide details p{
+    margin:10px 0 0;
+    color:#40564b;
+    line-height:1.9;
+}
+.video-watch-page .video-guide__source{
+    margin:22px 0 0;
+    padding-top:16px;
+    border-top:1px solid #dce9e0;
+    color:#40564b;
+    line-height:2;
+}
+@media(max-width:640px){
+    .video-watch-page .video-guide:not(.video-guide-related){
+        margin:20px auto;
+        padding:18px 15px;
+        border-radius:14px;
+    }
+    .video-watch-page .video-guide__actions{display:grid;grid-template-columns:1fr}
+    .video-watch-page .video-guide__actions a{width:100%;box-sizing:border-box}
+    .video-watch-page .video-guide ol,
+    .video-watch-page .video-guide ul{padding-inline-start:1.2rem}
+}
