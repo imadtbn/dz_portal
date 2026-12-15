@@ -278,6 +278,16 @@
     box-shadow: 0 10px 20px rgba(255, 0, 0, 0.2);
 }
 
+.facebook-btn {
+    background: #1877f2;
+    color: white;
+}
+
+.facebook-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(24, 119, 242, 0.2);
+}
+
 .share-btn {
     background: #f1f3f5;
     color: #333;
