@@ -1,0 +1,18 @@
+/* Shared, scoped presentation for process guides. */
+.process-guide-standard,.process-guide-faq{margin:1.35rem 0;padding:clamp(1rem,2.4vw,1.55rem);border:1px solid #dce9e1;border-radius:17px;background:linear-gradient(145deg,#f7fcf8,#fff 68%);box-shadow:0 7px 22px rgba(20,65,42,.055);color:#30483a}
+.process-guide-standard h3,.process-guide-faq h3{margin:.2rem 0 .65rem;color:#145b3b;font-size:clamp(1.12rem,2vw,1.4rem);line-height:1.65}
+.process-guide-standard h4,.process-guide-faq h4{margin:.1rem 0 .35rem;color:#145b3b;font-size:1rem;line-height:1.65}
+.process-guide-standard p,.process-guide-faq p{margin:.25rem 0 .7rem;color:#46584d;line-height:1.9}
+.process-guide-standard .process-guide-prerequisite,.process-guide-standard .process-guide-documents{margin:1rem 0;padding:.9rem 1rem;border:1px solid #dcebe1;border-inline-start:4px solid #16804d;border-radius:12px;background:#fff}
+.process-guide-standard .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.process-guide-standard .guide-card{min-width:0;padding:1rem;border:1px solid #e0ebe4;border-radius:13px;background:#fff}
+.process-guide-standard .guide-step{display:inline-grid;place-items:center;min-width:2.2rem;height:2.2rem;margin-bottom:.5rem;padding:0 .35rem;border-radius:9px;color:#fff;background:#087443;font-weight:800}
+.process-guide-standard .guide-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}
+.process-guide-standard .guide-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1rem;border:1px solid #bcd9c7;border-radius:11px;color:#075c37;background:#fff;font-weight:800;text-decoration:none}
+.process-guide-standard .guide-action-primary{border-color:#087443;color:#fff;background:#087443}
+.process-guide-standard .guide-note{margin-top:1rem;padding:.8rem 1rem;border:1px dashed #c6dfcf;border-radius:11px;background:#fff}
+.process-guide-faq{background:#fff}.process-guide-faq h3{padding-bottom:.65rem;border-bottom:1px solid #e3eee7}
+.process-guide-faq .process-faq-item{padding:.7rem 0;border-bottom:1px solid #edf2ee}.process-guide-faq .process-faq-item:last-child{border-bottom:0}
+.process-guide-faq h4{padding-inline-start:.75rem;border-inline-start:3px solid #16804d}
+.process-guide-overview{border-inline-start:5px solid #16804d}
+@media(max-width:700px){.process-guide-standard,.process-guide-faq{padding:1rem;border-radius:14px}.process-guide-standard .guide-grid{grid-template-columns:minmax(0,1fr);gap:.65rem}.process-guide-standard .guide-actions{display:grid;grid-template-columns:minmax(0,1fr)}.process-guide-standard .guide-action{width:100%}}
