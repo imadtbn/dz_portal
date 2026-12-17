@@ -604,3 +604,46 @@
         transform: none;
     }
 }
+
+
+/* Image-fit refinement: scale each source image by its own intrinsic ratio.
+   This prevents square, portrait and landscape thumbnails from being clipped. */
+.video-index-card-media,
+.video-index-featured-media {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: linear-gradient(145deg, #f4f8f5, #e8f0eb);
+}
+.video-index-card-media img,
+.video-index-featured-media img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+}
+.video-index-card:hover .video-index-card-media img {
+    transform: none;
+}
+@media (max-width: 720px) {
+    .video-index-card-media {
+        min-height: 210px;
+        aspect-ratio: 16 / 9;
+    }
+    .video-index-featured-media {
+        min-height: 220px;
+        aspect-ratio: 16 / 9;
+    }
+    .video-index-card-media img,
+    .video-index-featured-media img {
+        max-width: min(100%, 560px);
+        max-height: 100%;
+    }
+}
