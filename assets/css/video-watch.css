@@ -299,3 +299,34 @@
 .video-guide__source a{color:#176b3a;text-decoration:underline}
 @media(max-width:600px){.video-guide{border-radius:12px;margin-top:1.25rem}.video-guide__actions{display:grid;grid-template-columns:1fr}.video-guide__actions a{text-align:center}}
 
+
+
+/* UX phase: prevent long Arabic labels and embeds from widening the viewport. */
+.video-watch-section,.video-watch-article,.video-guide,
+.video-watch-section *,.video-watch-article *,.video-guide *{box-sizing:border-box;min-width:0}
+.video-watch-section,.video-watch-article,.video-guide{max-width:100%;overflow-wrap:anywhere}
+.video-watch-header{flex-wrap:wrap}
+.video-watch-brand,.video-watch-home{line-height:1.65;overflow-wrap:anywhere}
+.video-watch-breadcrumb{flex-wrap:wrap;line-height:1.7}
+.video-watch-article h1,.video-watch-section h2,.video-guide h2,.video-guide h3{line-height:1.55;overflow-wrap:anywhere}
+.video-watch-player{width:100%;max-width:100%;aspect-ratio:16/9}
+.video-watch-actions a,.video-watch-service-link,.video-guide__actions a{min-height:48px;line-height:1.55;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.video-watch-article a:focus-visible,.video-watch-section a:focus-visible,.video-guide a:focus-visible,.video-guide summary:focus-visible{outline:3px solid #b27a13;outline-offset:3px;border-radius:5px}
+.video-guide__actions a{padding:.7rem 1rem}
+.video-guide details[open] summary{margin-bottom:.45rem}
+@media(max-width:720px){
+ .video-watch-page{width:min(100% - 24px,1080px);padding:16px 0 36px}
+ .video-watch-header{gap:10px;padding:14px 6vw}
+ .video-watch-section,.video-watch-article{padding:14px}
+ .video-watch-player,.video-watch-article .video-watch-player{min-height:260px}
+ .video-watch-player iframe,.video-watch-article .video-watch-player iframe{min-height:0}
+ .video-watch-article h1{font-size:clamp(1.45rem,6vw,2rem)}
+ .video-guide{padding:1rem}
+}
+@media(max-width:360px){
+ .video-watch-page{width:calc(100% - 20px)}
+ .video-watch-section,.video-watch-article,.video-guide{padding:.8rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .video-watch-section *,.video-watch-article *,.video-guide *{scroll-behavior:auto!important;transition:none!important}
+}

@@ -1,0 +1,42 @@
+name: Guide UX regression tests
+
+on:
+  pull_request:
+    paths:
+      - 'assets/css/process-guides.css'
+      - 'assets/css/video-watch.css'
+      - 'assets/css/video-index.css'
+      - 'tests/guide-ux.test.js'
+      - '.github/workflows/guide-ux-tests.yml'
+      - 'package.json'
+  push:
+    branches: [main]
+    paths:
+      - 'assets/css/process-guides.css'
+      - 'assets/css/video-watch.css'
+      - 'assets/css/video-index.css'
+      - 'tests/guide-ux.test.js'
+      - '.github/workflows/guide-ux-tests.yml'
+      - 'package.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guide-ux-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Guide UX regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run complete test suite
+        run: npm test
