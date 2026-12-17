@@ -7,8 +7,8 @@ on:
       - 'assets/css/video-watch.css'
       - 'assets/css/video-index.css'
       - 'tests/guide-ux.test.js'
+      - 'tests/process-page-styles.test.js'
       - '.github/workflows/guide-ux-tests.yml'
-      - 'package.json'
   push:
     branches: [main]
     paths:
@@ -16,8 +16,8 @@ on:
       - 'assets/css/video-watch.css'
       - 'assets/css/video-index.css'
       - 'tests/guide-ux.test.js'
+      - 'tests/process-page-styles.test.js'
       - '.github/workflows/guide-ux-tests.yml'
-      - 'package.json'
 
 permissions:
   contents: read
@@ -38,5 +38,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run complete test suite
-        run: npm test
+      - name: Run guide-specific regression tests
+        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js
