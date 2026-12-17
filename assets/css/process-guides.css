@@ -55,3 +55,164 @@
 @media(prefers-reduced-motion:reduce){
  .process-guide-standard *,.process-guide-faq *{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Process pages: consistent styling for the complete guide, not only the step cards. */
+.content-area,
+main.main-content:has(.process-guide-standard),
+main.main-content:has(.process-guide-faq) {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.5vw, 1.5rem);
+}
+.content-area > .section-card,
+main.main-content:has(.process-guide-standard) > .section-card,
+main.main-content:has(.process-guide-faq) > .section-card,
+.content-area > .video-watch-section,
+.content-area > .process-guide-standard,
+.content-area > .process-guide-faq,
+main.main-content:has(.process-guide-standard) > .process-guide-standard,
+main.main-content:has(.process-guide-faq) > .process-guide-faq {
+  margin-block: clamp(1rem, 2.5vw, 1.6rem);
+}
+.content-area > .section-card,
+main.main-content:has(.process-guide-standard) > .section-card,
+main.main-content:has(.process-guide-faq) > .section-card {
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  border: 1px solid #e1eae4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(25, 65, 43, .045);
+}
+.content-area .section-header-card,
+main.main-content:has(.process-guide-standard) .section-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  margin-bottom: 1rem;
+}
+.content-area .section-title,
+main.main-content:has(.process-guide-standard) .section-title {
+  margin: 0;
+  color: #145b3b;
+  font-size: clamp(1.08rem, 2vw, 1.35rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.content-area .section-card p,
+.content-area .official-source-note p,
+.content-area .related-content-links p,
+main.main-content:has(.process-guide-standard) .section-card p {
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.content-area .section-card ul,
+.content-area .section-card ol,
+.content-area .official-source-note ul,
+main.main-content:has(.process-guide-standard) .section-card ul,
+main.main-content:has(.process-guide-standard) .section-card ol {
+  padding-inline-start: 1.4rem;
+  line-height: 1.95;
+}
+.content-area .section-card li + li,
+.content-area .official-source-note li + li,
+main.main-content:has(.process-guide-standard) .section-card li + li {
+  margin-top: .35rem;
+}
+.content-area .section-card a:not(.service-item),
+.content-area .official-source-note a,
+.content-area .related-content-links a,
+main.main-content:has(.process-guide-standard) .section-card a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+.content-area .services-grid,
+main.main-content:has(.process-guide-standard) .services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+}
+.content-area .service-item,
+main.main-content:has(.process-guide-standard) .service-item {
+  min-width: 0;
+  min-height: 100%;
+  border: 1px solid #e0ebe4;
+  border-radius: 12px;
+  background: #fbfefc;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.content-area .service-item:hover,
+main.main-content:has(.process-guide-standard) .service-item:hover {
+  border-color: #9bc9ad;
+  box-shadow: 0 5px 16px rgba(20, 91, 59, .08);
+}
+.content-area .service-info,
+main.main-content:has(.process-guide-standard) .service-info {
+  min-width: 0;
+  padding: .9rem;
+}
+.content-area .official-source-note {
+  border-inline-start: 4px solid #16804d;
+  background: #f8fcf9;
+}
+.content-area .related-content-links {
+  margin-block: 1.2rem;
+}
+.content-area table,
+main.main-content:has(.process-guide-standard) table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  -webkit-overflow-scrolling: touch;
+}
+.content-area th,
+.content-area td,
+main.main-content:has(.process-guide-standard) th,
+main.main-content:has(.process-guide-standard) td {
+  padding: .7rem .8rem;
+  line-height: 1.7;
+  vertical-align: top;
+}
+.content-area img,
+main.main-content:has(.process-guide-standard) img {
+  max-width: 100%;
+  height: auto;
+}
+.content-area a:focus-visible,
+main.main-content:has(.process-guide-standard) a:focus-visible,
+main.main-content:has(.process-guide-faq) a:focus-visible {
+  outline: 3px solid #a96f08;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+@media (max-width: 700px) {
+  .content-area,
+  main.main-content:has(.process-guide-standard),
+  main.main-content:has(.process-guide-faq) {
+    padding-inline: .85rem;
+  }
+  .content-area > .section-card,
+  main.main-content:has(.process-guide-standard) > .section-card,
+  main.main-content:has(.process-guide-faq) > .section-card {
+    padding: 1rem;
+    border-radius: 13px;
+  }
+  .content-area .services-grid,
+  main.main-content:has(.process-guide-standard) .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .content-area .section-header-card {
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content-area .service-item,
+  main.main-content:has(.process-guide-standard) .service-item {
+    transition: none;
+  }
+}
