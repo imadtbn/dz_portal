@@ -216,3 +216,233 @@ main.main-content:has(.process-guide-faq) a:focus-visible {
     transition: none;
   }
 }
+
+
+/* Process pages — narrow-screen layout and horizontal-overflow prevention.
+   Loaded by every page in /pages/process/ through process-guides.css.
+   Keep overflow local to genuinely wide content (tables / media), never the page. */
+html,
+body { max-inline-size: 100%; }
+
+.main-content,
+.main-content > *,
+.content-area,
+.content-area > *,
+.sector-hero,
+.sector-hero .hero-content,
+.sector-hero .hero-text,
+.breadcrumb,
+.breadcrumb-content,
+.exam-banner,
+.exam-banner > *,
+.section-card,
+.section-card > *,
+.video-card,
+.video-content,
+.video-wrapper,
+.process-guide-standard,
+.process-guide-faq {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.main-content {
+  inline-size: 100%;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+}
+
+.content-area {
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin-inline: 0;
+}
+
+.content-area > * { min-inline-size: 0; max-inline-size: 100%; }
+
+.sector-hero .hero-content { grid-template-columns: minmax(0, 1fr) auto; }
+
+.sector-hero .hero-text h2,
+.section-card .section-title {
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.sector-hero .hero-text p,
+.content-area p,
+.content-area li,
+.content-area a,
+.content-area h1,
+.content-area h2,
+.content-area h3,
+.content-area h4,
+.process-guide-standard *,
+.process-guide-faq * {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.breadcrumb-content { flex-wrap: wrap; white-space: normal; }
+
+.content-area img,
+.content-area video,
+.content-area iframe,
+.content-area embed,
+.content-area object,
+.content-area svg { max-inline-size: 100%; }
+
+.content-area video,
+.content-area iframe { display: block; }
+
+.video-wrapper,
+.facebook-video-wrapper,
+.video-card {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.video-wrapper > iframe,
+.video-wrapper > video,
+.video-wrapper > .tutorial-frame,
+.facebook-video-wrapper > iframe,
+.facebook-video-wrapper > .facebook-reel {
+  inline-size: 100% !important;
+  max-inline-size: 100% !important;
+  min-inline-size: 0 !important;
+}
+
+.video-content,
+.video-actions,
+.video-features {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+}
+
+.exam-banner { flex-wrap: wrap; }
+
+.exam-banner-content {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+
+.exam-banner-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.content-area pre,
+.content-area code,
+.content-area .table-responsive,
+.content-area .table-wrapper { max-inline-size: 100%; }
+
+.content-area pre,
+.content-area .table-responsive,
+.content-area .table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.content-area table { inline-size: 100%; max-inline-size: 100%; }
+
+.content-area input,
+.content-area select,
+.content-area textarea,
+.content-area button { max-inline-size: 100%; min-inline-size: 0; }
+
+@media (max-width: 1024px) {
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    padding-inline: clamp(.75rem, 3vw, 1.25rem);
+  }
+
+  .main-content > .content-area,
+  .content-area {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    padding-inline: 0;
+  }
+
+  .sidebar { display: none !important; }
+}
+
+@media (max-width: 700px) {
+  .sector-hero .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .sector-hero .hero-text {
+    inline-size: 100%;
+    text-align: center;
+  }
+
+  .sector-hero .hero-text h2 {
+    justify-content: center;
+    font-size: clamp(1.2rem, 5vw, 1.55rem);
+    line-height: 1.45;
+  }
+
+  .sector-hero .hero-visual {
+    max-inline-size: min(36vw, 140px);
+    max-block-size: min(36vw, 140px);
+  }
+
+  .breadcrumb-content {
+    gap: .35rem .5rem;
+    font-size: .82rem;
+  }
+
+  .content-area > .section-card,
+  .content-area > .process-guide-standard,
+  .content-area > .process-guide-faq { margin-block: .75rem; }
+
+  .content-area .section-header-card { gap: .5rem; }
+
+  .content-area .section-title {
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    line-height: 1.5;
+  }
+
+  .exam-banner { align-items: stretch; }
+
+  .exam-banner-icon { flex: 0 0 3rem; }
+
+  .exam-banner-content { flex: 1 1 calc(100% - 4rem); }
+
+  .exam-banner-btn {
+    inline-size: 100%;
+    margin-inline: 0;
+    text-align: center;
+  }
+
+  .video-wrapper[data-video-on-demand] {
+    min-block-size: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-wrapper[data-video-on-demand] > .video-watch-launch { padding: .75rem; }
+
+  .video-wrapper[data-video-on-demand] > iframe,
+  .video-wrapper[data-video-on-demand] > .tutorial-frame { min-block-size: 0; }
+
+  .content-area table {
+    display: block;
+    overflow-x: auto;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 380px) {
+  .main-content { padding-inline: .6rem; }
+  .content-area > .section-card { padding: .8rem; }
+  .content-area .section-header-card { padding: .85rem; }
+  .content-area .section-title { font-size: 1rem; }
+  .video-content { padding: .85rem; }
+  .exam-banner { padding: .9rem; }
+}
