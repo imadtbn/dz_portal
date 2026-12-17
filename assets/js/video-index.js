@@ -12,7 +12,7 @@
     videoLinks.forEach((link) => {
         try {
             const url = new URL(link.getAttribute('href'), document.baseURI);
-            uniquePages.add(url.pathname.replace(/\\/+$/, '') || '/');
+            uniquePages.add(url.pathname.replace(/\/+$/, '') || '/');
         } catch (error) {
             // Ignore malformed links; only valid watch-page URLs are counted.
         }
