@@ -16,3 +16,42 @@
 .process-guide-faq h4{padding-inline-start:.75rem;border-inline-start:3px solid #16804d}
 .process-guide-overview{border-inline-start:5px solid #16804d}
 @media(max-width:700px){.process-guide-standard,.process-guide-faq{padding:1rem;border-radius:14px}.process-guide-standard .guide-grid{grid-template-columns:minmax(0,1fr);gap:.65rem}.process-guide-standard .guide-actions{display:grid;grid-template-columns:minmax(0,1fr)}.process-guide-standard .guide-action{width:100%}}
+
+
+/* UX phase: readable, resilient process guides on narrow and wide screens. */
+.process-guide-standard,
+.process-guide-faq,
+.process-guide-standard *,
+.process-guide-faq *{box-sizing:border-box;min-width:0}
+.process-guide-standard,
+.process-guide-faq{max-width:100%;overflow-wrap:anywhere;line-height:1.85}
+.process-guide-standard .guide-card{height:100%;line-height:1.85}
+.process-guide-standard .guide-card p,
+.process-guide-standard .process-guide-prerequisite p,
+.process-guide-standard .process-guide-documents p,
+.process-guide-faq .process-faq-item p{max-width:78ch}
+.process-guide-standard a:not(.guide-action),
+.process-guide-faq a{overflow-wrap:anywhere;text-underline-offset:3px}
+.process-guide-standard .guide-action{gap:.5rem;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.process-guide-standard a:focus-visible,
+.process-guide-faq a:focus-visible{outline:3px solid #b27a13;outline-offset:3px;border-radius:6px}
+.process-guide-faq .process-faq-item{padding:.9rem 0}
+@media(min-width:1000px){
+ .process-guide-standard .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+ .process-guide-standard .guide-card{padding:1.15rem}
+}
+@media(max-width:700px){
+ .process-guide-standard,.process-guide-faq{margin:1rem 0;padding:1rem}
+ .process-guide-standard .guide-grid{grid-template-columns:minmax(0,1fr)}
+ .process-guide-standard .guide-actions{grid-template-columns:minmax(0,1fr)}
+ .process-guide-standard .guide-action{min-height:48px}
+}
+@media(max-width:360px){
+ .process-guide-standard,.process-guide-faq{padding:.8rem}
+ .process-guide-standard .process-guide-prerequisite,
+ .process-guide-standard .process-guide-documents,
+ .process-guide-standard .guide-card{padding:.8rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .process-guide-standard *,.process-guide-faq *{scroll-behavior:auto!important;transition:none!important}
+}
