@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-01",
   "services": [
     {
       "id": "ramadan-grant-1448",
@@ -18,6 +18,15 @@
       "sectorUrl": "sectors/sntf.html",
       "url": "",
       "addedAt": "2026-11-11",
+      "sourceUrl": ""
+    },
+        {
+      "id": "نتائج الإختبارات المدرسية والمعدلات للفصل الأول",
+      "title": "إعلان عن نتائج الإختبارات المدرسية للفصل الأول في فضاء أولياء التلاميذ",
+      "sector": "فضاء أولياء التلاميذ",
+      "sectorUrl": "sectors/education.html",
+      "url": "",
+      "addedAt": "2026-12-01",
       "sourceUrl": ""
     }
   ]
