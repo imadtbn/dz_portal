@@ -446,3 +446,86 @@ body { max-inline-size: 100%; }
   .video-content { padding: .85rem; }
   .exam-banner { padding: .9rem; }
 }
+
+
+/* Related video links: a consistent, accessible card across all process guides. */
+.content-area > .related-content-links {
+  box-sizing: border-box;
+  min-width: 0;
+  margin-block: clamp(1rem, 2.5vw, 1.6rem);
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  overflow-wrap: anywhere;
+  border: 1px solid #cfe2d5;
+  border-inline-start: 4px solid #087447;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f5fbf7 0%, #edf6f0 100%);
+  box-shadow: 0 5px 18px rgba(0, 76, 43, .07);
+}
+.content-area > .related-content-links h2 {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 .75rem;
+  color: #075b3c;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.65;
+}
+.content-area > .related-content-links h2::before {
+  content: "▶";
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: #fff;
+  background: #087447;
+  font-size: .8rem;
+}
+.content-area > .related-content-links p {
+  margin: 0;
+}
+.content-area > .related-content-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: .65rem 1rem;
+  border: 1px solid #087447;
+  border-radius: 9px;
+  color: #fff;
+  background: #087447;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.content-area > .related-content-links a:hover {
+  border-color: #045b37;
+  color: #fff;
+  background: #045b37;
+  box-shadow: 0 3px 10px rgba(0, 76, 43, .16);
+}
+.content-area > .related-content-links a:focus-visible {
+  outline: 3px solid #b47a12;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .content-area > .related-content-links {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+  .content-area > .related-content-links a {
+    display: flex;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content-area > .related-content-links a {
+    transition: none;
+  }
+}
