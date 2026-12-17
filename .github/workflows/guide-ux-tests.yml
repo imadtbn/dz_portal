@@ -6,8 +6,11 @@ on:
       - 'assets/css/process-guides.css'
       - 'assets/css/video-watch.css'
       - 'assets/css/video-index.css'
+      - 'assets/js/video-index.js'
+      - 'pages/video/index.html'
       - 'tests/guide-ux.test.js'
       - 'tests/process-page-styles.test.js'
+      - 'tests/video-index-ux.test.js'
       - '.github/workflows/guide-ux-tests.yml'
   push:
     branches: [main]
@@ -15,8 +18,11 @@ on:
       - 'assets/css/process-guides.css'
       - 'assets/css/video-watch.css'
       - 'assets/css/video-index.css'
+      - 'assets/js/video-index.js'
+      - 'pages/video/index.html'
       - 'tests/guide-ux.test.js'
       - 'tests/process-page-styles.test.js'
+      - 'tests/video-index-ux.test.js'
       - '.github/workflows/guide-ux-tests.yml'
 
 permissions:
@@ -39,4 +45,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run guide-specific regression tests
-        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js
+        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js tests/video-index-ux.test.js
