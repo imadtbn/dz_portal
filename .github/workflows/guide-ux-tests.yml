@@ -8,7 +8,6 @@ on:
       - 'assets/css/video-index.css'
       - 'assets/js/video-index.js'
       - 'pages/video/index.html'
-      - 'tests/video-index-ux.test.js'
       - 'tests/guide-ux.test.js'
       - 'tests/process-page-styles.test.js'
       - 'tests/video-index-ux.test.js'
@@ -19,8 +18,11 @@ on:
       - 'assets/css/process-guides.css'
       - 'assets/css/video-watch.css'
       - 'assets/css/video-index.css'
+      - 'assets/js/video-index.js'
+      - 'pages/video/index.html'
       - 'tests/guide-ux.test.js'
       - 'tests/process-page-styles.test.js'
+      - 'tests/video-index-ux.test.js'
       - '.github/workflows/guide-ux-tests.yml'
 
 permissions:
