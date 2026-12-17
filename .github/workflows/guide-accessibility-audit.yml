@@ -1,0 +1,48 @@
+name: Guide accessibility audit
+
+on:
+  pull_request:
+    paths:
+      - 'pages/process/**/*.html'
+      - 'pages/video/**/*.html'
+      - 'scripts/audit_guide_accessibility.js'
+      - 'tests/guide-accessibility-audit.test.js'
+      - '.github/workflows/guide-accessibility-audit.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'pages/process/**/*.html'
+      - 'pages/video/**/*.html'
+      - 'scripts/audit_guide_accessibility.js'
+      - 'tests/guide-accessibility-audit.test.js'
+      - '.github/workflows/guide-accessibility-audit.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guide-accessibility-audit-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Accessibility audit for process and video guides
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run accessibility audit tests
+        run: node --test tests/guide-accessibility-audit.test.js
+      - name: Generate guide accessibility report
+        run: node scripts/audit_guide_accessibility.js
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-accessibility-audit-report
+          path: reports/guide-accessibility-audit/report.json
+          if-no-files-found: error
