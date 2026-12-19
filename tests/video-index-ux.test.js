@@ -47,3 +47,25 @@ test('card thumbnails scale by intrinsic ratio without forced stretching or hove
     assert.match(css, /\.video-index-card-media img,\s*\.video-index-featured-media img\s*\{[^}]*max-width:\s*100%/s);
     assert.match(css, /\.video-index-card:hover \.video-index-card-media img\s*\{\s*transform:\s*none/s);
 });
+
+
+test('video library SEO metadata uses one canonical URL and matching Arabic alternates', () => {
+    assert.match(html, /<link rel="canonical" href="https:\/\/imadtbn\.github\.io\/dz_portal\/pages\/video\/">/);
+    assert.match(html, /hreflang="ar-DZ" href="https:\/\/imadtbn\.github\.io\/dz_portal\/pages\/video\/">/);
+    assert.match(html, /hreflang="x-default" href="https:\/\/imadtbn\.github\.io\/dz_portal\/pages\/video\/">/);
+    assert.doesNotMatch(html, /article:(?:published|modified)_time/);
+});
+
+test('video library structured data describes a CollectionPage and its watch-page ItemList', () => {
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(match, 'JSON-LD block should exist');
+    const data = JSON.parse(match[1]);
+    const collection = data['@graph'].find((item) => item['@type'] === 'CollectionPage');
+    const list = data['@graph'].find((item) => item['@type'] === 'ItemList');
+    assert.ok(collection);
+    assert.equal(collection.url, 'https://imadtbn.github.io/dz_portal/pages/video/');
+    assert.ok(list);
+    assert.equal(list.numberOfItems, 11);
+    assert.equal(list.itemListElement.length, 11);
+    assert.ok(list.itemListElement.every((item) => item.url.startsWith('https://imadtbn.github.io/dz_portal/pages/video/')));
+});
