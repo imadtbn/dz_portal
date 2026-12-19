@@ -22,6 +22,18 @@
     </video:video>
   </url>
   <url>
+    <loc>https://imadtbn.github.io/dz_portal/pages/video/anpdp-ota-protection.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/anpdp.png</video:thumbnail_loc>
+      <video:title>حماية رمز OTP وعدم مشاركته مع المحتالين</video:title>
+      <video:description>فيديو توعوي حول الاستخدام الآمن لرمز التحقق المؤقت OTP ومخاطر مشاركته مع الآخرين أو إدخاله عبر روابط ورسائل مشبوهة.</video:description>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1707445577706620&amp;show_text=false</video:player_loc>
+    </video:video>
+  </url>
+  <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/mtpib-presentation.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
