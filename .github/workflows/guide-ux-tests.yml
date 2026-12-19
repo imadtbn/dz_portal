@@ -8,9 +8,11 @@ on:
       - 'assets/css/video-index.css'
       - 'assets/js/video-index.js'
       - 'pages/video/index.html'
+      - 'pages/video/anpdp-ota-protection.html'
       - 'tests/guide-ux.test.js'
       - 'tests/process-page-styles.test.js'
       - 'tests/video-index-ux.test.js'
+      - 'tests/anpdp-otp-video-seo.test.js'
       - '.github/workflows/guide-ux-tests.yml'
   push:
     branches: [main]
@@ -45,4 +47,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run guide-specific regression tests
-        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js tests/video-index-ux.test.js
+        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js tests/video-index-ux.test.js tests/anpdp-otp-video-seo.test.js
