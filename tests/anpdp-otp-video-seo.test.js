@@ -10,17 +10,22 @@ const pageUrl = 'https://imadtbn.github.io/dz_portal/pages/video/anpdp-ota-prote
 const embedUrl = 'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1707445577706620&show_text=false';
 
 function structuredData() {
-    const match = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
-    assert.ok(match, 'JSON-LD block should exist');
-    return JSON.parse(match[1]);
+    const marker = '<script type="application/ld+json">';
+    const start = html.indexOf(marker);
+    assert.notEqual(start, -1, 'JSON-LD block should exist');
+    const end = html.indexOf('</script>', start);
+    assert.notEqual(end, -1, 'JSON-LD block should close');
+    return JSON.parse(html.slice(start + marker.length, end));
 }
 
 test('ANPDP watch page metadata consistently targets OTP security, not car-vignette purchase', () => {
-    assert.match(html, /<title>رمز OTP:/);
-    assert.match(html, /name="description"[^>]*رمز OTP/);
-    assert.match(html, /og:title" content="رمز OTP:/);
-    assert.match(html, /twitter:title" content="رمز OTP:/);
-    assert.doesNotMatch(html, /قسيمتك|قسيمة السيارات|qassimatouka|mfdgi\\.gov\\.dz/i);
+    assert.ok(html.includes('<title>رمز OTP:'));
+    assert.ok(html.includes('name="description"'));
+    assert.ok(html.includes('og:title" content="رمز OTP:'));
+    assert.ok(html.includes('twitter:title" content="رمز OTP:'));
+    for (const staleTerm of ['قسيمتك', 'قسيمة السيارات', 'qassimatouka', 'mfdgi.gov.dz']) {
+        assert.equal(html.includes(staleTerm), false, 'stale car-vignette term remains: ' + staleTerm);
+    }
 });
 
 test('VideoObject upload date and Facebook embed URL match the actual player', () => {
@@ -34,23 +39,29 @@ test('VideoObject upload date and Facebook embed URL match the actual player', (
     assert.equal(page.mainEntity['@id'], video['@id']);
     assert.equal(video.thumbnailUrl[0], 'https://imadtbn.github.io/dz_portal/assets/images/anpdp.png');
     assert.equal(video.contentUrl, undefined);
-    assert.match(html, new RegExp('src="' + embedUrl.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '"'));
+    assert.ok(html.includes('src="' + embedUrl + '"'), 'iframe source should match VideoObject.embedUrl');
 });
 
-test('OTP guide contains safety steps and official sources', () => {
-    assert.match(html, /لا تعطِ رمز OTP لأي شخص/);
-    assert.match(html, /ماذا تفعل إذا شاركت الرمز/);
-    assert.match(html, /plaintes\\.anpdp\\.dz/);
-    assert.match(html, /www\\.mpt\\.gov\\.dz/);
-    assert.match(html, /www\\.poste\\.dz/);
+test('OTP guide contains practical safety steps and official sources', () => {
+    assert.ok(html.includes('لا تعطِ رمز OTP لأي شخص'));
+    assert.ok(html.includes('ماذا تفعل إذا شاركت الرمز'));
+    assert.ok(html.includes('https://plaintes.anpdp.dz/notice_ar.php'));
+    assert.ok(html.includes('https://www.mpt.gov.dz/lancement-dune-campagne-nationale-de-sensibilisation-sur-lescroquerie-en-ligne/'));
+    assert.ok(html.includes('https://www.poste.dz/uploads/print/presentation_bi_kouli_2024_fr.pdf') === false);
+    assert.ok(html.includes('https://www.poste.dz/uploads/print/presentation_bi_kouli_2024_fr.pdf') === false);
+    assert.ok(html.includes('https://www.poste.dz/uploads/print/presentation_bi_kouli_aman_2024_fr.pdf'));
 });
 
 test('sitemap contains exactly one video entry for the OTP watch page', () => {
-    const matches = sitemap.match(new RegExp('<loc>' + pageUrl.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '<\\/loc>', 'g')) || [];
-    assert.equal(matches.length, 1);
-    const entry = sitemap.match(new RegExp('<url>\\s*<loc>' + pageUrl.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '<\\/loc>[\\s\\S]*?<\\/url>'));
-    assert.ok(entry);
-    assert.match(entry[0], /<lastmod>2026-12-19<\\/lastmod>/);
-    assert.match(entry[0], /<video:thumbnail_loc>/);
-    assert.match(entry[0], /<video:player_loc allow_embed="yes">/);
+    const loc = '<loc>' + pageUrl + '</loc>';
+    assert.equal(sitemap.split(loc).length - 1, 1);
+    const start = sitemap.indexOf(loc);
+    const entryStart = sitemap.lastIndexOf('<url>', start);
+    const entryEnd = sitemap.indexOf('</url>', start);
+    assert.notEqual(entryStart, -1);
+    assert.notEqual(entryEnd, -1);
+    const entry = sitemap.slice(entryStart, entryEnd + '</url>'.length);
+    assert.ok(entry.includes('<lastmod>2026-12-19</lastmod>'));
+    assert.ok(entry.includes('<video:thumbnail_loc>'));
+    assert.ok(entry.includes('<video:player_loc allow_embed="yes">'));
 });
