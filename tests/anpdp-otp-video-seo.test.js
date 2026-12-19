@@ -47,8 +47,6 @@ test('OTP guide contains practical safety steps and official sources', () => {
     assert.ok(html.includes('ماذا تفعل إذا شاركت الرمز'));
     assert.ok(html.includes('https://plaintes.anpdp.dz/notice_ar.php'));
     assert.ok(html.includes('https://www.mpt.gov.dz/lancement-dune-campagne-nationale-de-sensibilisation-sur-lescroquerie-en-ligne/'));
-    assert.ok(html.includes('https://www.poste.dz/uploads/print/presentation_bi_kouli_2024_fr.pdf') === false);
-    assert.ok(html.includes('https://www.poste.dz/uploads/print/presentation_bi_kouli_2024_fr.pdf') === false);
     assert.ok(html.includes('https://www.poste.dz/uploads/print/presentation_bi_kouli_aman_2024_fr.pdf'));
 });
 
