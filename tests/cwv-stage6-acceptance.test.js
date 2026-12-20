@@ -104,6 +104,8 @@ test('mobile smoke harness includes viewport checks, PWA, ads, search and option
   assert.match(script, /Sector search avoids global index download/);
   assert.match(script, /PWA manifest responds/);
   assert.match(script, /AdSense controller exception/);
+  assert.match(script, /Mobile visual viewport matches requested width/);
+  assert.match(script, /visualViewportWidth/);
   assert.match(script, /No horizontal document overflow/);
   assert.match(script, /overflowElements/);
   assert.match(script, /offenders=/);
