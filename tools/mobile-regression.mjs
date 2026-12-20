@@ -328,7 +328,7 @@ async function measure(version, base, name, relative, width) {
         const newButton = page.locator('.filter-btn[data-filter="new"]');
         const newButtonCount = await newButton.count();
         const activeNewCards = await page.locator('.sector-card[data-new="true"]').count();
-        const reportedNewCount = Number(document.documentElement.dataset.newServicesCount);
+        const reportedNewCount = Number(await page.locator('html').getAttribute('data-new-services-count'));
         const newButtonVisible = newButtonCount === 1 ? await newButton.isVisible() : false;
         check('New-services filter control exists', newButtonCount === 1,
           'matching controls=' + newButtonCount);
