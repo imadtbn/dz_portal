@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "audit": "node cls-audit.mjs",
-    "qa:mobile": "node mobile-regression.mjs"
+    "qa:mobile": "node mobile-regression.mjs",
+    "test:cwv": "node --test ../tests/cwv-stage6-acceptance.test.js"
   },
   "devDependencies": {
     "playwright": "^1.55.0"
