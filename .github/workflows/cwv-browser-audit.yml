@@ -35,10 +35,24 @@ concurrency:
 jobs:
   browser-audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Start local preview
+        shell: bash
+        run: |
+          mkdir -p /tmp/dz-portal-preview
+          ln -s "$GITHUB_WORKSPACE" /tmp/dz-portal-preview/dz_portal
+          nohup python3 -m http.server 8000 --directory /tmp/dz-portal-preview >/tmp/dz-portal-preview.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/dz_portal/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/dz-portal-preview.log
+          exit 1
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -58,11 +72,19 @@ jobs:
       - name: Run representative browser audit
         if: ${{ inputs.all_sitemap_pages != true }}
         working-directory: tools
-        run: npm run qa:mobile -- --viewports=${{ inputs.viewports || '390' }} ${{ inputs.block_ads == true && '--block-ads' || '' }}
-      - name: Run sitemap-wide browser audit
-        if: ${{ inputs.all_sitemap_pages == true }}
+        run: npm run qa:mobile -- --url=http://127.0.0.1:8000/dz_portal/ --viewports=${{ inputs.viewports || '390' }} --block-ads
+      - name: Run high-CLS pages with ads enabled
+        if: ${{ github.event_name == 'pull_request' }}
         working-directory: tools
-        run: npm run qa:mobile -- --all-sitemap-pages --viewports=${{ inputs.viewports || '390' }} ${{ inputs.block_ads == true && '--block-ads' || '' }}
+        run: npm run qa:mobile -- --url=https://imadtbn.github.io/dz_portal/ --pages=sectors/douane.html,sectors/sntf-trains-suburban.html,sectors/emergency.html,pages/tools/calculators/average-calculator.html --viewports=390
+      - name: Compare high-CLS pages with ads blocked
+        if: ${{ github.event_name == 'pull_request' }}
+        working-directory: tools
+        run: npm run qa:mobile -- --url=https://imadtbn.github.io/dz_portal/ --pages=sectors/douane.html,sectors/sntf-trains-suburban.html,sectors/emergency.html,pages/tools/calculators/average-calculator.html --viewports=390 --block-ads
+      - name: Run sitemap-wide browser audit
+        if: ${{ github.event_name == 'pull_request' || inputs.all_sitemap_pages == true }}
+        working-directory: tools
+        run: npm run qa:mobile -- --url=http://127.0.0.1:8000/dz_portal/ --all-sitemap-pages --viewports=${{ inputs.viewports || '390' }} --block-ads
       - name: Upload CWV audit reports and screenshots
         if: always()
         uses: actions/upload-artifact@v4
