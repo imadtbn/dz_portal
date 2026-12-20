@@ -177,7 +177,7 @@ test('known missing brand images are restored or use an official source', () => 
   assert.ok(existsSync(url('assets/images/saa.jpg')));
   assert.ok(existsSync(url('assets/images/t-onec.jpg')));
   assert.match(read('sectors/bank/ebanking.algerie.natixis.html'),
-    /src="\.\.\/\.\.\/assets\/images\/natixis\.png" alt="Natixis Algérie"/);
+    /src="\.\.\/\.\.\/assets\/images\/natixis\.jpg" alt="Natixis Algérie"/);
   assert.match(read('sectors/ufc.dz.html'),
     /src="https:\/\/ufc\.dz\/ufclogo\.png" alt="جامعة التكوين المتواصل"/);
 });
