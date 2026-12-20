@@ -6,7 +6,7 @@
  *
  * BASE_URL can point at a local preview instead of public GitHub Pages.
  * The baseline URL must be a separately hosted/checked-out OLD version.
- * No GitHub Actions workflow is installed by this tool.
+ * GitHub Actions workflow: .github/workflows/cwv-browser-audit.yml.
  */
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -350,7 +350,6 @@ summary.push('', 'Failed cases: ' + failures.length + ' of ' + results.length,
   'To compare a prior revision, supply --baseline-url to an actually served snapshot of that revision.',
   '');
 await writeFile(path.join(output, 'results.json'), JSON.stringify(results, null, 2), 'utf8');
-await writeFile(path.join(output, 'summary.md'), summary.join('
-'), 'utf8');
+await writeFile(path.join(output, 'summary.md'), summary.join('\n'), 'utf8');
 console.log('Report:', path.join(output, 'summary.md'));
 if (failures.length) process.exitCode = 1;
