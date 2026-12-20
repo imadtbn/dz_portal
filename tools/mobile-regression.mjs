@@ -36,7 +36,8 @@ const sitePath = '/dz_portal/';
 const pageFromSitemapUrl = (value) => {
   let url;
   try { url = new URL(value, currentUrl); } catch { return null; }
-  if (url.origin !== currentUrl.origin || !url.pathname.startsWith(sitePath)) return null;
+  if ((url.origin !== currentUrl.origin && url.origin !== 'https://imadtbn.github.io') ||
+      !url.pathname.startsWith(sitePath)) return null;
   if (!/\\.html$/i.test(url.pathname) && url.pathname !== sitePath) return null;
   if (url.search || url.hash) return null;
   const relative = url.pathname.slice(sitePath.length);
