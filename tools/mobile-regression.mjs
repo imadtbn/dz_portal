@@ -250,6 +250,11 @@ async function measure(version, base, name, relative, width) {
       }));
       return {
         viewport: innerWidth,
+        visualViewportWidth: window.visualViewport?.width ?? innerWidth,
+        documentClientWidth: document.documentElement.clientWidth,
+        screenWidth: screen.width,
+        devicePixelRatio,
+        viewportMeta: document.querySelector('meta[name="viewport"]')?.content || '',
         scrollWidth: document.documentElement.scrollWidth,
         bodyWidth: document.body.scrollWidth,
         overflowElements: Array.from(document.querySelectorAll('body *')).map((el) => {
@@ -266,7 +271,7 @@ async function measure(version, base, name, relative, width) {
             position: style.position,
             overflowX: style.overflowX,
           };
-        }).filter((item) => item.right > innerWidth + 3 || item.left < -3 ||
+        }).filter((item) => item.right > (window.visualViewport?.width ?? innerWidth) + 3 || item.left < -3 ||
           item.scrollWidth > item.clientWidth + 3)
           .sort((a, b) => Math.max(b.right - innerWidth, -b.left, b.scrollWidth - b.clientWidth) -
             Math.max(a.right - innerWidth, -a.left, a.scrollWidth - a.clientWidth)).slice(0, 12),
@@ -309,8 +314,14 @@ async function measure(version, base, name, relative, width) {
       };
     });
     res.layout = layout;
-    check('No horizontal document overflow', layout.scrollWidth <= width + 3,
-      'scrollWidth=' + layout.scrollWidth + ', width=' + width +
+    check('Mobile visual viewport matches requested width',
+      Math.abs(layout.visualViewportWidth - width) <= 3,
+      'innerWidth=' + layout.viewport + ', visualViewport=' + layout.visualViewportWidth +
+      ', documentClientWidth=' + layout.documentClientWidth + ', screenWidth=' + layout.screenWidth +
+      ', dpr=' + layout.devicePixelRatio + ', meta=' + layout.viewportMeta);
+    check('No horizontal document overflow',
+      layout.scrollWidth <= layout.visualViewportWidth + 3,
+      'scrollWidth=' + layout.scrollWidth + ', visualViewport=' + layout.visualViewportWidth +
       '; offenders=' + JSON.stringify(layout.overflowElements.slice(0, 6)));
     const hasPrimaryLayout = Boolean(layout.header || layout.hero ||
       await page.locator('main, .container, .tool-container, article, .content-area').count());
