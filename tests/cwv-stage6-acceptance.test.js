@@ -207,7 +207,7 @@ test('CWV browser workflow runs on pull requests and supports full-site ad diagn
 
 test('mobile CWV harness captures Event Timing diagnostics without claiming field INP', () => {
   const script = read('tools/mobile-regression.mjs');
-  assert.match(script, /type: 'event'/);
+  assert.match(script, /observeEntries\('event',\s*'event'/);
   assert.match(script, /durationThreshold: 16/);
   assert.match(script, /interactionId/);
   assert.match(script, /longestEventDurationMs/);
