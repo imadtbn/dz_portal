@@ -138,7 +138,7 @@ test('new-services filter waits for an explicit completed initialization marker'
   assert.match(app, /dataset\.newServicesCount = String\(newCount\)/);
   assert.match(script, /dataset\.newServicesReady === 'true'/);
   assert.match(script, /reportedNewCount === activeNewCards/);
-  assert.match(script, /new-services initialization completion is confirmed/);
+  assert.match(script, /New-services initialization completion is confirmed/);
   assert.doesNotMatch(script, /hasAttribute\('data-new'\)/);
 });
 
