@@ -283,6 +283,10 @@ function refreshNewServices() {
   if (Number.isFinite(nextRefreshAt)) {
     newServicesRefreshTimer = window.setTimeout(refreshNewServices, Math.max(1000, nextRefreshAt - Date.now() + 100));
   }
+  // Explicitly signal that the date-window calculation and filter state are complete.
+  // HTML may already contain data-new attributes, so those alone are not a readiness signal.
+  document.documentElement.dataset.newServicesReady = 'true';
+  document.documentElement.dataset.newServicesCount = String(newCount);
 }
 
 function renderNewServiceNotice(services) {
