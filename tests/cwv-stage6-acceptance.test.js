@@ -107,3 +107,23 @@ test('mobile smoke harness includes viewport checks, PWA, ads, search and option
   assert.match(script, /No horizontal document overflow/);
   assert.match(script, /Hero stat cards remain in one row/);
 });
+
+test('mobile CWV harness supports sitemap-wide page discovery and safe same-origin filtering', () => {
+  const script = read('tools/mobile-regression.mjs');
+  assert.match(script, /--all-sitemap-pages/);
+  assert.match(script, /sitemapPages\(\)/);
+  assert.match(script, /url\.origin !== currentUrl\.origin/);
+  assert.match(script, /url\.pathname\.startsWith\(sitePath\)/);
+  assert.match(script, /url\.search \|\| url\.hash/);
+  assert.match(script, /--viewports/);
+});
+
+test('mobile CWV harness captures Event Timing diagnostics without claiming field INP', () => {
+  const script = read('tools/mobile-regression.mjs');
+  assert.match(script, /type: 'event'/);
+  assert.match(script, /durationThreshold: 16/);
+  assert.match(script, /interactionId/);
+  assert.match(script, /longestEventDurationMs/);
+  assert.match(script, /not field INP/);
+  assert.match(script, /results\.json/);
+});
