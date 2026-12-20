@@ -19,11 +19,6 @@ on:
         required: false
         default: '390'
         type: string
-      block_ads:
-        description: 'Block Google ad requests for a diagnostic comparison only'
-        required: false
-        default: false
-        type: boolean
 
 permissions:
   contents: read
