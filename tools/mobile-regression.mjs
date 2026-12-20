@@ -13,6 +13,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const args = process.argv.slice(2);
+const blockAds = args.includes('--block-ads');
 const option = (name) => args.find((x) => x.startsWith(name + '='))?.slice(name.length + 1);
 const currentUrl = new URL(option('--url') || process.env.BASE_URL || 'https://imadtbn.github.io/dz_portal/');
 const baselineArg = option('--baseline-url') || process.env.BASELINE_URL || '';
@@ -87,11 +88,20 @@ async function measure(version, base, name, relative, width) {
   const page = await context.newPage();
   const dir = path.join(output, version, name, String(width));
   await mkdir(dir, { recursive: true });
-  const res = { version, name, width, url: toUrl(base, relative), checks: [], warnings: [], errors: [] };
+  const res = { version, name, width, blockAds, url: toUrl(base, relative), checks: [], warnings: [], errors: [] };
   const check = (label, success, detail = '') => {
     res.checks.push({ label, passed: Boolean(success), detail });
   };
   page.on('pageerror', (error) => res.errors.push(String(error).slice(0, 300)));
+  if (blockAds) {
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (/pagead2\\.googlesyndication|googlesyndication|doubleclick\\.net|googleads\\.g\\.doubleclick|fundingchoicesmessages/i.test(url)) {
+        return route.abort();
+      }
+      return route.continue();
+    });
+  }
   page.on('requestfailed', (request) => {
     if (request.url().startsWith(new URL(res.url).origin)) {
       res.warnings.push('Local request failed: ' + request.url().slice(0, 200));
@@ -101,6 +111,56 @@ async function measure(version, base, name, relative, width) {
     window.__qaShiftEntries = [];
     window.__qaLcpMs = null;
     window.__qaEventEntries = [];
+    window.__qaResizeEntries = [];
+    window.__qaDomChanges = [];
+    const geometrySelector = '.ad-container,.ads-container,.dz-footer-ad,.sector-hero,.hero,.hero-visual,.service-guide,.dz-unified-header,.dz-unified-hero,.quick-links,.main-content,footer';
+    const observedGeometry = new WeakSet();
+    const geometryObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const node = entry.target;
+        const rect = node.getBoundingClientRect();
+        const describe = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
+          Array.from(el.classList || []).slice(0, 3).map((name) => '.' + name).join('');
+        window.__qaResizeEntries.push({
+          time: Math.round(performance.now() * 10) / 10,
+          node: describe(node),
+          width: Math.round(rect.width * 10) / 10,
+          height: Math.round(rect.height * 10) / 10,
+          top: Math.round(rect.top * 10) / 10,
+        });
+      }
+    });
+    const observeGeometry = (root) => {
+      if (!root || root.nodeType !== 1) return;
+      const candidates = [];
+      if (root.matches?.(geometrySelector)) candidates.push(root);
+      candidates.push(...(root.querySelectorAll?.(geometrySelector) || []));
+      for (const node of candidates) {
+        if (observedGeometry.has(node)) continue;
+        observedGeometry.add(node);
+        geometryObserver.observe(node);
+      }
+    };
+    document.addEventListener('DOMContentLoaded', () => observeGeometry(document.body), { once: true });
+    new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        for (const node of mutation.addedNodes) observeGeometry(node);
+        if (mutation.addedNodes.length || mutation.removedNodes.length) {
+          const target = mutation.target?.nodeType === 1 ? mutation.target : mutation.target?.parentElement;
+          const targetName = target ? target.tagName.toLowerCase() +
+            (target.id ? '#' + target.id : '') +
+            Array.from(target.classList || []).slice(0, 2).map((name) => '.' + name).join('') : '(unknown)';
+          if (/ad|hero|footer|main|body/i.test(targetName)) {
+            window.__qaDomChanges.push({
+              time: Math.round(performance.now() * 10) / 10,
+              target: targetName,
+              added: mutation.addedNodes.length,
+              removed: mutation.removedNodes.length,
+            });
+          }
+        }
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
     try {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) {
@@ -362,6 +422,8 @@ async function measure(version, base, name, relative, width) {
     const perf = await page.evaluate(() => ({
       shifts: window.__qaShiftEntries || [],
       events: window.__qaEventEntries || [],
+      geometry: window.__qaResizeEntries || [],
+      domChanges: window.__qaDomChanges || [],
       resources: performance.getEntriesByType('resource').map((entry) => ({
         name: entry.name,
         initiatorType: entry.initiatorType,
@@ -385,6 +447,8 @@ async function measure(version, base, name, relative, width) {
         sources: entry.sources || [],
       }));
     res.resourceTimeline = perf.resources || [];
+    res.geometryTimeline = perf.geometry || [];
+    res.domChanges = perf.domChanges || [];
     const eventDurations = perf.events.filter((e) => e.interactionId > 0)
       .sort((a, b) => b.duration - a.duration);
     res.inpLab = {
@@ -449,6 +513,7 @@ summary.push('', 'Failed cases: ' + failures.length + ' of ' + results.length,
   'Laboratory CLS and Event Timing diagnostics are not 28-day CrUX / Search Console field measurements.',
   'Use --all-sitemap-pages for all eligible sitemap HTML pages; --viewports=360,390 controls widths.',
   'To compare a prior revision, supply --baseline-url to an actually served snapshot of that revision.',
+  'Use --block-ads to compare layout behavior with Google ad requests blocked (diagnostic only).',
   '');
 await writeFile(path.join(output, 'results.json'), JSON.stringify(results, null, 2), 'utf8');
 await writeFile(path.join(output, 'summary.md'), summary.join('\n'), 'utf8');
