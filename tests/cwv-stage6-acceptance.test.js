@@ -128,6 +128,45 @@ test('mobile CWV harness captures layout-shift attribution and resource timing',
   assert.match(script, /initiatorType/);
 });
 
+test('new-services filter visibility matches the active cards in the date window', () => {
+  const script = read('tools/mobile-regression.mjs');
+  assert.match(script, /activeNewCards/);
+  assert.match(script, /activeNewCards > 0/);
+  assert.match(script, /activeNewCards === 0/);
+  assert.match(script, /hasAttribute\('data-new'\)/);
+});
+
+test('AdSense containers keep their reserved geometry when a slot is unfilled', () => {
+  const cssFiles = [
+    'assets/css/style-sector.css',
+    'assets/css/ads-stability.css',
+    'assets/css/tools/health/ads.css',
+    'assets/css/tools/unified-tool-template.css',
+  ];
+  for (const path of cssFiles) {
+    const css = read(path);
+    assert.doesNotMatch(css, /data-ad-status=["']unfilled["'][\s\S]{0,220}display:\s*none/i, path);
+    assert.doesNotMatch(css, /data-ad-status=["']unfilled["'][\s\S]{0,220}height:\s*0/i, path);
+  }
+});
+
+test('footer ad controller does not inject a duplicate slot and starts before window load', () => {
+  const ads = read('assets/js/ads-stability.js');
+  const deferred = read('assets/js/deferred-homepage.js');
+  assert.match(ads, /document\.querySelector\('ins\.adsbygoogle\[data-ad-slot="1760836049"\]'\)/);
+  assert.match(deferred, /if \(document\.querySelector\('footer'\)\)\s*\{\s*loadLocalScript\('js\/ads-stability\.js'\);/);
+});
+
+test('CWV harness records image geometry and Tajawal font readiness', () => {
+  const script = read('tools/mobile-regression.mjs');
+  assert.match(script, /images: Array\.from\(document\.images\)/);
+  assert.match(script, /naturalWidth/);
+  assert.match(script, /widthAttr/);
+  assert.match(script, /fontChecks/);
+  assert.match(script, /tajawal400/);
+  assert.match(script, /tajawal700/);
+});
+
 test('mobile CWV harness captures Event Timing diagnostics without claiming field INP', () => {
   const script = read('tools/mobile-regression.mjs');
   assert.match(script, /type: 'event'/);
