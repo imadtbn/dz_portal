@@ -18,7 +18,7 @@ const currentUrl = new URL(option('--url') || process.env.BASE_URL || 'https://i
 const baselineArg = option('--baseline-url') || process.env.BASELINE_URL || '';
 const baselineUrl = baselineArg ? new URL(baselineArg) : null;
 const output = path.resolve(process.cwd(), 'mobile-qa-output');
-const pages = [
+const representativePages = [
   ['home', ''],
   ['education', 'sectors/education.html'],
   ['awlyaa', 'sectors/awlyaa-education.html'],
@@ -27,7 +27,33 @@ const pages = [
   ['poste', 'sectors/poste.html'],
   ['sntf', 'sectors/sntf.html'],
 ];
-const viewports = args.includes('--quick') ? [390] : [320, 360, 390, 412];
+const viewportArg = option('--viewports');
+const viewports = viewportArg
+  ? viewportArg.split(',').map(Number).filter((n) => Number.isInteger(n) && n >= 280 && n <= 1920)
+  : args.includes('--quick') ? [390] : [320, 360, 390, 412];
+if (!viewports.length) throw new Error('No valid viewport widths supplied.');
+const siteOrigin = 'https://imadtbn.github.io';
+const sitePath = '/dz_portal/';
+const pageFromSitemapUrl = (value) => {
+  let url;
+  try { url = new URL(value, currentUrl); } catch { return null; }
+  if (url.origin !== currentUrl.origin || !url.pathname.startsWith(sitePath)) return null;
+  if (!/\\.html$/i.test(url.pathname) && url.pathname !== sitePath) return null;
+  if (url.search || url.hash) return null;
+  const relative = url.pathname.slice(sitePath.length);
+  if (relative.startsWith('../') || relative.includes('\\\\')) return null;
+  return relative;
+};
+async function sitemapPages() {
+  const sitemapUrl = new URL('sitemap.xml', currentUrl).href;
+  const response = await fetch(sitemapUrl);
+  if (!response.ok) throw new Error('Cannot load sitemap.xml: HTTP ' + response.status);
+  const xml = await response.text();
+  const found = [...xml.matchAll(/<loc>\\s*([^<]+?)\\s*<\\/loc>/gi)]
+    .map((match) => pageFromSitemapUrl(match[1].trim())).filter((x) => x !== null);
+  return [...new Set(found)].map((relative) => [relative || 'home', relative]);
+}
+const pages = args.includes('--all-sitemap-pages') ? await sitemapPages() : representativePages;
 const toUrl = (base, relative) => new URL(relative, base.pathname.endsWith('/') ? base : new URL(base.href + '/')).href;
 const fmt = (n) => Number.isFinite(n) ? Number(n.toFixed(4)) : null;
 
@@ -73,7 +99,7 @@ async function measure(version, base, name, relative, width) {
   });
   await page.addInitScript(() => {
     window.__qaShiftEntries = [];
-    window.__qaLcpMs = null;
+    window.__qaLcpMs = null;\n    window.__qaEventEntries = [];
     try {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) {
@@ -85,6 +111,20 @@ async function measure(version, base, name, relative, width) {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) window.__qaLcpMs = e.startTime;
       }).observe({ type: 'largest-contentful-paint', buffered: true });
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) {
+          window.__qaEventEntries.push({
+            name: e.name, duration: e.duration, startTime: e.startTime,
+            interactionId: e.interactionId || 0,
+            target: (() => {
+              const el = e.target;
+              if (!el) return '(unknown)';
+              return el.id ? '#' + el.id : el.tagName.toLowerCase() +
+                Array.from(el.classList || []).slice(0, 2).map((c) => '.' + c).join('');
+            })()
+          });
+        }
+      }).observe({ type: 'event', buffered: true, durationThreshold: 16 });
     } catch (error) {
       window.__qaObserverError = String(error);
     }
@@ -234,7 +274,7 @@ async function measure(version, base, name, relative, width) {
     await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(dir, 'after-scroll.png'), fullPage: false });
     const perf = await page.evaluate(() => ({
-      shifts: window.__qaShiftEntries || [],
+      shifts: window.__qaShiftEntries || [],\n      events: window.__qaEventEntries || [],
       lcp: window.__qaLcpMs,
       fcp: performance.getEntriesByType('paint')
         .find((e) => e.name === 'first-contentful-paint')?.startTime || null,
@@ -242,6 +282,16 @@ async function measure(version, base, name, relative, width) {
       fontStatus: document.fonts?.status || 'unsupported',
     }));
     res.cls = layoutShiftScore(perf.shifts);
+    const eventDurations = perf.events.filter((e) => e.interactionId > 0)
+      .sort((a, b) => b.duration - a.duration);
+    res.inpLab = {
+      longestEventDurationMs: fmt(eventDurations[0]?.duration ?? null),
+      topEvents: eventDurations.slice(0, 10).map((e) => ({
+        type: e.name, durationMs: fmt(e.duration), startTimeMs: fmt(e.startTime),
+        target: e.target, interactionId: e.interactionId
+      })),
+      note: 'Laboratory Event Timing diagnostics only; not field INP or a substitute for CrUX/Search Console.'
+    };
     res.lcpMs = fmt(perf.lcp);
     res.fcpMs = fmt(perf.fcp);
     res.fontStatus = perf.fontStatus;
@@ -281,8 +331,8 @@ const summary = [
   'Target: ' + currentUrl.href,
   'Baseline: ' + (baselineUrl?.href || 'not supplied; no before/after metric claim'),
   '',
-  '| Version | Page | Width | CLS lab | LCP ms | FCP ms | Checks |',
-  '|---|---|---:|---:|---:|---:|---|',
+  '| Version | Page | Width | CLS lab | LCP ms | FCP ms | Longest event ms (lab) | Checks |',
+  '|---|---|---:|---:|---:|---:|---:|---|',
 ];
 for (const r of results) {
   const failed = r.checks.filter((c) => !c.passed).map((x) => x.label);
@@ -292,7 +342,7 @@ for (const r of results) {
 }
 summary.push('', 'Failed cases: ' + failures.length + ' of ' + results.length,
   '', 'AdSense no-fill, third-party blocking and font timing may vary; inspect JSON and screenshots.',
-  'Laboratory results are not 28-day CrUX / Search Console field measurements.',
+  'Laboratory CLS and Event Timing diagnostics are not 28-day CrUX / Search Console field measurements.',\n  'Use --all-sitemap-pages for all eligible sitemap HTML pages; --viewports=360,390 controls widths.',
   'To compare a prior revision, supply --baseline-url to an actually served snapshot of that revision.',
   '');
 await writeFile(path.join(output, 'results.json'), JSON.stringify(results, null, 2), 'utf8');
