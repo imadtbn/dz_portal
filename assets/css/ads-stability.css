@@ -47,11 +47,5 @@
 }
 
 
-/* Collapse only when Google confirms that the ad slot is unfilled.
-   Pending units keep their responsive reservation to avoid premature layout shifts. */
-.ad-container:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
-  display: none !important;
-  min-height: 0 !important;
-  margin-block: 0 !important;
-  padding-block: 0 !important;
-}
+/* Keep the reserved ad area stable for both filled and unfilled slots.
+   Do not collapse the container after AdSense responds. */
