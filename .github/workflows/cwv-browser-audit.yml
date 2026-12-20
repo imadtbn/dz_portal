@@ -32,14 +32,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: tools/package.json
       - name: Install dependencies
         working-directory: tools
         run: npm install
       - name: Install Chromium
         working-directory: tools
         run: npx playwright install --with-deps chromium
+      - name: Check browser harness syntax
+        working-directory: tools
+        run: node --check mobile-regression.mjs
       - name: Run static CWV acceptance tests
         working-directory: tools
         run: npm run test:cwv
