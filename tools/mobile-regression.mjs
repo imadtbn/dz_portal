@@ -104,7 +104,7 @@ async function measure(version, base, name, relative, width) {
   };
   page.on('pageerror', (error) => res.errors.push({
     message: String(error).slice(0, 300),
-    stack: String(error?.stack || '').split('\\n').slice(0, 6).join('\\n').slice(0, 1200),
+    stack: String(error?.stack || '').split('\n').slice(0, 6).join('\n').slice(0, 1200),
   }));
   if (blockAds) {
     await page.route('**/*', (route) => {
