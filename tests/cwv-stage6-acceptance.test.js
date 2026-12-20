@@ -80,7 +80,7 @@ test('AdSense units and original card counts stay intact on priority pages', () 
   const pages = [
     ['index.html', 13],
     ['sectors/education.html', 8],
-    ['sectors/awlyaa-education.html', 7],
+    ['sectors/awlyaa-education.html', 8],
     ['sectors/progres.mesrs.html', 5],
     ['pages/process/awlyaa-process.html', 2],
   ];
