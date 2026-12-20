@@ -189,7 +189,7 @@ test('mobile CWV harness captures geometry timing and supports ad-blocked compar
   assert.match(script, /domChanges/);
   assert.match(script, /--block-ads/);
   assert.match(script, /--pages/);
-  assert.match(script, /productionPrefix/);
+  assert.match(script, /requestUrl/);
   assert.match(script, /route\.abort\(\)/);
 });
 
