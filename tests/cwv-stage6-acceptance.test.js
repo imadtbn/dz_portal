@@ -173,6 +173,32 @@ test('CWV harness records image geometry and Tajawal font readiness', () => {
   assert.match(script, /tajawal700/);
 });
 
+test('known missing brand images are restored or use an official source', () => {
+  assert.ok(existsSync(url('assets/images/saa.png')));
+  assert.ok(existsSync(url('assets/images/t-onec.jpg')));
+  assert.match(read('sectors/bank/ebanking.algerie.natixis.html'),
+    /src="\.\.\/\.\.\/assets\/images\/natixis\.png" alt="Natixis Algérie"/);
+  assert.match(read('sectors/ufc.dz.html'),
+    /src="https:\/\/ufc\.dz\/ufclogo\.png" alt="جامعة التكوين المتواصل"/);
+});
+
+test('mobile CWV harness captures geometry timing and supports ad-blocked comparison', () => {
+  const script = read('tools/mobile-regression.mjs');
+  assert.match(script, /ResizeObserver/);
+  assert.match(script, /geometryTimeline/);
+  assert.match(script, /domChanges/);
+  assert.match(script, /--block-ads/);
+  assert.match(script, /route\.abort\(\)/);
+});
+
+test('CWV browser workflow runs on pull requests and supports full-site ad diagnostics', () => {
+  const workflow = read('.github/workflows/cwv-browser-audit.yml');
+  assert.match(workflow, /pull_request:/);
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /block_ads:/);
+  assert.match(workflow, /--all-sitemap-pages/);
+});
+
 test('mobile CWV harness captures Event Timing diagnostics without claiming field INP', () => {
   const script = read('tools/mobile-regression.mjs');
   assert.match(script, /type: 'event'/);
