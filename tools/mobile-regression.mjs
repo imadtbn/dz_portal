@@ -102,19 +102,13 @@ async function measure(version, base, name, relative, width) {
     res.checks.push({ label, passed: Boolean(success), detail });
   };
   page.on('pageerror', (error) => res.errors.push(String(error).slice(0, 300)));
-  const isLocalPreview = ['localhost', '127.0.0.1'].includes(currentUrl.hostname);
-  if (blockAds || isLocalPreview) {
+  if (blockAds) {
     await page.route('**/*', (route) => {
-      const originalUrl = route.request().url();
-      let routedUrl = originalUrl;
-      const productionPrefix = 'https://imadtbn.github.io/dz_portal/';
-      if (isLocalPreview && routedUrl.startsWith(productionPrefix)) {
-        routedUrl = currentUrl.origin + sitePath + routedUrl.slice(productionPrefix.length);
-      }
-      if (blockAds && /pagead2\.googlesyndication|googlesyndication|doubleclick\.net|googleads\.g\.doubleclick|fundingchoicesmessages/i.test(routedUrl)) {
+      const requestUrl = route.request().url();
+      if (/pagead2\.googlesyndication|googlesyndication|doubleclick\.net|googleads\.g\.doubleclick|fundingchoicesmessages/i.test(requestUrl)) {
         return route.abort();
       }
-      return routedUrl === originalUrl ? route.continue() : route.continue({ url: routedUrl });
+      return route.continue();
     });
   }
   page.on('requestfailed', (request) => {
