@@ -214,3 +214,28 @@ test('mobile CWV harness captures Event Timing diagnostics without claiming fiel
   assert.match(script, /not field INP/);
   assert.match(script, /results\.json/);
 });
+
+
+test('APA tool grid children cannot force horizontal overflow on narrow screens', () => {
+  const css = read('assets/css/tools/pages/apa-generator.css');
+  assert.match(css, /\.apa-layout,\.apa-panel,\.apa-fields,\.apa-row\{min-width:0/);
+  assert.match(css, /grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(css, /max-width:100%/);
+});
+
+test('CWV measurement reports observer availability and preserves separate ad-mode artifacts', () => {
+  const script = read('tools/mobile-regression.mjs');
+  assert.match(script, /observerStatus/);
+  assert.match(script, /clsStatus/);
+  assert.match(script, /lcpStatus/);
+  assert.match(script, /ads-blocked|ads-enabled/);
+  assert.match(script, /error\?\.stack/);
+  assert.match(script, /no-entry-before-capture/);
+});
+
+test('CWV workflow audits APA at four mobile widths', () => {
+  const workflow = read('.github/workflows/cwv-browser-audit.yml');
+  assert.match(workflow, /Run APA generator responsive regression/);
+  assert.match(workflow, /--viewports=320,360,390,412/);
+  assert.match(workflow, /apa-generator\.html/);
+});
