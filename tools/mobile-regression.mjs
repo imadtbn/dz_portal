@@ -95,13 +95,17 @@ async function measure(version, base, name, relative, width) {
     serviceWorkers: 'allow',
   });
   const page = await context.newPage();
-  const dir = path.join(output, version, name, String(width));
+  const runMode = blockAds ? 'ads-blocked' : 'ads-enabled';
+  const dir = path.join(output, version, runMode, name, String(width));
   await mkdir(dir, { recursive: true });
   const res = { version, name, width, blockAds, url: toUrl(base, relative), checks: [], warnings: [], errors: [] };
   const check = (label, success, detail = '') => {
     res.checks.push({ label, passed: Boolean(success), detail });
   };
-  page.on('pageerror', (error) => res.errors.push(String(error).slice(0, 300)));
+  page.on('pageerror', (error) => res.errors.push({
+    message: String(error).slice(0, 300),
+    stack: String(error?.stack || '').split('\n').slice(0, 6).join('\n').slice(0, 1200),
+  }));
   if (blockAds) {
     await page.route('**/*', (route) => {
       const requestUrl = route.request().url();
@@ -170,56 +174,55 @@ async function measure(version, base, name, relative, width) {
         }
       }
     }).observe(document.documentElement, { childList: true, subtree: true });
-    try {
-      new PerformanceObserver((list) => {
-        for (const e of list.getEntries()) {
-          const sources = Array.from(e.sources || []).map((source) => {
-            const describe = (node) => {
-              if (!node || node.nodeType !== 1) return '(unknown)';
-              const tag = node.tagName.toLowerCase();
-              const id = node.id ? '#' + node.id : '';
-              const classes = Array.from(node.classList || []).slice(0, 3)
-                .map((name) => '.' + name).join('');
-              return tag + id + classes;
-            };
-            const rect = (value) => value ? {
-              x: Math.round(value.x * 10) / 10,
-              y: Math.round(value.y * 10) / 10,
-              width: Math.round(value.width * 10) / 10,
-              height: Math.round(value.height * 10) / 10,
-            } : null;
-            return {
-              node: describe(source.node),
-              previousRect: rect(source.previousRect),
-              currentRect: rect(source.currentRect),
-            };
-          });
-          window.__qaShiftEntries.push({
-            time: e.startTime, value: e.value, hadRecentInput: e.hadRecentInput,
-            sources,
-          });
-        }
-      }).observe({ type: 'layout-shift', buffered: true });
-      new PerformanceObserver((list) => {
-        for (const e of list.getEntries()) window.__qaLcpMs = e.startTime;
-      }).observe({ type: 'largest-contentful-paint', buffered: true });
-      new PerformanceObserver((list) => {
-        for (const e of list.getEntries()) {
-          window.__qaEventEntries.push({
-            name: e.name, duration: e.duration, startTime: e.startTime,
-            interactionId: e.interactionId || 0,
-            target: (() => {
-              const el = e.target;
-              if (!el) return '(unknown)';
-              return el.id ? '#' + el.id : el.tagName.toLowerCase() +
-                Array.from(el.classList || []).slice(0, 2).map((c) => '.' + c).join('');
-            })()
-          });
-        }
-      }).observe({ type: 'event', buffered: true, durationThreshold: 16 });
-    } catch (error) {
-      window.__qaObserverError = String(error);
-    }
+    window.__qaObserverStatus = { layoutShift: 'pending', lcp: 'pending', event: 'pending' };
+    const observeEntries = (key, type, callback, options) => {
+      try {
+        const observer = new PerformanceObserver((list) => callback(list.getEntries()));
+        observer.observe({ type, buffered: true, ...options });
+        window.__qaObserverStatus[key] = 'observing';
+      } catch (error) {
+        window.__qaObserverStatus[key] = 'unavailable: ' + String(error);
+      }
+    };
+    observeEntries('layoutShift', 'layout-shift', (entries) => {
+      for (const e of entries) {
+        const sources = Array.from(e.sources || []).map((source) => {
+          const describe = (node) => {
+            if (!node || node.nodeType !== 1) return '(unknown)';
+            const tag = node.tagName.toLowerCase();
+            const id = node.id ? '#' + node.id : '';
+            const classes = Array.from(node.classList || []).slice(0, 3)
+              .map((name) => '.' + name).join('');
+            return tag + id + classes;
+          };
+          const rect = (value) => value ? {
+            x: Math.round(value.x * 10) / 10,
+            y: Math.round(value.y * 10) / 10,
+            width: Math.round(value.width * 10) / 10,
+            height: Math.round(value.height * 10) / 10,
+          } : null;
+          return { node: describe(source.node), previousRect: rect(source.previousRect), currentRect: rect(source.currentRect) };
+        });
+        window.__qaShiftEntries.push({ time: e.startTime, value: e.value, hadRecentInput: e.hadRecentInput, sources });
+      }
+    });
+    observeEntries('lcp', 'largest-contentful-paint', (entries) => {
+      for (const e of entries) window.__qaLcpMs = e.startTime;
+    });
+    observeEntries('event', 'event', (entries) => {
+      for (const e of entries) {
+        window.__qaEventEntries.push({
+          name: e.name, duration: e.duration, startTime: e.startTime,
+          interactionId: e.interactionId || 0,
+          target: (() => {
+            const el = e.target;
+            if (!el) return '(unknown)';
+            return el.id ? '#' + el.id : el.tagName.toLowerCase() +
+              Array.from(el.classList || []).slice(0, 2).map((c) => '.' + c).join('');
+          })()
+        });
+      }
+    }, { durationThreshold: 16 });
   });
   try {
     const response = await page.goto(res.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -439,6 +442,7 @@ async function measure(version, base, name, relative, width) {
     await page.evaluate(() => scrollTo(0, 0));
     await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(dir, 'after-scroll.png'), fullPage: false });
+    await page.waitForTimeout(500);
     const perf = await page.evaluate(() => ({
       shifts: window.__qaShiftEntries || [],
       events: window.__qaEventEntries || [],
@@ -454,10 +458,16 @@ async function measure(version, base, name, relative, width) {
       lcp: window.__qaLcpMs,
       fcp: performance.getEntriesByType('paint')
         .find((e) => e.name === 'first-contentful-paint')?.startTime || null,
-      observerError: window.__qaObserverError || null,
+      observerStatus: window.__qaObserverStatus || {},
       fontStatus: document.fonts?.status || 'unsupported',
     }));
-    res.cls = layoutShiftScore(perf.shifts);
+    res.observerStatus = perf.observerStatus || {};
+    res.clsStatus = res.observerStatus.layoutShift === 'observing'
+      ? (perf.shifts.length ? 'measured' : 'measured-no-shifts')
+      : (res.observerStatus.layoutShift || 'unavailable');
+    res.lcpStatus = perf.lcp !== null && Number.isFinite(perf.lcp)
+      ? 'measured' : (res.observerStatus.lcp === 'observing' ? 'no-entry-before-capture' : (res.observerStatus.lcp || 'unavailable'));
+    res.cls = res.observerStatus.layoutShift === 'observing' ? layoutShiftScore(perf.shifts) : null;
     res.layoutShifts = perf.shifts
       .filter((entry) => !entry.hadRecentInput)
       .sort((a, b) => a.time - b.time)
@@ -482,7 +492,10 @@ async function measure(version, base, name, relative, width) {
     res.lcpMs = fmt(perf.lcp);
     res.fcpMs = fmt(perf.fcp);
     res.fontStatus = perf.fontStatus;
-    if (perf.observerError) res.warnings.push(perf.observerError);
+    for (const [observer, status] of Object.entries(res.observerStatus)) {
+      if (status !== 'observing') res.warnings.push(observer + ' observer: ' + status);
+    }
+    if (res.lcpMs === null) res.warnings.push('LCP unavailable: ' + res.lcpStatus);
     if (res.errors.length) res.warnings.push(res.errors.length + ' uncaught JS errors; triage external scripts separately');
     if (layout.ads.some((slot) => slot.width < 220)) {
       res.warnings.push('One or more AdSense slots are narrower than 220px');
@@ -518,13 +531,14 @@ const summary = [
   'Target: ' + currentUrl.href,
   'Baseline: ' + (baselineUrl?.href || 'not supplied; no before/after metric claim'),
   '',
-  '| Version | Page | Width | CLS lab | LCP ms | FCP ms | Longest event ms (lab) | Checks |',
-  '|---|---|---:|---:|---:|---:|---:|---|',
+  '| Version | Ads mode | Page | Width | CLS lab | CLS status | LCP ms | LCP status | FCP ms | Longest event ms (lab) | Checks |',
+  '|---|---|---|---:|---:|---|---:|---|---:|---:|---|',
 ];
 for (const r of results) {
   const failed = r.checks.filter((c) => !c.passed).map((x) => x.label);
-  summary.push('| ' + r.version + ' | ' + r.name + ' | ' + r.width + ' | ' +
-    (r.cls ?? '—') + ' | ' + (r.lcpMs ?? '—') + ' | ' + (r.fcpMs ?? '—') +
+  summary.push('| ' + r.version + ' | ' + (r.blockAds ? 'blocked' : 'enabled') + ' | ' + r.name + ' | ' + r.width + ' | ' +
+    (r.cls ?? '—') + ' | ' + (r.clsStatus || 'unavailable') + ' | ' + (r.lcpMs ?? '—') + ' | ' +
+    (r.lcpStatus || 'unavailable') + ' | ' + (r.fcpMs ?? '—') +
     ' | ' + (r.inpLab?.longestEventDurationMs ?? '—') + ' | ' +
     (failed.length ? 'FAIL: ' + failed.join('; ') : 'PASS') + ' |');
 }

@@ -68,6 +68,9 @@ jobs:
         if: ${{ inputs.all_sitemap_pages != true }}
         working-directory: tools
         run: npm run qa:mobile -- --url=http://127.0.0.1:8000/dz_portal/ --viewports=${{ inputs.viewports || '390' }} --block-ads
+      - name: Run APA generator responsive regression
+        working-directory: tools
+        run: npm run qa:mobile -- --url=http://127.0.0.1:8000/dz_portal/ --pages=pages/tools/study/apa-generator.html --viewports=320,360,390,412 --block-ads
       - name: Run high-CLS pages with ads enabled
         if: ${{ github.event_name == 'pull_request' }}
         working-directory: tools
