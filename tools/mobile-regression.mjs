@@ -32,7 +32,6 @@ const viewports = viewportArg
   ? viewportArg.split(',').map(Number).filter((n) => Number.isInteger(n) && n >= 280 && n <= 1920)
   : args.includes('--quick') ? [390] : [320, 360, 390, 412];
 if (!viewports.length) throw new Error('No valid viewport widths supplied.');
-const siteOrigin = 'https://imadtbn.github.io';
 const sitePath = '/dz_portal/';
 const pageFromSitemapUrl = (value) => {
   let url;
@@ -338,11 +337,13 @@ for (const r of results) {
   const failed = r.checks.filter((c) => !c.passed).map((x) => x.label);
   summary.push('| ' + r.version + ' | ' + r.name + ' | ' + r.width + ' | ' +
     (r.cls ?? '—') + ' | ' + (r.lcpMs ?? '—') + ' | ' + (r.fcpMs ?? '—') +
-    ' | ' + (failed.length ? 'FAIL: ' + failed.join('; ') : 'PASS') + ' |');
+    ' | ' + (r.inpLab?.longestEventDurationMs ?? '—') + ' | ' +
+    (failed.length ? 'FAIL: ' + failed.join('; ') : 'PASS') + ' |');
 }
 summary.push('', 'Failed cases: ' + failures.length + ' of ' + results.length,
   '', 'AdSense no-fill, third-party blocking and font timing may vary; inspect JSON and screenshots.',
-  'Laboratory CLS and Event Timing diagnostics are not 28-day CrUX / Search Console field measurements.',\n  'Use --all-sitemap-pages for all eligible sitemap HTML pages; --viewports=360,390 controls widths.',
+  'Laboratory CLS and Event Timing diagnostics are not 28-day CrUX / Search Console field measurements.',
+  'Use --all-sitemap-pages for all eligible sitemap HTML pages; --viewports=360,390 controls widths.',
   'To compare a prior revision, supply --baseline-url to an actually served snapshot of that revision.',
   '');
 await writeFile(path.join(output, 'results.json'), JSON.stringify(results, null, 2), 'utf8');
