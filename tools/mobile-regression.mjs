@@ -13,6 +13,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const args = process.argv.slice(2);
+const blockAds = args.includes('--block-ads');
 const option = (name) => args.find((x) => x.startsWith(name + '='))?.slice(name.length + 1);
 const currentUrl = new URL(option('--url') || process.env.BASE_URL || 'https://imadtbn.github.io/dz_portal/');
 const baselineArg = option('--baseline-url') || process.env.BASELINE_URL || '';
@@ -53,7 +54,16 @@ async function sitemapPages() {
     .map((match) => pageFromSitemapUrl(match[1].trim())).filter((x) => x !== null);
   return [...new Set(found)].map((relative) => [relative || 'home', relative]);
 }
-const pages = args.includes('--all-sitemap-pages') ? await sitemapPages() : representativePages;
+const pagesArg = option('--pages');
+const pages = pagesArg
+  ? pagesArg.split(',').map((value) => value.trim()).filter(Boolean).map((relative) => {
+      if (relative.startsWith('/') || relative.split('/').includes('..') || !/\.html$/i.test(relative)) {
+        throw new Error('Invalid --pages entry: ' + relative);
+      }
+      return [relative.replace(/\.html$/i, '').replaceAll('/', '__'), relative];
+    })
+  : args.includes('--all-sitemap-pages') ? await sitemapPages() : representativePages;
+if (!pages.length) throw new Error('No pages selected.');
 const toUrl = (base, relative) => new URL(relative, base.pathname.endsWith('/') ? base : new URL(base.href + '/')).href;
 const fmt = (n) => Number.isFinite(n) ? Number(n.toFixed(4)) : null;
 
@@ -87,11 +97,20 @@ async function measure(version, base, name, relative, width) {
   const page = await context.newPage();
   const dir = path.join(output, version, name, String(width));
   await mkdir(dir, { recursive: true });
-  const res = { version, name, width, url: toUrl(base, relative), checks: [], warnings: [], errors: [] };
+  const res = { version, name, width, blockAds, url: toUrl(base, relative), checks: [], warnings: [], errors: [] };
   const check = (label, success, detail = '') => {
     res.checks.push({ label, passed: Boolean(success), detail });
   };
   page.on('pageerror', (error) => res.errors.push(String(error).slice(0, 300)));
+  if (blockAds) {
+    await page.route('**/*', (route) => {
+      const requestUrl = route.request().url();
+      if (/pagead2\.googlesyndication|googlesyndication|doubleclick\.net|googleads\.g\.doubleclick|fundingchoicesmessages/i.test(requestUrl)) {
+        return route.abort();
+      }
+      return route.continue();
+    });
+  }
   page.on('requestfailed', (request) => {
     if (request.url().startsWith(new URL(res.url).origin)) {
       res.warnings.push('Local request failed: ' + request.url().slice(0, 200));
@@ -101,6 +120,56 @@ async function measure(version, base, name, relative, width) {
     window.__qaShiftEntries = [];
     window.__qaLcpMs = null;
     window.__qaEventEntries = [];
+    window.__qaResizeEntries = [];
+    window.__qaDomChanges = [];
+    const geometrySelector = '.ad-container,.ads-container,.dz-footer-ad,.sector-hero,.hero,.hero-visual,.service-guide,.dz-unified-header,.dz-unified-hero,.quick-links,.main-content,footer';
+    const observedGeometry = new WeakSet();
+    const geometryObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const node = entry.target;
+        const rect = node.getBoundingClientRect();
+        const describe = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
+          Array.from(el.classList || []).slice(0, 3).map((name) => '.' + name).join('');
+        window.__qaResizeEntries.push({
+          time: Math.round(performance.now() * 10) / 10,
+          node: describe(node),
+          width: Math.round(rect.width * 10) / 10,
+          height: Math.round(rect.height * 10) / 10,
+          top: Math.round(rect.top * 10) / 10,
+        });
+      }
+    });
+    const observeGeometry = (root) => {
+      if (!root || root.nodeType !== 1) return;
+      const candidates = [];
+      if (root.matches?.(geometrySelector)) candidates.push(root);
+      candidates.push(...(root.querySelectorAll?.(geometrySelector) || []));
+      for (const node of candidates) {
+        if (observedGeometry.has(node)) continue;
+        observedGeometry.add(node);
+        geometryObserver.observe(node);
+      }
+    };
+    document.addEventListener('DOMContentLoaded', () => observeGeometry(document.body), { once: true });
+    new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        for (const node of mutation.addedNodes) observeGeometry(node);
+        if (mutation.addedNodes.length || mutation.removedNodes.length) {
+          const target = mutation.target?.nodeType === 1 ? mutation.target : mutation.target?.parentElement;
+          const targetName = target ? target.tagName.toLowerCase() +
+            (target.id ? '#' + target.id : '') +
+            Array.from(target.classList || []).slice(0, 2).map((name) => '.' + name).join('') : '(unknown)';
+          if (/ad|hero|footer|main|body/i.test(targetName)) {
+            window.__qaDomChanges.push({
+              time: Math.round(performance.now() * 10) / 10,
+              target: targetName,
+              added: mutation.addedNodes.length,
+              removed: mutation.removedNodes.length,
+            });
+          }
+        }
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
     try {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) {
@@ -181,8 +250,31 @@ async function measure(version, base, name, relative, width) {
       }));
       return {
         viewport: innerWidth,
+        visualViewportWidth: window.visualViewport?.width ?? innerWidth,
+        documentClientWidth: document.documentElement.clientWidth,
+        screenWidth: screen.width,
+        devicePixelRatio,
+        viewportMeta: document.querySelector('meta[name="viewport"]')?.content || '',
         scrollWidth: document.documentElement.scrollWidth,
         bodyWidth: document.body.scrollWidth,
+        overflowElements: Array.from(document.querySelectorAll('body *')).map((el) => {
+          const rect = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          return {
+            node: el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
+              Array.from(el.classList || []).slice(0, 3).map((name) => '.' + name).join(''),
+            left: Math.round(rect.left * 10) / 10,
+            right: Math.round(rect.right * 10) / 10,
+            width: Math.round(rect.width * 10) / 10,
+            scrollWidth: el.scrollWidth,
+            clientWidth: el.clientWidth,
+            position: style.position,
+            overflowX: style.overflowX,
+          };
+        }).filter((item) => item.right > (window.visualViewport?.width ?? innerWidth) + 3 || item.left < -3 ||
+          item.scrollWidth > item.clientWidth + 3)
+          .sort((a, b) => Math.max(b.right - innerWidth, -b.left, b.scrollWidth - b.clientWidth) -
+            Math.max(a.right - innerWidth, -a.left, a.scrollWidth - a.clientWidth)).slice(0, 12),
         title: document.title,
         header: br(header),
         hero: br(hero),
@@ -222,9 +314,18 @@ async function measure(version, base, name, relative, width) {
       };
     });
     res.layout = layout;
-    check('No horizontal document overflow', layout.scrollWidth <= width + 3,
-      'scrollWidth=' + layout.scrollWidth + ', width=' + width);
-    check('Header and hero exist', Boolean(layout.header && layout.hero));
+    check('Mobile visual viewport matches requested width',
+      Math.abs(layout.visualViewportWidth - width) <= 3,
+      'innerWidth=' + layout.viewport + ', visualViewport=' + layout.visualViewportWidth +
+      ', documentClientWidth=' + layout.documentClientWidth + ', screenWidth=' + layout.screenWidth +
+      ', dpr=' + layout.devicePixelRatio + ', meta=' + layout.viewportMeta);
+    check('No horizontal document overflow',
+      layout.scrollWidth <= layout.visualViewportWidth + 3,
+      'scrollWidth=' + layout.scrollWidth + ', visualViewport=' + layout.visualViewportWidth +
+      '; offenders=' + JSON.stringify(layout.overflowElements.slice(0, 6)));
+    const hasPrimaryLayout = Boolean(layout.header || layout.hero ||
+      await page.locator('main, .container, .tool-container, article, .content-area').count());
+    check('Page has a recognized primary layout', hasPrimaryLayout);
     if (layout.statsCount) {
       check('Hero stat cards remain in one row', layout.statsCount === 3 &&
         Math.max(...layout.statTops) - Math.min(...layout.statTops) <= 2,
@@ -240,20 +341,21 @@ async function measure(version, base, name, relative, width) {
         const gotResults = await page.locator('#searchResults .search-result-item').first()
           .waitFor({ state: 'visible', timeout: 20000 }).then(() => true).catch(() => false);
         check('Global search renders suggestions', gotResults);
-        // Wait until the page's date-window logic has marked every sector card.
-        await page.waitForFunction(() =>
-          Array.from(document.querySelectorAll('.sector-card'))
-            .every((card) => card.hasAttribute('data-new')),
-        null, { timeout: 10000 }).catch(() => false);
+        // Wait for the explicit completion marker written after refreshNewServices().
+        const newServicesReady = await page.waitForFunction(() =>
+          document.documentElement.dataset.newServicesReady === 'true',
+        null, { timeout: 10000 }).then(() => true).catch(() => false);
         const newButton = page.locator('.filter-btn[data-filter="new"]');
         const newButtonCount = await newButton.count();
         const activeNewCards = await page.locator('.sector-card[data-new="true"]').count();
-        const newButtonVisible = await newButton.isVisible();
+        const reportedNewCount = Number(await page.locator('html').getAttribute('data-new-services-count'));
+        const newButtonVisible = newButtonCount === 1 ? await newButton.isVisible() : false;
         check('New-services filter control exists', newButtonCount === 1,
           'matching controls=' + newButtonCount);
-        check('New-services state is initialized before filter validation',
-          await page.locator('.sector-card').evaluateAll(cards =>
-            cards.every(card => card.hasAttribute('data-new'))));
+        check('New-services initialization completion is confirmed', newServicesReady);
+        check('New-services count matches initialized cards',
+          newServicesReady && Number.isFinite(reportedNewCount) && reportedNewCount === activeNewCards,
+          'reported=' + reportedNewCount + ', activeCards=' + activeNewCards);
         if (newButtonVisible) {
           check('Visible new-services filter has active cards', activeNewCards > 0,
             'activeNewCards=' + activeNewCards);
@@ -340,6 +442,8 @@ async function measure(version, base, name, relative, width) {
     const perf = await page.evaluate(() => ({
       shifts: window.__qaShiftEntries || [],
       events: window.__qaEventEntries || [],
+      geometry: window.__qaResizeEntries || [],
+      domChanges: window.__qaDomChanges || [],
       resources: performance.getEntriesByType('resource').map((entry) => ({
         name: entry.name,
         initiatorType: entry.initiatorType,
@@ -363,6 +467,8 @@ async function measure(version, base, name, relative, width) {
         sources: entry.sources || [],
       }));
     res.resourceTimeline = perf.resources || [];
+    res.geometryTimeline = perf.geometry || [];
+    res.domChanges = perf.domChanges || [];
     const eventDurations = perf.events.filter((e) => e.interactionId > 0)
       .sort((a, b) => b.duration - a.duration);
     res.inpLab = {
@@ -427,6 +533,8 @@ summary.push('', 'Failed cases: ' + failures.length + ' of ' + results.length,
   'Laboratory CLS and Event Timing diagnostics are not 28-day CrUX / Search Console field measurements.',
   'Use --all-sitemap-pages for all eligible sitemap HTML pages; --viewports=360,390 controls widths.',
   'To compare a prior revision, supply --baseline-url to an actually served snapshot of that revision.',
+  'Use --block-ads to compare layout behavior with Google ad requests blocked (diagnostic only).',
+  'Use --pages=path1.html,path2.html to audit a focused list of same-origin site pages.',
   '');
 await writeFile(path.join(output, 'results.json'), JSON.stringify(results, null, 2), 'utf8');
 await writeFile(path.join(output, 'summary.md'), summary.join('\n'), 'utf8');

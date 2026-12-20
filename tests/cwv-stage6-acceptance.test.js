@@ -104,7 +104,12 @@ test('mobile smoke harness includes viewport checks, PWA, ads, search and option
   assert.match(script, /Sector search avoids global index download/);
   assert.match(script, /PWA manifest responds/);
   assert.match(script, /AdSense controller exception/);
+  assert.match(script, /Mobile visual viewport matches requested width/);
+  assert.match(script, /visualViewportWidth/);
   assert.match(script, /No horizontal document overflow/);
+  assert.match(script, /overflowElements/);
+  assert.match(script, /offenders=/);
+  assert.match(script, /Page has a recognized primary layout/);
   assert.match(script, /Hero stat cards remain in one row/);
 });
 
@@ -128,13 +133,15 @@ test('mobile CWV harness captures layout-shift attribution and resource timing',
   assert.match(script, /initiatorType/);
 });
 
-test('new-services filter visibility matches the active cards in the date window', () => {
+test('new-services filter waits for an explicit completed initialization marker', () => {
+  const app = read('assets/js/main.js');
   const script = read('tools/mobile-regression.mjs');
-  assert.match(script, /newButtonCount === 1/);
-  assert.match(script, /activeNewCards/);
-  assert.match(script, /activeNewCards > 0/);
-  assert.match(script, /activeNewCards === 0/);
-  assert.match(script, /hasAttribute\('data-new'\)/);
+  assert.match(app, /dataset\.newServicesReady = 'true'/);
+  assert.match(app, /dataset\.newServicesCount = String\(newCount\)/);
+  assert.match(script, /dataset\.newServicesReady === 'true'/);
+  assert.match(script, /reportedNewCount === activeNewCards/);
+  assert.match(script, /New-services initialization completion is confirmed/);
+  assert.doesNotMatch(script, /hasAttribute\('data-new'\)/);
 });
 
 test('AdSense containers keep their reserved geometry when a slot is unfilled', () => {
@@ -166,6 +173,36 @@ test('CWV harness records image geometry and Tajawal font readiness', () => {
   assert.match(script, /fontChecks/);
   assert.match(script, /tajawal400/);
   assert.match(script, /tajawal700/);
+});
+
+test('known missing brand images are restored or use an official source', () => {
+  assert.ok(existsSync(url('assets/images/saa.jpg')));
+  assert.ok(existsSync(url('assets/images/t-onec.jpg')));
+  assert.match(read('sectors/bank/ebanking.algerie.natixis.html'),
+    /src="\.\.\/\.\.\/assets\/images\/natixis\.jpg" alt="Natixis Algérie"/);
+  assert.match(read('sectors/ufc.dz.html'),
+    /src="https:\/\/ufc\.dz\/ufclogo\.png" alt="جامعة التكوين المتواصل"/);
+});
+
+test('mobile CWV harness captures geometry timing and supports ad-blocked comparison', () => {
+  const script = read('tools/mobile-regression.mjs');
+  assert.match(script, /ResizeObserver/);
+  assert.match(script, /geometryTimeline/);
+  assert.match(script, /domChanges/);
+  assert.match(script, /--block-ads/);
+  assert.match(script, /--pages/);
+  assert.match(script, /requestUrl/);
+  assert.match(script, /route\.abort\(\)/);
+});
+
+test('CWV browser workflow runs on pull requests and supports full-site ad diagnostics', () => {
+  const workflow = read('.github/workflows/cwv-browser-audit.yml');
+  assert.match(workflow, /pull_request:/);
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /Start local preview/);
+  assert.match(workflow, /--url=http:\/\/127\.0\.0\.1:8000\/dz_portal\//);
+  assert.match(workflow, /--block-ads/);
+  assert.match(workflow, /--all-sitemap-pages/);
 });
 
 test('mobile CWV harness captures Event Timing diagnostics without claiming field INP', () => {
