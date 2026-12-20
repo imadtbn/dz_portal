@@ -38,7 +38,7 @@ const pageFromSitemapUrl = (value) => {
   try { url = new URL(value, currentUrl); } catch { return null; }
   if ((url.origin !== currentUrl.origin && url.origin !== 'https://imadtbn.github.io') ||
       !url.pathname.startsWith(sitePath)) return null;
-  if (!/\\.html$/i.test(url.pathname) && url.pathname !== sitePath) return null;
+  if (!/\.html$/i.test(url.pathname) && url.pathname !== sitePath) return null;
   if (url.search || url.hash) return null;
   const relative = url.pathname.slice(sitePath.length);
   if (relative.startsWith('../') || relative.includes('\\\\')) return null;
@@ -49,7 +49,7 @@ async function sitemapPages() {
   const response = await fetch(sitemapUrl);
   if (!response.ok) throw new Error('Cannot load sitemap.xml: HTTP ' + response.status);
   const xml = await response.text();
-  const found = [...xml.matchAll(/<loc>\\s*([^<]+?)\\s*<\\/loc>/gi)]
+  const found = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)]
     .map((match) => pageFromSitemapUrl(match[1].trim())).filter((x) => x !== null);
   return [...new Set(found)].map((relative) => [relative || 'home', relative]);
 }
@@ -99,7 +99,8 @@ async function measure(version, base, name, relative, width) {
   });
   await page.addInitScript(() => {
     window.__qaShiftEntries = [];
-    window.__qaLcpMs = null;\n    window.__qaEventEntries = [];
+    window.__qaLcpMs = null;
+    window.__qaEventEntries = [];
     try {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) {
@@ -274,7 +275,8 @@ async function measure(version, base, name, relative, width) {
     await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(dir, 'after-scroll.png'), fullPage: false });
     const perf = await page.evaluate(() => ({
-      shifts: window.__qaShiftEntries || [],\n      events: window.__qaEventEntries || [],
+      shifts: window.__qaShiftEntries || [],
+      events: window.__qaEventEntries || [],
       lcp: window.__qaLcpMs,
       fcp: performance.getEntriesByType('paint')
         .find((e) => e.name === 'first-contentful-paint')?.startTime || null,
@@ -348,6 +350,7 @@ summary.push('', 'Failed cases: ' + failures.length + ' of ' + results.length,
   'To compare a prior revision, supply --baseline-url to an actually served snapshot of that revision.',
   '');
 await writeFile(path.join(output, 'results.json'), JSON.stringify(results, null, 2), 'utf8');
-await writeFile(path.join(output, 'summary.md'), summary.join('\n'), 'utf8');
+await writeFile(path.join(output, 'summary.md'), summary.join('
+'), 'utf8');
 console.log('Report:', path.join(output, 'summary.md'));
 if (failures.length) process.exitCode = 1;
