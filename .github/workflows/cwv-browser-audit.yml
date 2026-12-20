@@ -1,6 +1,12 @@
 name: CWV browser audit
 
 on:
+  pull_request:
+    paths:
+      - 'assets/js/main.js'
+      - 'tools/**'
+      - 'tests/**'
+      - '.github/workflows/cwv-browser-audit.yml'
   workflow_dispatch:
     inputs:
       all_sitemap_pages:
@@ -13,6 +19,11 @@ on:
         required: false
         default: '390'
         type: string
+      block_ads:
+        description: 'Block Google ad requests for a diagnostic comparison only'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -47,11 +58,11 @@ jobs:
       - name: Run representative browser audit
         if: ${{ inputs.all_sitemap_pages != true }}
         working-directory: tools
-        run: npm run qa:mobile -- --viewports=${{ inputs.viewports || '390' }}
+        run: npm run qa:mobile -- --viewports=${{ inputs.viewports || '390' }} ${{ inputs.block_ads == true && '--block-ads' || '' }}
       - name: Run sitemap-wide browser audit
         if: ${{ inputs.all_sitemap_pages == true }}
         working-directory: tools
-        run: npm run qa:mobile -- --all-sitemap-pages --viewports=${{ inputs.viewports || '390' }}
+        run: npm run qa:mobile -- --all-sitemap-pages --viewports=${{ inputs.viewports || '390' }} ${{ inputs.block_ads == true && '--block-ads' || '' }}
       - name: Upload CWV audit reports and screenshots
         if: always()
         uses: actions/upload-artifact@v4
