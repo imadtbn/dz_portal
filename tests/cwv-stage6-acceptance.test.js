@@ -130,6 +130,7 @@ test('mobile CWV harness captures layout-shift attribution and resource timing',
 
 test('new-services filter visibility matches the active cards in the date window', () => {
   const script = read('tools/mobile-regression.mjs');
+  assert.match(script, /newButtonCount === 1/);
   assert.match(script, /activeNewCards/);
   assert.match(script, /activeNewCards > 0/);
   assert.match(script, /activeNewCards === 0/);
