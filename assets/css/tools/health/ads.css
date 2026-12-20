@@ -127,21 +127,7 @@
     z-index: 1;
 }
 
-/* عدم إظهار مساحة بيضاء ضخمة إذا أخفى AdSense الإعلان */
-.adsbygoogle[data-ad-status="unfilled"] {
-    display: none !important;
-}
-
-.ads-box:has(.adsbygoogle[data-ad-status="unfilled"]) {
-    min-height: 0;
-}
-
-/* fallback للمتصفحات التي لا تدعم :has */
-.ads-box.is-empty {
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-}
+/* Keep the reserved ad area stable for filled and unfilled responses. */
 
 /* Site-wide mobile overflow protection for AdSense containers.
    Keep responsive ads inside the viewport without clipping their own content. */
@@ -197,7 +183,7 @@
 
     .ads-box,
     .ads-box--responsive {
-        min-height: 0;
+        min-height: 100px;
     }
 
     .ads-box--responsive {
@@ -213,11 +199,3 @@
     }
 }
 
-/* Collapse reserved space when AdSense reports an unfilled slot. */
-.ads-box:has(ins.adsbygoogle[data-ad-status="unfilled"]),
-.ads-box:has(ins.adsbygoogle[data-ad-status="unfilled"]) .adsbygoogle {
-    min-height: 0 !important;
-    height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
