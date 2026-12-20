@@ -246,8 +246,11 @@ async function measure(version, base, name, relative, width) {
             .every((card) => card.hasAttribute('data-new')),
         null, { timeout: 10000 }).catch(() => false);
         const newButton = page.locator('.filter-btn[data-filter="new"]');
+        const newButtonCount = await newButton.count();
         const activeNewCards = await page.locator('.sector-card[data-new="true"]').count();
         const newButtonVisible = await newButton.isVisible();
+        check('New-services filter control exists', newButtonCount === 1,
+          'matching controls=' + newButtonCount);
         check('New-services state is initialized before filter validation',
           await page.locator('.sector-card').evaluateAll(cards =>
             cards.every(card => card.hasAttribute('data-new'))));
@@ -260,7 +263,7 @@ async function measure(version, base, name, relative, width) {
             await page.locator('.filter-btn[data-filter="all"]').click();
           }
         } else {
-          check('Hidden new-services filter has no active cards', activeNewCards === 0,
+          check('Hidden new-services filter has no active cards', newButtonCount === 1 && activeNewCards === 0,
             'activeNewCards=' + activeNewCards);
         }
         const manifestHref = await page.locator('link[rel="manifest"]').getAttribute('href');
