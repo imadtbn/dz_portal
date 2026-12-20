@@ -188,6 +188,8 @@ test('mobile CWV harness captures geometry timing and supports ad-blocked compar
   assert.match(script, /geometryTimeline/);
   assert.match(script, /domChanges/);
   assert.match(script, /--block-ads/);
+  assert.match(script, /--pages/);
+  assert.match(script, /productionPrefix/);
   assert.match(script, /route\.abort\(\)/);
 });
 
@@ -195,7 +197,9 @@ test('CWV browser workflow runs on pull requests and supports full-site ad diagn
   const workflow = read('.github/workflows/cwv-browser-audit.yml');
   assert.match(workflow, /pull_request:/);
   assert.match(workflow, /workflow_dispatch:/);
-  assert.match(workflow, /block_ads:/);
+  assert.match(workflow, /Start local preview/);
+  assert.match(workflow, /--url=http:\/\/127\.0\.0\.1:8000\/dz_portal\//);
+  assert.match(workflow, /--block-ads/);
   assert.match(workflow, /--all-sitemap-pages/);
 });
 
