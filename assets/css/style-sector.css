@@ -2321,13 +2321,8 @@ ins.adsbygoogle iframe,
     padding-top: .75rem;
 }
 
-/* Google marks these units only after confirming that no ad was served. */
-.ad-container:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
-    display: none !important;
-    min-height: 0 !important;
-    margin-block: 0 !important;
-    padding-block: 0 !important;
-}
+/* Keep the reserved ad area stable even when Google reports no fill.
+   Collapsing an already reserved slot moves all following content and the footer. */
 
 @media (max-width: 768px) {
     .main-content {
