@@ -54,7 +54,16 @@ async function sitemapPages() {
     .map((match) => pageFromSitemapUrl(match[1].trim())).filter((x) => x !== null);
   return [...new Set(found)].map((relative) => [relative || 'home', relative]);
 }
-const pages = args.includes('--all-sitemap-pages') ? await sitemapPages() : representativePages;
+const pagesArg = option('--pages');
+const pages = pagesArg
+  ? pagesArg.split(',').map((value) => value.trim()).filter(Boolean).map((relative) => {
+      if (relative.startsWith('/') || relative.split('/').includes('..') || !/\.html$/i.test(relative)) {
+        throw new Error('Invalid --pages entry: ' + relative);
+      }
+      return [relative.replace(/\.html$/i, '').replaceAll('/', '__'), relative];
+    })
+  : args.includes('--all-sitemap-pages') ? await sitemapPages() : representativePages;
+if (!pages.length) throw new Error('No pages selected.');
 const toUrl = (base, relative) => new URL(relative, base.pathname.endsWith('/') ? base : new URL(base.href + '/')).href;
 const fmt = (n) => Number.isFinite(n) ? Number(n.toFixed(4)) : null;
 
@@ -93,13 +102,19 @@ async function measure(version, base, name, relative, width) {
     res.checks.push({ label, passed: Boolean(success), detail });
   };
   page.on('pageerror', (error) => res.errors.push(String(error).slice(0, 300)));
-  if (blockAds) {
+  const isLocalPreview = ['localhost', '127.0.0.1'].includes(currentUrl.hostname);
+  if (blockAds || isLocalPreview) {
     await page.route('**/*', (route) => {
-      const url = route.request().url();
-      if (/pagead2\.googlesyndication|googlesyndication|doubleclick\.net|googleads\.g\.doubleclick|fundingchoicesmessages/i.test(url)) {
+      const originalUrl = route.request().url();
+      let routedUrl = originalUrl;
+      const productionPrefix = 'https://imadtbn.github.io/dz_portal/';
+      if (isLocalPreview && routedUrl.startsWith(productionPrefix)) {
+        routedUrl = currentUrl.origin + sitePath + routedUrl.slice(productionPrefix.length);
+      }
+      if (blockAds && /pagead2\.googlesyndication|googlesyndication|doubleclick\.net|googleads\.g\.doubleclick|fundingchoicesmessages/i.test(routedUrl)) {
         return route.abort();
       }
-      return route.continue();
+      return routedUrl === originalUrl ? route.continue() : route.continue({ url: routedUrl });
     });
   }
   page.on('requestfailed', (request) => {
@@ -514,6 +529,7 @@ summary.push('', 'Failed cases: ' + failures.length + ' of ' + results.length,
   'Use --all-sitemap-pages for all eligible sitemap HTML pages; --viewports=360,390 controls widths.',
   'To compare a prior revision, supply --baseline-url to an actually served snapshot of that revision.',
   'Use --block-ads to compare layout behavior with Google ad requests blocked (diagnostic only).',
+  'Use --pages=path1.html,path2.html to audit a focused list of same-origin site pages.',
   '');
 await writeFile(path.join(output, 'results.json'), JSON.stringify(results, null, 2), 'utf8');
 await writeFile(path.join(output, 'summary.md'), summary.join('\n'), 'utf8');
