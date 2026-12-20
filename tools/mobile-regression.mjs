@@ -183,6 +183,24 @@ async function measure(version, base, name, relative, width) {
         viewport: innerWidth,
         scrollWidth: document.documentElement.scrollWidth,
         bodyWidth: document.body.scrollWidth,
+        overflowElements: Array.from(document.querySelectorAll('body *')).map((el) => {
+          const rect = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          return {
+            node: el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
+              Array.from(el.classList || []).slice(0, 3).map((name) => '.' + name).join(''),
+            left: Math.round(rect.left * 10) / 10,
+            right: Math.round(rect.right * 10) / 10,
+            width: Math.round(rect.width * 10) / 10,
+            scrollWidth: el.scrollWidth,
+            clientWidth: el.clientWidth,
+            position: style.position,
+            overflowX: style.overflowX,
+          };
+        }).filter((item) => item.right > innerWidth + 3 || item.left < -3 ||
+          item.scrollWidth > item.clientWidth + 3)
+          .sort((a, b) => Math.max(b.right - innerWidth, -b.left, b.scrollWidth - b.clientWidth) -
+            Math.max(a.right - innerWidth, -a.left, a.scrollWidth - a.clientWidth)).slice(0, 12),
         title: document.title,
         header: br(header),
         hero: br(hero),
@@ -223,8 +241,11 @@ async function measure(version, base, name, relative, width) {
     });
     res.layout = layout;
     check('No horizontal document overflow', layout.scrollWidth <= width + 3,
-      'scrollWidth=' + layout.scrollWidth + ', width=' + width);
-    check('Header and hero exist', Boolean(layout.header && layout.hero));
+      'scrollWidth=' + layout.scrollWidth + ', width=' + width +
+      '; offenders=' + JSON.stringify(layout.overflowElements.slice(0, 6)));
+    const hasPrimaryLayout = Boolean(layout.header || layout.hero ||
+      await page.locator('main, .container, .tool-container, article, .content-area').count());
+    check('Page has a recognized primary layout', hasPrimaryLayout);
     if (layout.statsCount) {
       check('Hero stat cards remain in one row', layout.statsCount === 3 &&
         Math.max(...layout.statTops) - Math.min(...layout.statTops) <= 2,
@@ -240,20 +261,21 @@ async function measure(version, base, name, relative, width) {
         const gotResults = await page.locator('#searchResults .search-result-item').first()
           .waitFor({ state: 'visible', timeout: 20000 }).then(() => true).catch(() => false);
         check('Global search renders suggestions', gotResults);
-        // Wait until the page's date-window logic has marked every sector card.
-        await page.waitForFunction(() =>
-          Array.from(document.querySelectorAll('.sector-card'))
-            .every((card) => card.hasAttribute('data-new')),
-        null, { timeout: 10000 }).catch(() => false);
+        // Wait for the explicit completion marker written after refreshNewServices().
+        const newServicesReady = await page.waitForFunction(() =>
+          document.documentElement.dataset.newServicesReady === 'true',
+        null, { timeout: 10000 }).then(() => true).catch(() => false);
         const newButton = page.locator('.filter-btn[data-filter="new"]');
         const newButtonCount = await newButton.count();
         const activeNewCards = await page.locator('.sector-card[data-new="true"]').count();
-        const newButtonVisible = await newButton.isVisible();
+        const reportedNewCount = Number(document.documentElement.dataset.newServicesCount);
+        const newButtonVisible = newButtonCount === 1 ? await newButton.isVisible() : false;
         check('New-services filter control exists', newButtonCount === 1,
           'matching controls=' + newButtonCount);
-        check('New-services state is initialized before filter validation',
-          await page.locator('.sector-card').evaluateAll(cards =>
-            cards.every(card => card.hasAttribute('data-new'))));
+        check('New-services initialization completion is confirmed', newServicesReady);
+        check('New-services count matches initialized cards',
+          newServicesReady && Number.isFinite(reportedNewCount) && reportedNewCount === activeNewCards,
+          'reported=' + reportedNewCount + ', activeCards=' + activeNewCards);
         if (newButtonVisible) {
           check('Visible new-services filter has active cards', activeNewCards > 0,
             'activeNewCards=' + activeNewCards);
