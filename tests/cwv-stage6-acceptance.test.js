@@ -105,6 +105,9 @@ test('mobile smoke harness includes viewport checks, PWA, ads, search and option
   assert.match(script, /PWA manifest responds/);
   assert.match(script, /AdSense controller exception/);
   assert.match(script, /No horizontal document overflow/);
+  assert.match(script, /overflowElements/);
+  assert.match(script, /offenders=/);
+  assert.match(script, /Page has a recognized primary layout/);
   assert.match(script, /Hero stat cards remain in one row/);
 });
 
@@ -128,13 +131,15 @@ test('mobile CWV harness captures layout-shift attribution and resource timing',
   assert.match(script, /initiatorType/);
 });
 
-test('new-services filter visibility matches the active cards in the date window', () => {
+test('new-services filter waits for an explicit completed initialization marker', () => {
+  const app = read('assets/js/main.js');
   const script = read('tools/mobile-regression.mjs');
-  assert.match(script, /newButtonCount === 1/);
-  assert.match(script, /activeNewCards/);
-  assert.match(script, /activeNewCards > 0/);
-  assert.match(script, /activeNewCards === 0/);
-  assert.match(script, /hasAttribute\('data-new'\)/);
+  assert.match(app, /dataset\.newServicesReady = 'true'/);
+  assert.match(app, /dataset\.newServicesCount = String\(newCount\)/);
+  assert.match(script, /dataset\.newServicesReady === 'true'/);
+  assert.match(script, /reportedNewCount === activeNewCards/);
+  assert.match(script, /new-services initialization completion is confirmed/);
+  assert.doesNotMatch(script, /hasAttribute\('data-new'\)/);
 });
 
 test('AdSense containers keep their reserved geometry when a slot is unfilled', () => {
