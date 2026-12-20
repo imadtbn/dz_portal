@@ -100,11 +100,7 @@
   max-width: 100%;
   margin-inline: auto !important;
 }
-.dz-unified-tool-page .dz-tool-ad:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
-  display: none !important;
-  min-height: 0 !important;
-  margin-block: 0 !important;
-}
+/* Keep the reserved area when AdSense returns an unfilled status. */
 @media (max-width: 600px) {
   .dz-unified-tool-page .dz-tool-ad {
     width: 100%;

@@ -54,8 +54,9 @@
     const footers = Array.from(document.querySelectorAll('footer'));
     const footer = footers[footers.length - 1];
     if (!footer || !footer.parentNode) return null;
-    const previous = footer.previousElementSibling;
-    if (previous?.querySelector?.('ins.adsbygoogle[data-ad-slot="1760836049"]')) return null;
+    // A page may already contain this exact footer slot elsewhere in its
+    // content. Never inject a second copy of the same AdSense unit.
+    if (document.querySelector('ins.adsbygoogle[data-ad-slot="1760836049"]')) return null;
 
     const container = document.createElement('div');
     container.className = 'ad-container dz-footer-ad';

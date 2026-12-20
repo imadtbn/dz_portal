@@ -113,14 +113,12 @@
     else loadLocalScript('js/favorites.js', loadSectorFavorites);
   }
 
-  // Ensure footer ads also exist on standard pages that do not already
-  // contain an in-content ad. The shared controller preserves all existing units.
-  window.addEventListener('load', () => {
-    if (document.querySelector('footer')
-      && !document.querySelector('script[src$="/ads-stability.js"]')) {
-      loadLocalScript('js/ads-stability.js');
-    }
-  }, { once: true, passive: true });
+  // Start the shared ad controller during deferred script execution rather
+  // than waiting for window.load, reducing late footer-slot insertion.
+  // Existing direct script tags are detected and are never duplicated.
+  if (document.querySelector('footer')) {
+    loadLocalScript('js/ads-stability.js');
+  }
 
   // Load each optional feature only where its HTML host exists.
   // This avoids downloading homepage stats and rating code on sector pages,

@@ -199,6 +199,25 @@ async function measure(version, base, name, relative, width) {
         } : null,
         cards: document.querySelectorAll('.sector-card').length,
         serviceItems: document.querySelectorAll('.service-item').length,
+        images: Array.from(document.images).map((img) => {
+          const rect = img.getBoundingClientRect();
+          return {
+            src: img.currentSrc || img.src,
+            complete: img.complete,
+            naturalWidth: img.naturalWidth,
+            naturalHeight: img.naturalHeight,
+            widthAttr: img.getAttribute('width'),
+            heightAttr: img.getAttribute('height'),
+            renderedWidth: Math.round(rect.width),
+            renderedHeight: Math.round(rect.height),
+            loading: img.loading || 'eager',
+          };
+        }),
+        fontChecks: document.fonts ? {
+          status: document.fonts.status,
+          tajawal400: document.fonts.check('400 16px Tajawal'),
+          tajawal700: document.fonts.check('700 16px Tajawal'),
+        } : null,
         video: br(document.querySelector('.video-watch-player')),
       };
     });
@@ -221,14 +240,31 @@ async function measure(version, base, name, relative, width) {
         const gotResults = await page.locator('#searchResults .search-result-item').first()
           .waitFor({ state: 'visible', timeout: 20000 }).then(() => true).catch(() => false);
         check('Global search renders suggestions', gotResults);
+        // Wait until the page's date-window logic has marked every sector card.
+        await page.waitForFunction(() =>
+          Array.from(document.querySelectorAll('.sector-card'))
+            .every((card) => card.hasAttribute('data-new')),
+        null, { timeout: 10000 }).catch(() => false);
         const newButton = page.locator('.filter-btn[data-filter="new"]');
-        if (await newButton.isVisible()) {
-          await newButton.click();
-          check('New-services filter responds', (await newButton.getAttribute('aria-pressed')) === 'true');
-          await page.locator('.filter-btn[data-filter="all"]').click();
+        const newButtonCount = await newButton.count();
+        const activeNewCards = await page.locator('.sector-card[data-new="true"]').count();
+        const newButtonVisible = await newButton.isVisible();
+        check('New-services filter control exists', newButtonCount === 1,
+          'matching controls=' + newButtonCount);
+        check('New-services state is initialized before filter validation',
+          await page.locator('.sector-card').evaluateAll(cards =>
+            cards.every(card => card.hasAttribute('data-new'))));
+        if (newButtonVisible) {
+          check('Visible new-services filter has active cards', activeNewCards > 0,
+            'activeNewCards=' + activeNewCards);
+          if (activeNewCards > 0) {
+            await newButton.click();
+            check('New-services filter responds', (await newButton.getAttribute('aria-pressed')) === 'true');
+            await page.locator('.filter-btn[data-filter="all"]').click();
+          }
         } else {
-          check('New-services filter is hidden when no active new services',
-            !(await newButton.isVisible()), 'The page correctly hides the filter when no new services are active.');
+          check('Hidden new-services filter has no active cards', newButtonCount === 1 && activeNewCards === 0,
+            'activeNewCards=' + activeNewCards);
         }
         const manifestHref = await page.locator('link[rel="manifest"]').getAttribute('href');
         const manifestUrl = new URL(manifestHref || '', res.url);
