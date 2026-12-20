@@ -1,0 +1,61 @@
+name: CWV browser audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      all_sitemap_pages:
+        description: 'Audit every eligible HTML URL in sitemap.xml'
+        required: false
+        default: false
+        type: boolean
+      viewports:
+        description: 'Comma-separated viewport widths'
+        required: false
+        default: '390'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cwv-browser-audit
+  cancel-in-progress: true
+
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/package.json
+      - name: Install dependencies
+        working-directory: tools
+        run: npm install
+      - name: Install Chromium
+        working-directory: tools
+        run: npx playwright install --with-deps chromium
+      - name: Run static CWV acceptance tests
+        working-directory: tools
+        run: npm run test:cwv
+      - name: Run representative browser audit
+        if: ${{ inputs.all_sitemap_pages != true }}
+        working-directory: tools
+        run: npm run qa:mobile -- --viewports=${{ inputs.viewports || '390' }}
+      - name: Run sitemap-wide browser audit
+        if: ${{ inputs.all_sitemap_pages == true }}
+        working-directory: tools
+        run: npm run qa:mobile -- --all-sitemap-pages --viewports=${{ inputs.viewports || '390' }}
+      - name: Upload CWV audit reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dz-portal-cwv-audit
+          path: tools/mobile-qa-output/
+          if-no-files-found: warn
+          retention-days: 14
