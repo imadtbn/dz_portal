@@ -96,7 +96,7 @@ async function measure(version, base, name, relative, width) {
   if (blockAds) {
     await page.route('**/*', (route) => {
       const url = route.request().url();
-      if (/pagead2\\.googlesyndication|googlesyndication|doubleclick\\.net|googleads\\.g\\.doubleclick|fundingchoicesmessages/i.test(url)) {
+      if (/pagead2\.googlesyndication|googlesyndication|doubleclick\.net|googleads\.g\.doubleclick|fundingchoicesmessages/i.test(url)) {
         return route.abort();
       }
       return route.continue();
