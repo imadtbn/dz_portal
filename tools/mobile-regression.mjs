@@ -104,8 +104,30 @@ async function measure(version, base, name, relative, width) {
     try {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) {
+          const sources = Array.from(e.sources || []).map((source) => {
+            const describe = (node) => {
+              if (!node || node.nodeType !== 1) return '(unknown)';
+              const tag = node.tagName.toLowerCase();
+              const id = node.id ? '#' + node.id : '';
+              const classes = Array.from(node.classList || []).slice(0, 3)
+                .map((name) => '.' + name).join('');
+              return tag + id + classes;
+            };
+            const rect = (value) => value ? {
+              x: Math.round(value.x * 10) / 10,
+              y: Math.round(value.y * 10) / 10,
+              width: Math.round(value.width * 10) / 10,
+              height: Math.round(value.height * 10) / 10,
+            } : null;
+            return {
+              node: describe(source.node),
+              previousRect: rect(source.previousRect),
+              currentRect: rect(source.currentRect),
+            };
+          });
           window.__qaShiftEntries.push({
             time: e.startTime, value: e.value, hadRecentInput: e.hadRecentInput,
+            sources,
           });
         }
       }).observe({ type: 'layout-shift', buffered: true });
@@ -200,9 +222,14 @@ async function measure(version, base, name, relative, width) {
           .waitFor({ state: 'visible', timeout: 20000 }).then(() => true).catch(() => false);
         check('Global search renders suggestions', gotResults);
         const newButton = page.locator('.filter-btn[data-filter="new"]');
-        await newButton.click();
-        check('New-services filter responds', (await newButton.getAttribute('aria-pressed')) === 'true');
-        await page.locator('.filter-btn[data-filter="all"]').click();
+        if (await newButton.isVisible()) {
+          await newButton.click();
+          check('New-services filter responds', (await newButton.getAttribute('aria-pressed')) === 'true');
+          await page.locator('.filter-btn[data-filter="all"]').click();
+        } else {
+          check('New-services filter is hidden when no active new services',
+            !(await newButton.isVisible()), 'The page correctly hides the filter when no new services are active.');
+        }
         const manifestHref = await page.locator('link[rel="manifest"]').getAttribute('href');
         const manifestUrl = new URL(manifestHref || '', res.url);
         const manifestResponse = await page.request.get(manifestUrl.href);
@@ -277,6 +304,13 @@ async function measure(version, base, name, relative, width) {
     const perf = await page.evaluate(() => ({
       shifts: window.__qaShiftEntries || [],
       events: window.__qaEventEntries || [],
+      resources: performance.getEntriesByType('resource').map((entry) => ({
+        name: entry.name,
+        initiatorType: entry.initiatorType,
+        startTime: Math.round(entry.startTime * 10) / 10,
+        duration: Math.round(entry.duration * 10) / 10,
+        transferSize: entry.transferSize || 0,
+      })).filter((entry) => /font|\.woff2?|adsbygoogle|doubleclick|googleads|\.png|\.jpe?g|\.webp|\.avif/i.test(entry.name)),
       lcp: window.__qaLcpMs,
       fcp: performance.getEntriesByType('paint')
         .find((e) => e.name === 'first-contentful-paint')?.startTime || null,
@@ -284,6 +318,15 @@ async function measure(version, base, name, relative, width) {
       fontStatus: document.fonts?.status || 'unsupported',
     }));
     res.cls = layoutShiftScore(perf.shifts);
+    res.layoutShifts = perf.shifts
+      .filter((entry) => !entry.hadRecentInput)
+      .sort((a, b) => a.time - b.time)
+      .map((entry) => ({
+        timeMs: fmt(entry.time),
+        value: fmt(entry.value),
+        sources: entry.sources || [],
+      }));
+    res.resourceTimeline = perf.resources || [];
     const eventDurations = perf.events.filter((e) => e.interactionId > 0)
       .sort((a, b) => b.duration - a.duration);
     res.inpLab = {

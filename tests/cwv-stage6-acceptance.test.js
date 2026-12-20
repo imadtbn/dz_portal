@@ -118,6 +118,16 @@ test('mobile CWV harness supports sitemap-wide page discovery and safe same-orig
   assert.match(script, /--viewports/);
 });
 
+test('mobile CWV harness captures layout-shift attribution and resource timing', () => {
+  const script = read('tools/mobile-regression.mjs');
+  assert.match(script, /e\.sources \|\| \[\]/);
+  assert.match(script, /previousRect/);
+  assert.match(script, /currentRect/);
+  assert.match(script, /layoutShifts/);
+  assert.match(script, /resourceTimeline/);
+  assert.match(script, /initiatorType/);
+});
+
 test('mobile CWV harness captures Event Timing diagnostics without claiming field INP', () => {
   const script = read('tools/mobile-regression.mjs');
   assert.match(script, /type: 'event'/);
