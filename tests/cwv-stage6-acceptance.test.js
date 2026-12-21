@@ -246,16 +246,16 @@ test('sector pages stay free of decorative motion while the homepage hero keeps 
   const share = read('assets/css/dz-share.css');
   const favorites = read('assets/css/favorites.css');
   const homepageHero = read('assets/css/home-hero-zellige.css');
-  assert.doesNotMatch(sector, /animation\\s*:|@keyframes/);
-  assert.doesNotMatch(share, /dzShareSoftGlow|dzHelpSoftPulse|animation\\s*:/);
+  assert.doesNotMatch(sector, /animation\s*:|@keyframes/);
+  assert.doesNotMatch(share, /dzShareSoftGlow|dzHelpSoftPulse|animation\s*:/);
   assert.doesNotMatch(favorites, /dzFavoritePulse|@keyframes/);
-  assert.doesNotMatch(favorites, /animation\\s*:(?!\\s*none)/);
-  assert.match(homepageHero, /animation\\s*:/);
+  assert.doesNotMatch(favorites, /animation\s*:(?!\s*none)/);
+  assert.match(homepageHero, /animation\s*:/);
 });
 
 test('sector CLS diagnostics retain main-content resize and layout-shift attribution', () => {
   const script = read('tools/mobile-regression.mjs');
-  assert.match(script, /geometrySelector[\\s\\S]*?main-content/);
+  assert.match(script, /geometrySelector[\s\S]*?main-content/);
   assert.match(script, /new ResizeObserver/);
   assert.match(script, /layout-shift/);
   assert.match(script, /previousRect/);
