@@ -1,7 +1,7 @@
 /* DZ Portal universal share action — scoped, RTL, no overlays */
 .dz-share-slot{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0 8px;position:relative;z-index:1;max-width:100%;box-sizing:border-box}
-.dz-share-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #006233;border-radius:12px;background:#006233;color:#fff;font:700 15px/1.4 Tajawal,Arial,sans-serif;padding:11px 18px;min-height:44px;max-width:100%;cursor:pointer;transition:background .18s ease,box-shadow .18s ease;box-sizing:border-box}
-.dz-share-button:hover{background:#004d28;box-shadow:0 4px 12px #004d2830}
+.dz-share-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #006233;border-radius:12px;background:#006233;color:#fff;font:700 15px/1.4 Tajawal,Arial,sans-serif;padding:11px 18px;min-height:44px;max-width:100%;cursor:pointer;transition:background .18s ease;box-sizing:border-box}
+.dz-share-button:hover{background:#004d28}
 .dz-share-button:focus-visible,.dz-share-option:focus-visible,.dz-share-close:focus-visible{outline:3px solid #daa520;outline-offset:3px}
 .dz-share-button svg,.dz-share-option svg{width:18px;height:18px;flex-shrink:0}
 .dz-share-slot.dz-share-in-hero .dz-share-button{background:#fff;color:#006233;border-color:#fff}
