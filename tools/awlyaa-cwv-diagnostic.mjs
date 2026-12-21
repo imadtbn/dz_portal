@@ -29,7 +29,7 @@ for (const mode of modes) {
     page.on('pageerror', error => report.errors.push(String(error)));
     if (mode === 'ads-blocked') {
       await page.route('**/*', route => {
-        if (/pagead2\\.googlesyndication|googlesyndication|doubleclick\\.net|googleads\\.g\\.doubleclick|fundingchoicesmessages/i.test(route.request().url())) {
+        if (/pagead2\.googlesyndication|googlesyndication|doubleclick\.net|googleads\.g\.doubleclick|fundingchoicesmessages/i.test(route.request().url())) {
           return route.abort();
         }
         return route.continue();
@@ -125,7 +125,7 @@ for (const mode of modes) {
           total += shift.value; cls = Math.max(cls, total); previous = shift.time;
         }
         const resources = performance.getEntriesByType('resource').filter(entry =>
-          /fonts\\.(googleapis|gstatic)|pagead|googlesyndication|doubleclick/i.test(entry.name))
+          /fonts\.(googleapis|gstatic)|pagead|googlesyndication|doubleclick/i.test(entry.name))
           .map(entry => ({ name: entry.name, startTime: entry.startTime, responseEnd: entry.responseEnd,
             duration: entry.duration, initiatorType: entry.initiatorType }));
         const ads = [...document.querySelectorAll('ins.adsbygoogle')].map(el => {
