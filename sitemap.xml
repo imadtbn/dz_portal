@@ -105,7 +105,7 @@
       <video:title>طريقة التسجيل في منصة محطتي لاقتناء عجلات السيارات</video:title>
       <video:description>شرح مرئي لطريقة التسجيل في منصة محطتي التابعة لنفطال لاقتناء العجلات
         المطاطية.</video:description>
-      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1126850973718182&show_text=false</video:player_loc>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1126850973718182&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
   <url>
