@@ -1,0 +1,60 @@
+name: Awlyaa CLS root-cause audit
+
+on:
+  pull_request:
+    paths:
+      - 'sectors/awlyaa-education.html'
+      - 'assets/css/**'
+      - 'assets/js/**'
+      - 'tools/awlyaa-cwv-diagnostic.mjs'
+      - '.github/workflows/awlyaa-cwv-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: awlyaa-cwv-root-cause
+  cancel-in-progress: true
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start local preview
+        run: |
+          mkdir -p /tmp/dz-portal-preview
+          ln -s "$GITHUB_WORKSPACE" /tmp/dz-portal-preview/dz_portal
+          nohup python3 -m http.server 8000 --directory /tmp/dz-portal-preview >/tmp/dz-portal-preview.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8000/dz_portal/ >/dev/null && exit 0
+            sleep 1
+          done
+          cat /tmp/dz-portal-preview.log
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser dependencies
+        working-directory: tools
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Check diagnostic script syntax
+        working-directory: tools
+        run: node --check awlyaa-cwv-diagnostic.mjs
+      - name: Run Awlyaa root-cause audit
+        working-directory: tools
+        env:
+          CWV_BASE_URL: http://127.0.0.1:8000/dz_portal/
+        run: node awlyaa-cwv-diagnostic.mjs
+      - name: Upload separate ads-enabled and ads-blocked evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: awlyaa-cwv-root-cause
+          path: tools/mobile-qa-output/awlyaa-root-cause/
+          if-no-files-found: error
+          retention-days: 14
