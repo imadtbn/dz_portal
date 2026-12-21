@@ -262,3 +262,20 @@ test('sector CLS diagnostics retain main-content resize and layout-shift attribu
   assert.match(script, /currentRect/);
   assert.match(script, /domChanges/);
 });
+
+test('CWV observers attach only to valid document nodes and report mutation and resize status', () => {
+  const script = read('tools/mobile-regression.mjs');
+  assert.match(script, /const root = document\.documentElement/);
+  assert.match(script, /root\.nodeType !== 1/);
+  assert.match(script, /mutationObserver\.observe\(root/);
+  assert.match(script, /window\.__qaObserverStatus\.mutation = 'observing'/);
+  assert.match(script, /attributes: true/);
+  assert.match(script, /window\.__qaObserverStatus\.resize = 'observing'/);
+});
+test('Naftal process page loads each stylesheet URL once', () => {
+  const html = read('pages/process/e-mahata.naftal.html');
+  const styles = [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)]
+    .map((match) => match[0].match(/href=["']([^"']+)["']/i)?.[1])
+    .filter(Boolean);
+  assert.equal(styles.length, new Set(styles).size);
+});
