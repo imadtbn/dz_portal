@@ -25,7 +25,7 @@ test('dedicated Naftal video page uses the confirmed ISO 8601 uploadDate with Al
     const video = graphFrom(watchHtml).find(item => item['@type'] === 'VideoObject');
     assert.ok(video, 'VideoObject must exist');
     assert.equal(video.uploadDate, expectedDate);
-    assert.match(video.uploadDate, /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+01:00$/);
+    assert.match(video.uploadDate, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+01:00$/);
 });
 
 test('process page and dedicated watch page describe the same Facebook player and upload date', () => {
