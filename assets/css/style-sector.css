@@ -269,19 +269,6 @@ html {
     font-size: 5rem;
     backdrop-filter: blur(10px);
     border: 3px solid rgba(255, 215, 0, 0.3);
-    animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-20px);
-    }
 }
 
 
@@ -857,7 +844,6 @@ html {
     border: 1px solid rgba(255, 255, 255, 0.15);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25), inset 0 0 30px rgba(255, 255, 255, 0.08);
     overflow: hidden;
-    animation: heroFloat 4s ease-in-out infinite;
 }
 
 
@@ -870,7 +856,6 @@ html {
     border-radius: 50%;
     background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
     opacity: .7;
-    animation: pulseGlow 4s linear infinite;
 }
 
 
