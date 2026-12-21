@@ -248,7 +248,8 @@ test('sector pages stay free of decorative motion while the homepage hero keeps 
   const homepageHero = read('assets/css/home-hero-zellige.css');
   assert.doesNotMatch(sector, /animation\\s*:|@keyframes/);
   assert.doesNotMatch(share, /dzShareSoftGlow|dzHelpSoftPulse|animation\\s*:/);
-  assert.doesNotMatch(favorites, /dzFavoritePulse|animation\\s*:/);
+  assert.doesNotMatch(favorites, /dzFavoritePulse|@keyframes/);
+  assert.doesNotMatch(favorites, /animation\\s*:(?!\\s*none)/);
   assert.match(homepageHero, /animation\\s*:/);
 });
 
