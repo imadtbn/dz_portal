@@ -44,7 +44,7 @@ for (const mode of modes) {
           [...(node.classList || [])].slice(0, 5).map(name => '.' + name).join('');
       };
       window.__awlyaaCwv = {
-        observers: {}, shifts: [], geometry: [], fonts: [], mutations: [], ads: [], longTasks: [], lcp: null,
+        observers: {}, shifts: [], geometry: [], fonts: [], mutations: [], inputEvents: [], ads: [], longTasks: [], lcp: null,
       };
       const state = window.__awlyaaCwv;
       const selectors = '.header,.breadcrumb,.sector-hero,.sector-hero > *, .sector-hero .hero-content,.sector-hero .hero-text,.sector-hero .hero-stats,.quick-links,.quick-links > *,#parent,.favorites-sector-action,.dz-share-button,.dz-share-help,.sidebar,.main-content,.content-area,.exam-banner,.ad-container,ins.adsbygoogle,footer';
