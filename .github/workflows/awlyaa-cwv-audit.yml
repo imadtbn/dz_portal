@@ -45,6 +45,8 @@ jobs:
       - name: Check diagnostic script syntax
         working-directory: tools
         run: node --check awlyaa-cwv-diagnostic.mjs
+      - name: Run PR #134 diagnostic assertions
+        run: node --test tests/awlyaa-cwv-pr134.test.mjs
       - name: Run Awlyaa root-cause audit
         working-directory: tools
         env:
