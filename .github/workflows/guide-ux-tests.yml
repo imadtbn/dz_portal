@@ -9,10 +9,13 @@ on:
       - 'assets/js/video-index.js'
       - 'pages/video/index.html'
       - 'pages/video/anpdp-ota-protection.html'
+      - 'pages/video/naftal-tyres.html'
+      - 'pages/process/e-mahata.naftal.html'
+      - 'sitemap.xml'
       - 'tests/guide-ux.test.js'
       - 'tests/process-page-styles.test.js'
       - 'tests/video-index-ux.test.js'
-      - 'tests/anpdp-otp-video-seo.test.js'
+      - 'tests/naftal-video-date.test.js'
       - '.github/workflows/guide-ux-tests.yml'
   push:
     branches: [main]
@@ -22,6 +25,10 @@ on:
       - 'assets/css/video-index.css'
       - 'assets/js/video-index.js'
       - 'pages/video/index.html'
+      - 'pages/video/naftal-tyres.html'
+      - 'pages/process/e-mahata.naftal.html'
+      - 'sitemap.xml'
+      - 'tests/naftal-video-date.test.js'
       - 'tests/guide-ux.test.js'
       - 'tests/process-page-styles.test.js'
       - 'tests/video-index-ux.test.js'
@@ -47,4 +54,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run guide-specific regression tests
-        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js tests/video-index-ux.test.js tests/anpdp-otp-video-seo.test.js
+        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js tests/video-index-ux.test.js tests/anpdp-otp-video-seo.test.js tests/naftal-video-date.test.js
