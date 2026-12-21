@@ -759,7 +759,6 @@ html {
     border-radius: var(--radius);
     margin-bottom: 1.5rem;
     text-align: center;
-    animation: slideDown 0.5s ease;
 }
 
 @keyframes slideDown {
