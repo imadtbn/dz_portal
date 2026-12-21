@@ -43,7 +43,7 @@ for (const mode of modes) {
           [...(node.classList || [])].slice(0, 4).map(name => '.' + name).join('');
       };
       window.__awlyaaCwv = {
-        observers: {}, shifts: [], geometry: [], fonts: [], mutations: [], ads: [], longTasks: [],
+        observers: {}, shifts: [], geometry: [], fonts: [], mutations: [], ads: [], longTasks: [], lcp: null,
       };
       const state = window.__awlyaaCwv;
       const selectors = '.header,.breadcrumb,.sector-hero,.hero-content,.hero-stats,.quick-links,.sidebar,.main-content,.content-area,.exam-banner,.ad-container,ins.adsbygoogle,footer';
@@ -91,6 +91,13 @@ for (const mode of modes) {
         }))).observe({ type: 'longtask', buffered: true });
         state.observers.longTask = 'observing';
       } catch (error) { state.observers.longTask = 'unavailable: ' + String(error); }
+      try {
+        new PerformanceObserver(list => list.getEntries().forEach(entry => {
+          state.lcp = { time: entry.startTime, size: entry.size, id: entry.id || '',
+            element: describe(entry.element) };
+        })).observe({ type: 'largest-contentful-paint', buffered: true });
+        state.observers.lcp = 'observing';
+      } catch (error) { state.observers.lcp = 'unavailable: ' + String(error); }
       document.addEventListener('DOMContentLoaded', () => {
         document.fonts?.addEventListener('loading', () => state.fonts.push({ time: now(), event: 'loading' }));
         document.fonts?.addEventListener('loadingdone', event => state.fonts.push({
@@ -127,7 +134,7 @@ for (const mode of modes) {
             el.getAttribute('data-adsbygoogle-status'), width: rect.width, height: rect.height,
             top: rect.top, parent: el.parentElement?.className || '' };
         });
-        return { observers: state.observers, cls, shiftCount: shifts.length, layoutShifts: state.shifts,
+        return { observers: state.observers, cls, shiftCount: shifts.length, layoutShifts: state.shifts, lcp: state.lcp,
           geometry: state.geometry, fonts: state.fonts, mutations: state.mutations, longTasks: state.longTasks,
           ads, resources, documentWidth: document.documentElement.scrollWidth, viewportWidth: innerWidth,
           mainContent: (() => { const el = document.querySelector('.main-content'); if (!el) return null;
@@ -148,7 +155,7 @@ await browser.close();
 await writeFile(path.join(output, 'summary.json'), JSON.stringify(reports.map(r => ({
   mode: r.mode, width: r.width, httpStatus: r.httpStatus, cls: r.final?.cls ?? null,
   shiftCount: r.final?.shiftCount ?? null, observers: r.final?.observers ?? {},
-  longTaskCount: r.final?.longTasks?.length ?? null, longestLongTaskMs: Math.max(0, ...(r.final?.longTasks || []).map(x => x.duration)),
+  lcpMs: r.final?.lcp?.time ?? null, tbtApproxMs: (r.final?.longTasks || []).reduce((sum, task) => sum + Math.max(0, task.duration - 50), 0), longTaskCount: r.final?.longTasks?.length ?? null, longestLongTaskMs: Math.max(0, ...(r.final?.longTasks || []).map(x => x.duration)),
   errors: r.errors,
 })), null, 2));
 console.log(JSON.stringify(reports.map(r => ({
