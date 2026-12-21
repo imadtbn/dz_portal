@@ -269,19 +269,6 @@ html {
     font-size: 5rem;
     backdrop-filter: blur(10px);
     border: 3px solid rgba(255, 215, 0, 0.3);
-    animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-20px);
-    }
 }
 
 
@@ -320,7 +307,7 @@ html {
     color: var(--gray-800);
     font-size: 0.9rem;
     white-space: nowrap;
-    transition: var(--transition);
+    transition: none;
     border: 2px solid transparent;
 }
 
@@ -758,20 +745,8 @@ html {
 
 .footer-bottom .heart {
     color: var(--accent);
-    animation: heartbeat 1.5s ease-in-out infinite;
 }
 
-@keyframes heartbeat {
-
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.2);
-    }
-}
 
 
 /* Success Message */
@@ -784,20 +759,9 @@ html {
     border-radius: var(--radius);
     margin-bottom: 1.5rem;
     text-align: center;
-    animation: slideDown 0.5s ease;
 }
 
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
 
 /* Responsive */
@@ -857,7 +821,6 @@ html {
     border: 1px solid rgba(255, 255, 255, 0.15);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25), inset 0 0 30px rgba(255, 255, 255, 0.08);
     overflow: hidden;
-    animation: heroFloat 4s ease-in-out infinite;
 }
 
 
@@ -870,7 +833,6 @@ html {
     border-radius: 50%;
     background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
     opacity: .7;
-    animation: pulseGlow 4s linear infinite;
 }
 
 
@@ -897,37 +859,12 @@ html {
 
 /* حركة عائمة */
 
-@keyframes heroFloat {
 
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
-}
 
 
 /* تأثير توهج */
 
-@keyframes pulseGlow {
-    0% {
-        transform: scale(1);
-        opacity: .6;
-    }
 
-    50% {
-        transform: scale(1.08);
-        opacity: .9;
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: .6;
-    }
-}
 
 
 /* =========================

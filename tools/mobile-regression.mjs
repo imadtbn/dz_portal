@@ -127,16 +127,18 @@ async function measure(version, base, name, relative, width) {
     window.__qaResizeEntries = [];
     window.__qaDomChanges = [];
     const geometrySelector = '.ad-container,.ads-container,.dz-footer-ad,.sector-hero,.hero,.hero-visual,.service-guide,.dz-unified-header,.dz-unified-hero,.quick-links,.main-content,footer';
+    window.__qaObserverStatus = { layoutShift: 'pending', lcp: 'pending', event: 'pending', resize: 'pending', mutation: 'pending' };
     const observedGeometry = new WeakSet();
+    const describeNode = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
+      Array.from(el.classList || []).slice(0, 3).map((name) => '.' + name).join('');
     const geometryObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const node = entry.target;
+        if (!node || node.nodeType !== 1) continue;
         const rect = node.getBoundingClientRect();
-        const describe = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
-          Array.from(el.classList || []).slice(0, 3).map((name) => '.' + name).join('');
         window.__qaResizeEntries.push({
           time: Math.round(performance.now() * 10) / 10,
-          node: describe(node),
+          node: describeNode(node),
           width: Math.round(rect.width * 10) / 10,
           height: Math.round(rect.height * 10) / 10,
           top: Math.round(rect.top * 10) / 10,
@@ -144,37 +146,68 @@ async function measure(version, base, name, relative, width) {
       }
     });
     const observeGeometry = (root) => {
-      if (!root || root.nodeType !== 1) return;
+      if (!root || root.nodeType !== 1 || typeof root.querySelectorAll !== 'function') return;
       const candidates = [];
       if (root.matches?.(geometrySelector)) candidates.push(root);
-      candidates.push(...(root.querySelectorAll?.(geometrySelector) || []));
+      candidates.push(...root.querySelectorAll(geometrySelector));
       for (const node of candidates) {
-        if (observedGeometry.has(node)) continue;
+        if (!node || node.nodeType !== 1 || observedGeometry.has(node)) continue;
         observedGeometry.add(node);
-        geometryObserver.observe(node);
+        try {
+          geometryObserver.observe(node);
+          window.__qaObserverStatus.resize = 'observing';
+        } catch (error) {
+          window.__qaObserverStatus.resize = 'unavailable: ' + String(error);
+        }
       }
     };
-    document.addEventListener('DOMContentLoaded', () => observeGeometry(document.body), { once: true });
-    new MutationObserver((mutations) => {
+    const startGeometryObservation = () => {
+      const root = document.body;
+      if (root?.nodeType === 1) observeGeometry(root);
+      else window.__qaObserverStatus.resize = 'unavailable: document.body is not a Node';
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startGeometryObservation, { once: true });
+    } else {
+      startGeometryObservation();
+    }
+    const mutationObserver = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
         for (const node of mutation.addedNodes) observeGeometry(node);
-        if (mutation.addedNodes.length || mutation.removedNodes.length) {
+        if (mutation.addedNodes.length || mutation.removedNodes.length || mutation.type === 'attributes') {
           const target = mutation.target?.nodeType === 1 ? mutation.target : mutation.target?.parentElement;
-          const targetName = target ? target.tagName.toLowerCase() +
-            (target.id ? '#' + target.id : '') +
-            Array.from(target.classList || []).slice(0, 2).map((name) => '.' + name).join('') : '(unknown)';
+          const targetName = target ? describeNode(target) : '(unknown)';
           if (/ad|hero|footer|main|body/i.test(targetName)) {
             window.__qaDomChanges.push({
               time: Math.round(performance.now() * 10) / 10,
               target: targetName,
+              type: mutation.type,
+              attributeName: mutation.attributeName || null,
               added: mutation.addedNodes.length,
               removed: mutation.removedNodes.length,
             });
           }
         }
       }
-    }).observe(document.documentElement, { childList: true, subtree: true });
-    window.__qaObserverStatus = { layoutShift: 'pending', lcp: 'pending', event: 'pending' };
+    });
+    const startMutationObservation = () => {
+      const root = document.documentElement;
+      if (!root || root.nodeType !== 1) {
+        window.__qaObserverStatus.mutation = 'unavailable: document.documentElement is not a Node';
+        return;
+      }
+      try {
+        mutationObserver.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+        window.__qaObserverStatus.mutation = 'observing';
+      } catch (error) {
+        window.__qaObserverStatus.mutation = 'unavailable: ' + String(error);
+      }
+    };
+    if (document.documentElement?.nodeType === 1) startMutationObservation();
+    else document.addEventListener('DOMContentLoaded', startMutationObservation, { once: true });
+    window.__qaObserverStatus.layoutShift = 'pending';
+    window.__qaObserverStatus.lcp = 'pending';
+    window.__qaObserverStatus.event = 'pending';
     const observeEntries = (key, type, callback, options) => {
       try {
         const observer = new PerformanceObserver((list) => callback(list.getEntries()));

@@ -61,21 +61,21 @@ html,body{max-width:100%;overflow-x:clip}
 @media(max-width:520px){.favorites-tool-action{width:calc(100% - 20px)}}
 
 
-/* Gold favorite accents and restrained pulse animation */
+/* Keep favorite controls visually stable; decorative motion is reserved for the homepage hero. */
 [data-favorite-toggle] i,
 .favorites-hero-icon i,
 .favorite-card-icon i,
 .favorites-empty-icon i {
   color: #f4c542;
-  filter: drop-shadow(0 0 5px rgba(244,197,66,.42));
-  animation: dzFavoritePulse 1.8s ease-in-out infinite;
-  transform-origin: center;
+  filter: none;
+  animation: none;
+  transform: none;
 }
 [data-favorite-toggle].is-favorite {
   background: linear-gradient(135deg,#fff8d8,#ffefad);
   border-color: #d6a51d;
   color: #72520a;
-  box-shadow: 0 0 0 2px rgba(244,197,66,.16), 0 4px 14px rgba(177,130,18,.14);
+  box-shadow: none;
 }
 [data-favorite-toggle].is-favorite i { color:#b8860b; }
 .favorites-hero-icon i { color:#ffd85a; }
@@ -102,16 +102,6 @@ html,body{max-width:100%;overflow-x:clip}
   box-shadow: inset 0 -2px 0 #f4c542;
 }
 .favorites-filter[aria-pressed=true] span { color:#ffdf69; }
-@keyframes dzFavoritePulse {
-  0%,100% { transform:scale(1); opacity:1; }
-  50% { transform:scale(1.13); opacity:.78; }
-}
-@media(prefers-reduced-motion:reduce) {
-  [data-favorite-toggle] i,
-  .favorites-hero-icon i,
-  .favorite-card-icon i,
-  .favorites-empty-icon i { animation:none; }
-}
 @media(max-width:520px) {
   .favorites-filters { grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
   .favorites-filter { padding:7px 3px; font-size:.76rem; letter-spacing:-.02em; }
@@ -167,7 +157,7 @@ html,body{max-width:100%;overflow-x:clip}
 .home-topbar-favorites i {
   color:#ffd34f;
   filter:drop-shadow(0 0 5px rgba(255,211,79,.55));
-  animation:dzFavoritePulse 1.8s ease-in-out infinite;
+  animation:none;
 }
 .home-topbar-favorites:hover { background:rgba(255,255,255,.17); }
 @media(max-width:420px) {
