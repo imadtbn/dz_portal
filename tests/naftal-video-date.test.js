@@ -43,7 +43,7 @@ test('sitemap uses the matching Facebook player and refreshed modification dates
     const videoEntry = sitemap.split('<url>').find(entry => entry.includes('<loc>' + videoUrl + '</loc>'));
     assert.ok(videoEntry, 'dedicated watch page must be listed in sitemap');
     assert.ok(videoEntry.includes('<lastmod>2026-12-21</lastmod>'));
-    assert.ok(videoEntry.includes('<video:player_loc allow_embed="yes">' + embedUrl + '</video:player_loc>'));
+    assert.ok(videoEntry.includes('<video:player_loc allow_embed="yes">' + embedUrl.replace(/&/g, '&amp;') + '</video:player_loc>'));
     const processEntry = sitemap.split('<url>').find(entry => entry.includes('<loc>https://imadtbn.github.io/dz_portal/pages/process/e-mahata.naftal.html</loc>'));
     assert.ok(processEntry);
     assert.ok(processEntry.includes('<lastmod>2026-12-21</lastmod>'));
