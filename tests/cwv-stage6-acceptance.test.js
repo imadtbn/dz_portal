@@ -239,3 +239,25 @@ test('CWV workflow audits APA at four mobile widths', () => {
   assert.match(workflow, /--viewports=320,360,390,412/);
   assert.match(workflow, /apa-generator\.html/);
 });
+
+
+test('sector pages stay free of decorative motion while the homepage hero keeps its visual treatment', () => {
+  const sector = read('assets/css/style-sector.css');
+  const share = read('assets/css/dz-share.css');
+  const favorites = read('assets/css/favorites.css');
+  const homepageHero = read('assets/css/home-hero-zellige.css');
+  assert.doesNotMatch(sector, /animation\\s*:|@keyframes/);
+  assert.doesNotMatch(share, /dzShareSoftGlow|dzHelpSoftPulse|animation\\s*:/);
+  assert.doesNotMatch(favorites, /dzFavoritePulse|animation\\s*:/);
+  assert.match(homepageHero, /animation\\s*:/);
+});
+
+test('sector CLS diagnostics retain main-content resize and layout-shift attribution', () => {
+  const script = read('tools/mobile-regression.mjs');
+  assert.match(script, /geometrySelector[\\s\\S]*?main-content/);
+  assert.match(script, /new ResizeObserver/);
+  assert.match(script, /layout-shift/);
+  assert.match(script, /previousRect/);
+  assert.match(script, /currentRect/);
+  assert.match(script, /domChanges/);
+});
