@@ -21,14 +21,14 @@ function read(relativePath) {
 for (const [processPath, watchPath, expectedSrc] of cases) {
     test(`${processPath} exposes its video iframe in the initial HTML`, () => {
         const html = read(processPath);
-        assert.match(html, /<iframe\\b/, 'process page must contain an iframe');
+        assert.ok(html.includes('<iframe'), 'process page must contain an iframe');
         assert.ok(html.includes(`src="${expectedSrc}"`), 'process iframe must use the expected player URL');
         assert.doesNotMatch(html, /<template[^>]*data-video-embed/, 'video must not be hidden in a template');
     });
 
     test(`${watchPath} exposes its primary video iframe in the initial HTML`, () => {
         const html = read(watchPath);
-        assert.match(html, /<iframe\\b/, 'dedicated watch page must contain an iframe');
+        assert.ok(html.includes('<iframe'), 'dedicated watch page must contain an iframe');
         assert.ok(html.includes(`src="${expectedSrc}"`), 'watch-page iframe must use the expected player URL');
         assert.doesNotMatch(html, /<template[^>]*data-video-embed/, 'primary video must not be hidden in a template');
     });
