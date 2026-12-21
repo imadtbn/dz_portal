@@ -2521,3 +2521,17 @@ ins.adsbygoogle iframe,
         padding-block: .65rem .9rem;
     }
 }
+
+
+/* CLS: reserve the dynamically injected sector-favorites action before its
+   script runs. The negative start margin places the action in the reserved
+   area, preserving the existing compact gap and normal document flow. */
+.sector-hero {
+    margin-block-end: 48px;
+}
+.sector-hero + .favorites-sector-action:has(> [data-favorite-toggle]) {
+    box-sizing: border-box;
+    min-height: 48px;
+    margin-block-start: -42.4px !important;
+    margin-block-end: .25rem !important;
+}
