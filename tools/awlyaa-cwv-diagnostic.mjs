@@ -23,7 +23,7 @@ for (const mode of modes) {
     const page = await context.newPage();
     const report = {
       mode, width, url: new URL('sectors/awlyaa-education.html', baseUrl).href,
-      observers: {}, layoutShifts: [], geometry: [], fonts: [], mutations: [],
+      observers: {}, layoutShifts: [], geometry: [], fonts: [], mutations: [], inputEvents: [],
       adEvents: [], longTasks: [], errors: [],
     };
     page.on('pageerror', error => report.errors.push(String(error)));
@@ -38,15 +38,16 @@ for (const mode of modes) {
     await page.addInitScript(() => {
       const now = () => Math.round(performance.now() * 10) / 10;
       const describe = node => {
-        if (!node || node.nodeType !== 1) return '(unknown)';
+        if (!node) return '(missing)';
+        if (node.nodeType !== 1) return node.parentElement ? `(${node.nodeName} in ${describe(node.parentElement)})` : `(${node.nodeName})`;
         return node.tagName.toLowerCase() + (node.id ? '#' + node.id : '') +
-          [...(node.classList || [])].slice(0, 4).map(name => '.' + name).join('');
+          [...(node.classList || [])].slice(0, 5).map(name => '.' + name).join('');
       };
       window.__awlyaaCwv = {
         observers: {}, shifts: [], geometry: [], fonts: [], mutations: [], ads: [], longTasks: [], lcp: null,
       };
       const state = window.__awlyaaCwv;
-      const selectors = '.header,.breadcrumb,.sector-hero,.hero-content,.hero-stats,.quick-links,.sidebar,.main-content,.content-area,.exam-banner,.ad-container,ins.adsbygoogle,footer';
+      const selectors = '.header,.breadcrumb,.sector-hero,.sector-hero > *, .sector-hero .hero-content,.sector-hero .hero-text,.sector-hero .hero-stats,.quick-links,.quick-links > *,#parent,.favorites-sector-action,.dz-share-button,.dz-share-help,.sidebar,.main-content,.content-area,.exam-banner,.ad-container,ins.adsbygoogle,footer';
       try {
         const ro = new ResizeObserver(entries => entries.forEach(entry => {
           const r = entry.target.getBoundingClientRect();
@@ -72,11 +73,15 @@ for (const mode of modes) {
           state.observers.resize = 'observing'; state.observers.mutation = 'observing'; };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
       } catch (error) { state.observers.geometryError = String(error); }
+      for (const type of ['pointerdown', 'pointerup', 'click', 'touchstart', 'keydown', 'wheel', 'scroll']) {
+        document.addEventListener(type, event => state.inputEvents.push({ time: now(), type,
+          trusted: event.isTrusted, target: describe(event.target) }), { capture: true, passive: true });
+      }
       try {
         new PerformanceObserver(list => list.getEntries().forEach(entry => state.shifts.push({
           time: entry.startTime, value: entry.value, hadRecentInput: entry.hadRecentInput,
           sources: [...(entry.sources || [])].map(source => ({
-            node: describe(source.node),
+            node: describe(source.node), nodeType: source.node?.nodeType ?? null,
             previousRect: source.previousRect ? { x: source.previousRect.x, y: source.previousRect.y,
               width: source.previousRect.width, height: source.previousRect.height } : null,
             currentRect: source.currentRect ? { x: source.currentRect.x, y: source.currentRect.y,
@@ -134,8 +139,11 @@ for (const mode of modes) {
             el.getAttribute('data-adsbygoogle-status'), width: rect.width, height: rect.height,
             top: rect.top, parent: el.parentElement?.className || '' };
         });
+        const unexplainedRecentInput = state.shifts.filter(entry => entry.hadRecentInput &&
+          !state.inputEvents.some(input => input.trusted && input.time <= entry.time && entry.time - input.time <= 500));
         return { observers: state.observers, cls, shiftCount: shifts.length, layoutShifts: state.shifts, lcp: state.lcp,
-          geometry: state.geometry, fonts: state.fonts, mutations: state.mutations, longTasks: state.longTasks,
+          geometry: state.geometry, fonts: state.fonts, mutations: state.mutations, inputEvents: state.inputEvents,
+          unexplainedRecentInput: unexplainedRecentInput.map(entry => ({ time: entry.time, value: entry.value })), longTasks: state.longTasks,
           ads, resources, documentWidth: document.documentElement.scrollWidth, viewportWidth: innerWidth,
           mainContent: (() => { const el = document.querySelector('.main-content'); if (!el) return null;
             const r = el.getBoundingClientRect(); return { top: r.top, height: r.height, width: r.width }; })(),
@@ -154,7 +162,8 @@ for (const mode of modes) {
 await browser.close();
 await writeFile(path.join(output, 'summary.json'), JSON.stringify(reports.map(r => ({
   mode: r.mode, width: r.width, httpStatus: r.httpStatus, cls: r.final?.cls ?? null,
-  shiftCount: r.final?.shiftCount ?? null, observers: r.final?.observers ?? {},
+  shiftCount: r.final?.shiftCount ?? null, unexplainedRecentInputCount: r.final?.unexplainedRecentInput?.length ?? null,
+  observers: r.final?.observers ?? {},
   lcpMs: r.final?.lcp?.time ?? null, tbtApproxMs: (r.final?.longTasks || []).reduce((sum, task) => sum + Math.max(0, task.duration - 50), 0), longTaskCount: r.final?.longTasks?.length ?? null, longestLongTaskMs: Math.max(0, ...(r.final?.longTasks || []).map(x => x.duration)),
   errors: r.errors,
 })), null, 2));
