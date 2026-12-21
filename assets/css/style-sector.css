@@ -307,7 +307,7 @@ html {
     color: var(--gray-800);
     font-size: 0.9rem;
     white-space: nowrap;
-    transition: var(--transition);
+    transition: none;
     border: 2px solid transparent;
 }
 
@@ -745,20 +745,8 @@ html {
 
 .footer-bottom .heart {
     color: var(--accent);
-    animation: heartbeat 1.5s ease-in-out infinite;
 }
 
-@keyframes heartbeat {
-
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.2);
-    }
-}
 
 
 /* Success Message */
