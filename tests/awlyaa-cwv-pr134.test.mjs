@@ -25,3 +25,15 @@ test('Awlyaa diagnostic reports unexplained recent-input exclusions separately f
   assert.match(script, /shiftCount/);
   assert.match(script, /hadRecentInput/);
 });
+
+
+test('Awlyaa diagnostic initializes the input event collection before listeners run', () => {
+  assert.match(script, /mutations:\s*\[\],\s*inputEvents:\s*\[\]/);
+});
+
+test('Shared sector CSS reserves the dynamically injected favorites action space', async () => {
+  const css = await readFile(new URL('../assets/css/style-sector.css', import.meta.url), 'utf8');
+  assert.match(css, /\.sector-hero\s*\{[^}]*margin-block-end:\s*48px/s);
+  assert.match(css, /\.sector-hero\s*\+\s*\.favorites-sector-action:has\(>\s*\[data-favorite-toggle\]\)\s*\{[^}]*min-height:\s*48px/s);
+  assert.match(css, /margin-block-start:\s*-42\.4px\s*!important/);
+});
