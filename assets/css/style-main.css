@@ -1986,6 +1986,8 @@ ins.adsbygoogle iframe,
 /* Homepage help popovers must remain readable above the search bar on mobile. */
 #main-content > .hero {
     position: relative;
+    /* Keep the complete hero stacking context above the following Quick Access bar. */
+    z-index: 2;
     isolation: isolate;
 }
 
