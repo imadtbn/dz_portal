@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Updated 2026-12-22: added the dedicated ECCP guide and refreshed phase 11 sector pages. -->
+<!-- Updated 2026-12-23: added the dedicated ECCP guide and refreshed phase 11 sector pages. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
@@ -10,44 +10,47 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/apostille-registration.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
-      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/logo-hcn.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/hcn.png</video:thumbnail_loc>
       <video:title>طريقة التسجيل في المنصة الوطنية الرقمية للأبوستيل</video:title>
       <video:description>شرح مرئي لطريقة التسجيل في المنصة الوطنية الرقمية للأبوستيل وتصديق الوثائق
         إلكترونيًا.</video:description>
+      <video:publication_date>2026-12-19</video:publication_date>
       <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/2396829551117395&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/anpdp-ota-protection.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/anpdp.png</video:thumbnail_loc>
       <video:title>حماية رمز OTP وعدم مشاركته مع المحتالين</video:title>
       <video:description>فيديو توعوي حول الاستخدام الآمن لرمز التحقق المؤقت OTP ومخاطر مشاركته مع الآخرين أو إدخاله عبر روابط ورسائل مشبوهة.</video:description>
+      <video:publication_date>2026-12-18</video:publication_date>
       <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1707445577706620&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/mtpib-presentation.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/mtpib.jpg</video:thumbnail_loc>
       <video:title>البوابة الرقمية لوزارة الأشغال العمومية والمنشآت الكبرى</video:title>
       <video:description>شرح مرئي عن البوابة الرقمية لوزارة الأشغال العمومية والمنشآت الكبرى.</video:description>
+      <video:publication_date>2026-05-10</video:publication_date>
       <video:player_loc allow_embed="yes">https://portail.mtpib.dz/portail_v.mp4</video:player_loc>
     </video:video>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/arpce-777.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
@@ -55,12 +58,13 @@
       <video:title>برنامج جيل لجيل 777 للإدماج الرقمي</video:title>
       <video:description>فيديو يشرح برنامج جيل لجيل 777 للتعلم والإدماج الرقمي وتطوير المهارات عن
         بعد في الجزائر.</video:description>
+      <video:publication_date>2026-08-15</video:publication_date>
       <video:player_loc allow_embed="yes">https://www.youtube.com/embed/opO1dEXGFDw</video:player_loc>
     </video:video>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/awlyaa-registration.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
@@ -68,36 +72,39 @@
       <video:title>طريقة التسجيل في فضاء الأولياء 2026</video:title>
       <video:description>شرح مرئي لطريقة التسجيل في فضاء الأولياء ومتابعة الأبناء دراسيًا عبر المنصة
         الرسمية.</video:description>
+      <video:publication_date>2026-12-17</video:publication_date>
       <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1480176757550657&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/e-declaration-registration.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
-      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/dgsn.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/og-e-declaration.webp</video:thumbnail_loc>
       <video:title>طريقة التصريح بضياع الوثائق</video:title>
       <video:description>شرح مرئي لطريقة التسجيل و التصريح بضياع الوثائق.</video:description>
+      <video:publication_date>2026-12-17</video:publication_date>
       <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1468235204944083&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/markabatidz-registration.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/markabaty.jpg</video:thumbnail_loc>
       <video:title>طريقة حجز موعد فحص المركبات عبر منصة مركبتي DZ</video:title>
       <video:description>شرح مرئي لطريقة التسجيل و حجز موعد فحص المركبات عبر منصة مركبتي DZ.</video:description>
+      <video:publication_date>2026-05-19</video:publication_date>
       <video:player_loc allow_embed="yes">https://www.youtube.com/embed/GD3ymUiI2m0</video:player_loc>
     </video:video>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/naftal-tyres.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
@@ -105,12 +112,13 @@
       <video:title>طريقة التسجيل في منصة محطتي لاقتناء عجلات السيارات</video:title>
       <video:description>شرح مرئي لطريقة التسجيل في منصة محطتي التابعة لنفطال لاقتناء العجلات
         المطاطية.</video:description>
+      <video:publication_date>2026-12-19</video:publication_date>
       <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1126850973718182&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/takwin-registration.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
@@ -118,6 +126,7 @@
       <video:title>طريقة التسجيل في الدخول التكويني 2026</video:title>
       <video:description>شرح مرئي لطريقة التسجيل في الدخول التكويني وخدمات وزارة التكوين والتعليم
         المهنيين في الجزائر.</video:description>
+      <video:publication_date>2026-08-08</video:publication_date>
       <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1967640217271523&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
@@ -2643,7 +2652,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/dronet.mdn.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
@@ -2651,12 +2660,13 @@
       <video:title>تعرف عن المركز الوطني لمنظومات الطائرات بدون طيار على المتن</video:title>
       <video:description>فيديو تعريفي بالمركز الوطني لمنظومات الطائرات بدون طيار على المتن (Dronet)
         - شرح لأهم مهامه وقدراته في المجال الدفاعي والتكنولوجي.</video:description>
-      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/4133914470240754&amp;show_text=false</video:player_loc>
+      <video:publication_date>2026-12-19</video:publication_date>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1191058223375239&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/qassimatouka-presentation.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
@@ -2665,6 +2675,7 @@
       <video:description>شرح مرئي لشراء قسيمة السيارات عبر الإنترنت من خلال منصة قسيمتك الرسمية، مع
         توضيح خطوات إدخال بيانات المركبة، التحقق من التعريفة، الدفع ببطاقة CIB أو الذهبية، وتحميل
         القسيمة ووصل الدفع.</video:description>
+      <video:publication_date>2026-12-15</video:publication_date>
       <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/41117648077848702&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
