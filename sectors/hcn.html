@@ -148,8 +148,7 @@
                 "@id": "https://imadtbn.github.io/dz_portal/#website"
             },
             "about": {
-                "@type": "Thing",
-                "name": "البوابة الجزائرية"
+                "@id": "https://imadtbn.github.io/dz_portal/sectors/hcn.html#organization"
             },
             "publisher": {
                 "@id": "https://imadtbn.github.io/dz_portal/#organization"
@@ -162,7 +161,7 @@
                 "@id": "https://imadtbn.github.io/dz_portal/sectors/hcn.html#breadcrumb"
             },
             "mainEntity": {
-                "@id": "https://imadtbn.github.io/dz_portal/sectors/hcn.html#itemlist"
+                "@id": "https://imadtbn.github.io/dz_portal/sectors/hcn.html#organization"
             },
             "datePublished": "2026-08-15T07:56:50+00:00",
             "dateModified": "2026-12-22T00:00:00+00:00",
@@ -172,7 +171,10 @@
                 "services administratifs en ligne",
                 "plateforme Apostille Algérie",
                 "application DZDS"
-            ]
+            ],
+            "hasPart": {
+                "@id": "https://imadtbn.github.io/dz_portal/sectors/hcn.html#itemlist"
+            }
         },
         {
             "@type": "BreadcrumbList",
@@ -193,7 +195,7 @@
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": "البوابة الجزائرية",
+                    "name": "المحافظة السامية للرقمنة",
                     "item": "https://imadtbn.github.io/dz_portal/sectors/hcn.html"
                 }
             ]
@@ -203,17 +205,17 @@
             "@id": "https://imadtbn.github.io/dz_portal/sectors/hcn.html#itemlist",
             "name": "المحافظة السامية للرقمنة وبوابة الخدمات الرقمية",
             "description": "دليل بوابة الخدمات الرقمية الجزائرية dzds وخدمات المحافظة السامية للرقمنة ومنصة الأبوستيل.",
-            "numberOfItems": 4,
+            "numberOfItems": 5,
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "item": {
                         "@type": "Service",
-                        "name": "البوابة الحكومية للخدمات الرقمية",
+                        "name": "البوابة الوطنية للخدمات الرقمية DZDS",
                         "url": "https://dzds.dz/ar-dz",
-                        "description": "خدمات عن بعد، تسديد فواتير، تطبيقات، تسجيلات مدرسية، التسجيل في الامتحانات المدرسية، استخراج الوثائق الإدارية، متابعة حالة الملفات الإدارية",
-                        "alternateName": "Portail gouvernemental des services numériques"
+                        "description": "بوابة موحدة للوصول إلى الخدمات الحكومية والعمومية الرقمية في الجزائر.",
+                        "alternateName": "Portail national des services numériques DZDS"
                     }
                 },
                 {
@@ -221,9 +223,9 @@
                     "position": 2,
                     "item": {
                         "@type": "Service",
-                        "name": "dzds التسجيل في الإمتحانات المدرسية الوطنية دورة 2027",
+                        "name": "التسجيل في الامتحانات المدرسية الوطنية دورة 2027",
                         "url": "https://dzds.dz/ar-dz",
-                        "description": "التسجيل في الإمتحانات المدرسية الوطنية دورة 2027 في إمتحانات شهادة التعليم المتوسط والبكالوريا مترشحين متمدرسين وأحرار",
+                        "description": "الوصول إلى خدمة التسجيل في امتحانات شهادة التعليم المتوسط وشهادة البكالوريا عبر البوابة الوطنية للخدمات الرقمية.",
                         "alternateName": "Inscription aux examens scolaires nationaux 2027 via DZDS"
                     }
                 },
@@ -231,11 +233,10 @@
                     "@type": "ListItem",
                     "position": 3,
                     "item": {
-                        "@type": "Service",
-                        "name": "dzds دليل التسجيل في الإمتحانات المدرسية الوطنية دورة 2027",
-                        "url": "https://imadtbn.github.io/dz_portal/pages/video/dzds-guide-registration.html",
-                        "description": "التسجيل في الإمتحانات المدرسية الوطنية دورة 2027 في إمتحانات شهادة التعليم المتوسط والبكالوريا مترشحين متمدرسين وأحرار",
-                        "alternateName": "Inscription aux examens scolaires nationaux 2027 via DZDS"
+                        "@type": "WebPage",
+                        "name": "كيفية التسجيل في البوابة الوطنية للخدمات الرقمية DZDS",
+                        "url": "https://imadtbn.github.io/dz_portal/sectors/dzds-guide-registration.html",
+                        "description": "دليل إرشادي لخطوات التسجيل وإنشاء حساب في البوابة الوطنية للخدمات الرقمية."
                     }
                 },
                 {
@@ -243,43 +244,22 @@
                     "position": 4,
                     "item": {
                         "@type": "Service",
-                        "name": "التسجيل في البوابة الوطنية للخدمات الرقمية",
-                        "url": "https://imadtbn.github.io/dz_portal/sectors/dzds-guide-registration.html",
-                        "description": "طريقة تسجيل الدخول إلى فضاء أولياء التلاميذ عبر البوابة الجزائرية للخدمات الرقمية dzds",
-                        "alternateName": "Procédure de connexion à l'espace des parents d'élèves via le portail algérien des services numériques (DZDS)"
+                        "name": "منصة الأبوستيل",
+                        "url": "https://imadtbn.github.io/dz_portal/sectors/mfa.html#e-services",
+                        "description": "الوصول إلى خدمة الأبوستيل الرقمية من خلال الصفحة المخصصة للخدمات.",
+                        "alternateName": "Plateforme Apostille"
                     }
                 },
                 {
                     "@type": "ListItem",
                     "position": 5,
                     "item": {
-                        "@type": "Service",
-                        "name": "منصة الأبوستيل",
-                        "url": "https://imadtbn.github.io/dz_portal/sectors/mfa.html#e-services",
-                        "description": "تسجيل الدخول لمنصة الأبوستيل",
-                        "alternateName": "Plateforme Apostille"
-                    }
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 6,
-                    "item": {
-                        "@type": "Service",
-                        "name": "شرح مرئي لطريقة التسجيل في البوابة الوطنية للخدمات الرقمية",
-                        "url": "https://imadtbn.github.io/dz_portal/pages/video/dzds-guide-registration.html",
-                        "description": "شرح التسجيل في البوابة الوطنية للخدمات الرقمية",
-                        "alternateName": "Explication visuelle de la procédure d'inscription sur le portail national des services numériques dzds"
-                    }
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 7,
-                    "item": {
-                        "@type": "Service",
-                        "name": "تطبيق dzds",
+                        "@type": "SoftwareApplication",
+                        "name": "تطبيق DZDS",
                         "url": "https://play.google.com/store/apps/details?id=com.linewell.citizen.aljly&hl=ar",
-                        "description": "التطبيقة البوابة الجزائرية للخدمات الرقمية \"dzds\"",
-                        "alternateName": "Application DZDS"
+                        "downloadUrl": "https://play.google.com/store/apps/details?id=com.linewell.citizen.aljly&hl=ar",
+                        "operatingSystem": "Android",
+                        "applicationCategory": "GovernmentApplication"
                     }
                 }
             ]
@@ -288,10 +268,12 @@
             "@type": "GovernmentOrganization",
             "@id": "https://imadtbn.github.io/dz_portal/sectors/hcn.html#organization",
             "name": "المحافظة السامية للرقمنة | البوابة الوطنية للخدمات الرقمية",
-            "alternateName": "HCN",
+            "alternateName": [
+                "HCN",
+                "Haut-Commissariat à la Numérisation"
+            ],
             "url": "https://www.hcn.dz/",
             "description": "المحافظة السامية للرقمنة هي الهيئة الحكومية المسؤولة عن التحول الرقمي في الجزائر، وتشرف على بوابة الخدمات الحكومية الرقمية dzds ومنصة الأبوستيل.",
-            "foundingDate": "2020",
             "parentOrganization": {
                 "@type": "GovernmentOrganization",
                 "name": "الحكومة الجزائرية"
@@ -866,20 +848,6 @@
     <script>
         (adsbygoogle = window.adsbygoogle || []).push({});
     </script>
-
-</body>
-
-</html>
-</p>
-<p style="margin-top: 0.5rem; font-size: 0.85rem;">❀ لا تنسونا من صالح دعائكم ❀</p>
-</div>
-</footer>
-
-<script src="../assets/js/sector.js" defer></script>
-
-<script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
 
 </body>
 
