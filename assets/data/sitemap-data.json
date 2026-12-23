@@ -2577,6 +2577,19 @@
     },
     {
       "section_name": "القطاعات والخدمات",
+      "sector_name": "وزارة التكوين والتعليم المهنيين",
+      "title": "وزارة التكوين والتعليم المهنيين: الخدمات والمنصات الرقمية",
+      "path": "sectors/mfp.gov.html",
+      "content_type": "sector",
+      "parent_sector_path": null,
+      "keywords": [
+        "دليل خدمات وزارة التكوين والتعليم المهنيين في الجزائر, التسجيل في التكوين, برامج تعلم صنعة, المنصات الرقمية, الامتحانات المهنية",
+        "التكوين المهني 2026, التسجيل في الدخول التكويني 2026, formation professionnelle Algérie, inscription formation professionnelle"
+      ],
+      "status": "displayable"
+    },
+    {
+      "section_name": "القطاعات والخدمات",
       "sector_name": "وزارة الشؤون الخارجية والجالية",
       "title": "وزارة الشؤون الخارجية الجزائرية: الخدمات القنصلية والجالية | البوابة الجزائرية",
       "path": "sectors/mfa.html",
@@ -3136,9 +3149,9 @@
     }
   ],
   "summary": {
-    "html_files_in_tree": 221,
-    "records": 221,
-    "displayable": 219,
+    "html_files_in_tree": 222,
+    "records": 222,
+    "displayable": 220,
     "excluded": 2,
     "duplicate_paths": 0,
     "missing_records": 0,
@@ -3155,7 +3168,7 @@
       "tools-index": 1,
       "video": 10,
       "video-index": 1,
-      "sector": 82,
+      "sector": 83,
       "service": 30,
       "dynamic-service": 1
     },
@@ -3167,7 +3180,7 @@
       "الإجراءات الرقمية": 13,
       "الأدوات الرقمية": 62,
       "الفيديوهات والشروحات": 11,
-      "القطاعات والخدمات": 113
+      "القطاعات والخدمات": 114
     }
   },
   "validation": {
