@@ -8,7 +8,7 @@
   <!-- ==== العنوان والوصف (يُحدَّثان ديناميكياً عبر JS) ==== -->
     <title>عارض جداول مواقيت قطارات SNTF | البوابة الجزائرية</title>
     <meta name="description" content="راجع جداول مواقيت قطارات SNTF المصوّرة مع إمكانية التكبير والسحب وملء الشاشة. اختر الخط لعرض الجدول الرسمي الكامل.">
-    <meta name="keywords" content="جداول مواقيت SNTF, عارض جداول القطارات, مواقيت القطارات الجزائر, صور جداول SNTF, خطوط القطارات الجزائر">
+    <meta name="keywords" content="جداول مواقيت SNTF, عارض جداول القطارات, مواقيت القطارات الجزائر, صور جداول SNTF, خطوط القطارات الجزائر, horaires trains SNTF, tableaux horaires trains Algérie, PDF horaires ferroviaires SNTF, consulter horaires de train Algérie, grilles horaires des trains">
     <meta name="author" content="البوابة الجزائرية للخدمات الرقمية">
     <meta name="language" content="Arabic">
     <meta name="theme-color" content="#006400">
@@ -68,52 +68,76 @@
 
     <!-- ==== JSON-LD أساسي (ثابت) ==== -->
     <script id="schedule-schema-base" type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
+{
+    "@context": "https://schema.org",
+    "@graph": [
         {
-          "@type": "WebSite",
-          "@id": "https://imadtbn.github.io/dz_portal/#website",
-          "url": "https://imadtbn.github.io/dz_portal/",
-          "name": "البوابة الجزائرية للخدمات الرقمية",
-          "inLanguage": "ar-DZ",
-          "publisher": { "@id": "https://imadtbn.github.io/dz_portal/#organization" }
+            "@type": "WebSite",
+            "@id": "https://imadtbn.github.io/dz_portal/#website",
+            "url": "https://imadtbn.github.io/dz_portal/",
+            "name": "البوابة الجزائرية للخدمات الرقمية",
+            "inLanguage": "ar-DZ",
+            "publisher": {
+                "@id": "https://imadtbn.github.io/dz_portal/#organization"
+            }
         },
         {
-          "@type": "Organization",
-          "@id": "https://imadtbn.github.io/dz_portal/#organization",
-          "name": "البوابة الجزائرية للخدمات الرقمية",
-          "url": "https://imadtbn.github.io/dz_portal/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://imadtbn.github.io/dz_portal/assets/images/icon.png",
-            "width": 512,
-            "height": 512
-          },
-          "email": "tabaniimadeddine@gmail.com",
-          "areaServed": { "@type": "Country", "name": "الجزائر" }
+            "@type": "Organization",
+            "@id": "https://imadtbn.github.io/dz_portal/#organization",
+            "name": "البوابة الجزائرية للخدمات الرقمية",
+            "url": "https://imadtbn.github.io/dz_portal/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://imadtbn.github.io/dz_portal/assets/images/icon.png",
+                "width": 512,
+                "height": 512
+            },
+            "email": "tabaniimadeddine@gmail.com",
+            "areaServed": {
+                "@type": "Country",
+                "name": "الجزائر"
+            }
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-schedule.html#breadcrumb-static",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://imadtbn.github.io/dz_portal/" },
-            { "@type": "ListItem", "position": 2, "name": "السكك الحديدية SNTF", "item": "https://imadtbn.github.io/dz_portal/sectors/sntf.html" },
-            { "@type": "ListItem", "position": 3, "name": "عارض الجداول", "item": "https://imadtbn.github.io/dz_portal/sectors/sntf-schedule.html" }
-          ]
+            "@type": "BreadcrumbList",
+            "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-schedule.html#breadcrumb-static",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "الرئيسية",
+                    "item": "https://imadtbn.github.io/dz_portal/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "السكك الحديدية SNTF",
+                    "item": "https://imadtbn.github.io/dz_portal/sectors/sntf.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "عارض الجداول",
+                    "item": "https://imadtbn.github.io/dz_portal/sectors/sntf-schedule.html"
+                }
+            ]
         },
         {
-          "@type": "WebApplication",
-          "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-schedule.html#app",
-          "name": "عارض جداول مواقيت SNTF",
-          "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-schedule.html",
-          "applicationCategory": "TravelApplication",
-          "operatingSystem": "Web Browser",
-          "browserRequirements": "JavaScript",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "DZD" }
+            "@type": "WebApplication",
+            "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-schedule.html#app",
+            "name": "عارض جداول مواقيت SNTF",
+            "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-schedule.html",
+            "applicationCategory": "TravelApplication",
+            "operatingSystem": "Web Browser",
+            "browserRequirements": "JavaScript",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "DZD"
+            }
         }
-      ]
-    }
+    ]
+}
     </script>
 
     <!-- ==== JSON-LD ديناميكي (يُملأ عبر page.js) ==== -->
