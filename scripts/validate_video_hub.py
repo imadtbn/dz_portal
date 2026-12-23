@@ -12,11 +12,18 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "pages" / "video" / "index.html"
 SITEMAP = ROOT / "sitemap.xml"
 EXPECTED_WATCH_PAGES = [
-    "arpce-777.html",
-    "apostille-registration.html",
-    "naftal-tyres.html",
-    "awlyaa-registration.html",
     "takwin-registration.html",
+    "anpdp-ota-protection.html",
+    "qassimatouka-presentation.html",
+    "mtpib-presentation.html",
+    "dronet.mdn.html",
+    "awlyaa-registration.html",
+    "dzds-guide-registration.html",
+    "naftal-tyres.html",
+    "markabatidz-registration.html",
+    "e-declaration-registration.html",
+    "apostille-registration.html",
+    "arpce-777.html",
 ]
 
 
@@ -51,8 +58,8 @@ def main() -> None:
         if required not in types:
             fail(f"missing JSON-LD type {required}")
     item_list = next(node for node in graph if node.get("@type") == "ItemList")
-    if item_list.get("numberOfItems") != 5 or len(item_list.get("itemListElement", [])) != 5:
-        fail("ItemList must contain five watch pages")
+    if item_list.get("numberOfItems") != len(EXPECTED_WATCH_PAGES) or len(item_list.get("itemListElement", [])) != len(EXPECTED_WATCH_PAGES):
+        fail("ItemList count does not match the expected watch pages")
 
     ads = soup.select("ins.adsbygoogle")
     if len(ads) != 2:
@@ -81,7 +88,7 @@ def main() -> None:
         if not (PAGE.parent / src).resolve().is_file():
             fail(f"missing local image {src}")
 
-    print("validated video hub: seo=ok structured_data=ok ads=2 watch_pages=5 assets=ok sitemap=ok")
+    print("validated video hub: seo=ok structured_data=ok ads=2 watch_pages=12 assets=ok sitemap=ok")
 
 
 if __name__ == "__main__":

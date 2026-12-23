@@ -46,5 +46,5 @@ test('sitemap uses the matching Facebook player and refreshed modification dates
     assert.ok(videoEntry.includes('<video:player_loc allow_embed="yes">' + embedUrl.replace(/&/g, '&amp;') + '</video:player_loc>'));
     const processEntry = sitemap.split('<url>').find(entry => entry.includes('<loc>https://imadtbn.github.io/dz_portal/pages/process/e-mahata.naftal.html</loc>'));
     assert.ok(processEntry);
-    assert.ok(processEntry.includes('<lastmod>2026-12-22</lastmod>'));
+    assert.ok(processEntry.includes('<lastmod>2026-12-23</lastmod>'));
 });

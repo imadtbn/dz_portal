@@ -1279,6 +1279,19 @@
     {
       "section_name": "الفيديوهات والشروحات",
       "sector_name": null,
+      "title": "الدخول إلى فضاء الأولياء عبر DZDS باستخدام الدخول الموحد SSO",
+      "path": "pages/video/dzds-guide-registration.html",
+      "content_type": "video",
+      "parent_sector_path": null,
+      "keywords": [
+        "الدخول إلى فضاء الأولياء عبر DZDS, الدخول الموحد SSO, البوابة الوطنية للخدمات الرقمية",
+        "awlyaa.education.dz, dzds.dz, فضاء الأولياء الجزائر, الفيديوهات والشروحات"
+      ],
+      "status": "displayable"
+    },
+    {
+      "section_name": "الفيديوهات والشروحات",
+      "sector_name": null,
       "title": "تعرف عن المركز الوطني لمنظومات الطائرات بدون طيار على المتن",
       "path": "pages/video/dronet.mdn.html",
       "content_type": "video",
@@ -2564,6 +2577,19 @@
     },
     {
       "section_name": "القطاعات والخدمات",
+      "sector_name": "وزارة التكوين والتعليم المهنيين",
+      "title": "وزارة التكوين والتعليم المهنيين: الخدمات والمنصات الرقمية",
+      "path": "sectors/mfp.gov.html",
+      "content_type": "sector",
+      "parent_sector_path": null,
+      "keywords": [
+        "دليل خدمات وزارة التكوين والتعليم المهنيين في الجزائر, التسجيل في التكوين, برامج تعلم صنعة, المنصات الرقمية, الامتحانات المهنية",
+        "التكوين المهني 2026, التسجيل في الدخول التكويني 2026, formation professionnelle Algérie, inscription formation professionnelle"
+      ],
+      "status": "displayable"
+    },
+    {
+      "section_name": "القطاعات والخدمات",
       "sector_name": "وزارة الشؤون الخارجية والجالية",
       "title": "وزارة الشؤون الخارجية الجزائرية: الخدمات القنصلية والجالية | البوابة الجزائرية",
       "path": "sectors/mfa.html",
@@ -3123,9 +3149,9 @@
     }
   ],
   "summary": {
-    "html_files_in_tree": 220,
-    "records": 220,
-    "displayable": 218,
+    "html_files_in_tree": 222,
+    "records": 222,
+    "displayable": 220,
     "excluded": 2,
     "duplicate_paths": 0,
     "missing_records": 0,
@@ -3140,9 +3166,9 @@
       "procedure": 13,
       "tool": 61,
       "tools-index": 1,
-      "video": 9,
+      "video": 10,
       "video-index": 1,
-      "sector": 82,
+      "sector": 83,
       "service": 30,
       "dynamic-service": 1
     },
@@ -3153,8 +3179,8 @@
       "الإشعارات": 11,
       "الإجراءات الرقمية": 13,
       "الأدوات الرقمية": 62,
-      "الفيديوهات والشروحات": 10,
-      "القطاعات والخدمات": 113
+      "الفيديوهات والشروحات": 11,
+      "القطاعات والخدمات": 114
     }
   },
   "validation": {

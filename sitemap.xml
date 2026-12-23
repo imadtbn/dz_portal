@@ -725,6 +725,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/mfp.gov.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/sectors/mvet.gov.html</loc>
     <lastmod>2026-12-23</lastmod>
@@ -2646,29 +2653,23 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://imadtbn.github.io/dz_portal/pages/education-notices/notice-10.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/favorites.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <url>
+    <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/dzds-guide-registration.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
-      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/dzds.png</video:thumbnail_loc>
-      <video:title>طريقة التسجيل في البوابة الوطنية للخدمات الرقمية dzds</video:title>
-      <video:description>فيديو تعريفي بطريقة التسجيل في البوابة الوطنية للخدمات الرقمية (dzds).</video:description>
+      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/og-awlyaa-education.jpg</video:thumbnail_loc>
+      <video:title>الدخول إلى فضاء الأولياء عبر DZDS باستخدام الدخول الموحد SSO</video:title>
+      <video:description>شرح الوصول إلى فضاء الأولياء عبر البوابة الوطنية للخدمات الرقمية DZDS باستخدام الدخول الموحد SSO، مع توضيح مسار الدخول المباشر عبر منصة وزارة التربية الوطنية.</video:description>
       <video:publication_date>2026-12-23</video:publication_date>
-      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1191058223375239&amp;show_text=false</video:player_loc>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1703859208069564&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
 

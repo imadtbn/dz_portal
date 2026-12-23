@@ -18,6 +18,12 @@ on:
       - 'pages/process/qassimatouka.html'
       - 'pages/process/apostille.html'
       - 'pages/video/awlyaa-registration.html'
+      - 'pages/video/dzds-guide-registration.html'
+      - 'sectors/awlyaa-education.html'
+      - 'sectors/hcn.html'
+      - 'assets/data/sitemap-data.json'
+      - 'submit-url.xml'
+      - 'tests/dzds-awlyaa-video-seo.test.js'
       - 'pages/video/apostille-registration.html'
       - 'pages/video/arpce-777.html'
       - 'pages/video/e-declaration-registration.html'
@@ -46,6 +52,12 @@ on:
       - 'pages/process/qassimatouka.html'
       - 'pages/process/apostille.html'
       - 'pages/video/awlyaa-registration.html'
+      - 'pages/video/dzds-guide-registration.html'
+      - 'sectors/awlyaa-education.html'
+      - 'sectors/hcn.html'
+      - 'assets/data/sitemap-data.json'
+      - 'submit-url.xml'
+      - 'tests/dzds-awlyaa-video-seo.test.js'
       - 'pages/video/apostille-registration.html'
       - 'pages/video/arpce-777.html'
       - 'pages/video/e-declaration-registration.html'
@@ -78,4 +90,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run guide-specific regression tests
-        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js tests/video-index-ux.test.js tests/anpdp-otp-video-seo.test.js tests/naftal-video-date.test.js tests/video-embed-indexability.test.js
+        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js tests/video-index-ux.test.js tests/anpdp-otp-video-seo.test.js tests/naftal-video-date.test.js tests/video-embed-indexability.test.js tests/dzds-awlyaa-video-seo.test.js
