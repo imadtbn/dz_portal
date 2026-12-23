@@ -725,6 +725,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/mfp.gov.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/sectors/mvet.gov.html</loc>
     <lastmod>2026-12-23</lastmod>
