@@ -19,6 +19,7 @@ WATCH = [
     'pages/video/apostille-registration.html',
     'pages/video/naftal-tyres.html',
     'pages/video/awlyaa-registration.html',
+    'pages/video/dzds-guide-registration.html',
     'pages/video/takwin-registration.html',
 ]
 
