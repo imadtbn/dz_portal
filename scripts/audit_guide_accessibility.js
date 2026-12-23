@@ -6,7 +6,7 @@ const ROOT = path.resolve(__dirname, '..');
 const TARGETS = ['pages/process', 'pages/video'];
 function hasAttr(tag, name) { return new RegExp('\\b' + name + '\\s*=', 'i').test(tag); }
 function attr(tag, name) {
-    const match = tag.match(new RegExp('\\b' + name + '\\s*=\\s*(["\\'])(.*?)\\1', 'i'));
+    const match = tag.match(new RegExp("\\b" + name + "\\s*=\\s*([\"\'])(.*?)\\1", "i"));
     return match ? match[2].trim() : '';
 }
 function stripTags(value) {
