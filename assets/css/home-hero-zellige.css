@@ -3,7 +3,7 @@
 .hero.hero-zellige {
     isolation: isolate;
     position: relative;
-    overflow: hidden;
+    overflow: visible; /* Allow the search suggestions to extend below the hero. */
     min-height: 0;
     padding: clamp(2.25rem, 5vw, 4.25rem) 1.25rem clamp(2.5rem, 5vw, 4rem);
     background:
