@@ -420,7 +420,8 @@
         }
         @media print {
             .header, .breadcrumb, .guide-nav, .guide-actions, .footer, .ad-container,
-            .dzds-guide .hero-mark { display: none !important; }
+            .dzds-guide .hero-mark,
+            .dzds-guide .summary-ad { display: none !important; }
             .dzds-guide .guide-wrap { width: 100%; }
             .dzds-guide .guide-hero, .dzds-guide .guide-section { box-shadow: none; break-inside: avoid; }
         }
@@ -597,7 +598,7 @@
                 <div class="guide-alert"><strong>مهم:</strong> إنشاء الحساب لا يعني بالضرورة أن كل الخدمات أصبحت متاحة تلقائيًا؛ فقد تتطلب بعض الخدمات تحققًا أو شروطًا أو إجراءات إضافية خاصة بها. اقرأ وصف كل خدمة قبل تقديم الطلب.</div>
             </section>
 
-            <aside class="summary-ad" id="bill-guide-summary-ad" aria-label="إعلان">
+            <aside class="summary-ad" id="dzds-guide-summary-ad" aria-label="إعلان">
                 <p class="summary-ad-label">إعلان</p>
                 <ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-5656416032906373" data-ad-slot="3143411927" data-ad-format="auto" data-full-width-responsive="true"></ins>
             </aside>
@@ -760,7 +761,7 @@
     <script src="../assets/js/site-tags.js" defer></script>
     <script>
         (function () {
-            var ad = document.querySelector('#bill-guide-summary-ad ins.adsbygoogle');
+            var ad = document.querySelector('#dzds-guide-summary-ad ins.adsbygoogle');
             if (ad && !ad.dataset.requested) {
                 ad.dataset.requested = 'true';
                 (window.adsbygoogle = window.adsbygoogle || []).push({});
