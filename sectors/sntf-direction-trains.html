@@ -49,7 +49,7 @@
     <meta name="description"
         content="الفهرس الرئيسي لصفحات قطارات SNTF في الجزائر. اختر قطارات الضواحي أو الشرق أو الغرب أو الصحراء أو الهضاب العليا أو الخط الدولي أو بطاقات السفر للوصول إلى المسارات والجداول الخاصة بكل قسم.">
     <meta name="keywords"
-        content="دليل قطارات SNTF, خطوط السكك الحديدية الجزائر, قطارات الضواحي, الشرق, الغرب, الصحراء, الهضاب العليا, القطار الدولي, بطاقات السفر">
+        content="دليل قطارات SNTF, خطوط السكك الحديدية الجزائر, قطارات الضواحي, الشرق, الغرب, الصحراء, الهضاب العليا, القطار الدولي, بطاقات السفر, SNTF Algérie lignes ferroviaires, carte des lignes de train Algérie, réseau ferroviaire algérien, lignes régionales et nationales SNTF, trains de banlieue et grandes lignes">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
 
@@ -86,167 +86,178 @@
 
     <!-- ==== JSON-LD الشامل ==== -->
     <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
         {
-            "@context": "https://schema.org",
-            "@graph": [{
-                    "@type": "WebSite",
-                    "@id": "https://imadtbn.github.io/dz_portal/#website",
-                    "url": "https://imadtbn.github.io/dz_portal/",
-                    "name": "البوابة الجزائرية للخدمات الرقمية",
-                    "inLanguage": "ar-DZ"
+            "@type": "WebSite",
+            "@id": "https://imadtbn.github.io/dz_portal/#website",
+            "url": "https://imadtbn.github.io/dz_portal/",
+            "name": "البوابة الجزائرية للخدمات الرقمية",
+            "inLanguage": "ar-DZ"
+        },
+        {
+            "@type": "Organization",
+            "@id": "https://imadtbn.github.io/dz_portal/#organization",
+            "name": "البوابة الجزائرية للخدمات الرقمية",
+            "url": "https://imadtbn.github.io/dz_portal/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://imadtbn.github.io/dz_portal/assets/images/icon.png"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html#webpage",
+            "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html",
+            "name": "دليل خطوط قطارات SNTF في الجزائر | الفهرس الرئيسي",
+            "headline": "أقسام دليل قطارات SNTF",
+            "description": "الفهرس الرئيسي لصفحات قطارات SNTF في الجزائر. اختر قطارات الضواحي أو الشرق أو الغرب أو الصحراء أو الهضاب العليا أو الخط الدولي أو بطاقات السفر للوصول إلى المسارات والجداول الخاصة بكل قسم.",
+            "inLanguage": "ar-DZ",
+            "isPartOf": {
+                "@id": "https://imadtbn.github.io/dz_portal/#website"
+            },
+            "publisher": {
+                "@id": "https://imadtbn.github.io/dz_portal/#organization"
+            },
+            "breadcrumb": {
+                "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html#breadcrumb"
+            },
+            "primaryImageOfPage": {
+                "@type": "ImageObject",
+                "url": "https://imadtbn.github.io/dz_portal/assets/images/sntf-suburban-hero.webp",
+                "caption": "فهرس خطوط قطارات SNTF – دليل قطارات SNTF"
+            },
+            "keywords": [
+                "SNTF Algérie lignes ferroviaires",
+                "carte des lignes de train Algérie",
+                "réseau ferroviaire algérien",
+                "lignes régionales et nationales SNTF",
+                "trains de banlieue et grandes lignes"
+            ]
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "الرئيسية",
+                    "item": "https://imadtbn.github.io/dz_portal/"
                 },
                 {
-                    "@type": "Organization",
-                    "@id": "https://imadtbn.github.io/dz_portal/#organization",
-                    "name": "البوابة الجزائرية للخدمات الرقمية",
-                    "url": "https://imadtbn.github.io/dz_portal/",
-                    "logo": {
-                        "@type": "ImageObject",
-                        "url": "https://imadtbn.github.io/dz_portal/assets/images/icon.png"
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "النقل والمواصلات",
+                    "item": "https://imadtbn.github.io/dz_portal/sectors/transport.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "فهرس قطارات SNTF",
+                    "item": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 4,
+                    "name": "فهرس خطوط قطارات SNTF",
+                    "item": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html"
+                }
+            ]
+        },
+        {
+            "@type": "ItemList",
+            "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html#itemlist",
+            "name": "أقسام دليل قطارات SNTF",
+            "description": "الفهرس الرئيسي لصفحات قطارات SNTF في الجزائر. اختر قطارات الضواحي أو الشرق أو الغرب أو الصحراء أو الهضاب العليا أو الخط الدولي أو بطاقات السفر للوصول إلى المسارات والجداول الخاصة بكل قسم.",
+            "numberOfItems": 7,
+            "itemListOrder": "https://schema.org/ItemListOrderAscending",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "قطارات الضواحي",
+                    "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-suburban.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "قطارات الشرق",
+                    "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-eastern.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "قطارات الغرب",
+                    "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-western.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 4,
+                    "name": "قطارات الصحراء",
+                    "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-sahara.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 5,
+                    "name": "قطارات الهضاب العليا",
+                    "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-high-plateau.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 6,
+                    "name": "القطار الدولي",
+                    "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-international.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 7,
+                    "name": "بطاقات السفر والعروض",
+                    "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-offers.html"
+                }
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "كيف أختار قسم قطارات SNTF المناسب؟",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "اختر المنطقة أو الخدمة من بطاقات الفهرس، ثم افتح صفحة القسم لمراجعة المسارات والجداول والمعلومات المرتبطة بها."
                     }
                 },
                 {
-                    "@type": "WebPage",
-                    "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html#webpage",
-                    "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html",
-                    "name": "دليل خطوط قطارات SNTF في الجزائر | الفهرس الرئيسي",
-                    "headline": "أقسام دليل قطارات SNTF",
-                    "description": "الفهرس الرئيسي لصفحات قطارات SNTF في الجزائر. اختر قطارات الضواحي أو الشرق أو الغرب أو الصحراء أو الهضاب العليا أو الخط الدولي أو بطاقات السفر للوصول إلى المسارات والجداول الخاصة بكل قسم.",
-                    "inLanguage": "ar-DZ",
-                    "isPartOf": {
-                        "@id": "https://imadtbn.github.io/dz_portal/#website"
-                    },
-                    "publisher": {
-                        "@id": "https://imadtbn.github.io/dz_portal/#organization"
-                    },
-                    "breadcrumb": {
-                        "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html#breadcrumb"
-                    },
-                    "primaryImageOfPage": {
-                        "@type": "ImageObject",
-                        "url": "https://imadtbn.github.io/dz_portal/assets/images/sntf-suburban-hero.webp",
-                        "caption": "فهرس خطوط قطارات SNTF – دليل قطارات SNTF"
+                    "@type": "Question",
+                    "name": "هل يعرض DZ Rail مواعيد القطارات لحظياً؟",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "يعرض DZ Rail بيانات الرحلات والجداول المتاحة في قاعدة البيانات المحلية، ولا يمثل تتبعاً آنياً لحركة القطارات."
                     }
                 },
                 {
-                    "@type": "BreadcrumbList",
-                    "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html#breadcrumb",
-                    "itemListElement": [{
-                            "@type": "ListItem",
-                            "position": 1,
-                            "name": "الرئيسية",
-                            "item": "https://imadtbn.github.io/dz_portal/"
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 2,
-                            "name": "النقل والمواصلات",
-                            "item": "https://imadtbn.github.io/dz_portal/sectors/transport.html"
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 3,
-                            "name": "فهرس قطارات SNTF",
-                            "item": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html"
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 4,
-                            "name": "فهرس خطوط قطارات SNTF",
-                            "item": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html"
-                        }
-                    ]
+                    "@type": "Question",
+                    "name": "هل كل المسارات المدرجة مؤكدة التشغيل؟",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "وجود مسار أو جدول في الدليل لا يؤكد استمرار تشغيله في يوم السفر؛ تحقق من آخر إعلانات SNTF أو من المحطة."
+                    }
                 },
                 {
-                    "@type": "ItemList",
-                    "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html#itemlist",
-                    "name": "أقسام دليل قطارات SNTF",
-                    "description": "الفهرس الرئيسي لصفحات قطارات SNTF في الجزائر. اختر قطارات الضواحي أو الشرق أو الغرب أو الصحراء أو الهضاب العليا أو الخط الدولي أو بطاقات السفر للوصول إلى المسارات والجداول الخاصة بكل قسم.",
-                    "numberOfItems": 7,
-                    "itemListOrder": "https://schema.org/ItemListOrderAscending",
-                    "itemListElement": [{
-                            "@type": "ListItem",
-                            "position": 1,
-                            "name": "قطارات الضواحي",
-                            "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-suburban.html"
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 2,
-                            "name": "قطارات الشرق",
-                            "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-eastern.html"
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 3,
-                            "name": "قطارات الغرب",
-                            "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-western.html"
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 4,
-                            "name": "قطارات الصحراء",
-                            "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-sahara.html"
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 5,
-                            "name": "قطارات الهضاب العليا",
-                            "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-high-plateau.html"
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 6,
-                            "name": "القطار الدولي",
-                            "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-international.html"
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 7,
-                            "name": "بطاقات السفر والعروض",
-                            "url": "https://imadtbn.github.io/dz_portal/sectors/sntf-trains-offers.html"
-                        }
-                    ]
-                },
-                {
-                    "@type": "FAQPage",
-                    "@id": "https://imadtbn.github.io/dz_portal/sectors/sntf-direction-trains.html#faq",
-                    "mainEntity": [{
-                            "@type": "Question",
-                            "name": "كيف أختار قسم قطارات SNTF المناسب؟",
-                            "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "اختر المنطقة أو الخدمة من بطاقات الفهرس، ثم افتح صفحة القسم لمراجعة المسارات والجداول والمعلومات المرتبطة بها."
-                            }
-                        },
-                        {
-                            "@type": "Question",
-                            "name": "هل يعرض DZ Rail مواعيد القطارات لحظياً؟",
-                            "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "يعرض DZ Rail بيانات الرحلات والجداول المتاحة في قاعدة البيانات المحلية، ولا يمثل تتبعاً آنياً لحركة القطارات."
-                            }
-                        },
-                        {
-                            "@type": "Question",
-                            "name": "هل كل المسارات المدرجة مؤكدة التشغيل؟",
-                            "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "وجود مسار أو جدول في الدليل لا يؤكد استمرار تشغيله في يوم السفر؛ تحقق من آخر إعلانات SNTF أو من المحطة."
-                            }
-                        },
-                        {
-                            "@type": "Question",
-                            "name": "أين أجد الجداول المصورة؟",
-                            "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "توجد روابط الجداول داخل صفحات الأقسام، ويمكن فتحها من بطاقة المسار أو استخدام البحث ولوحة المحطات في DZ Rail."
-                            }
-                        }
-                    ]
+                    "@type": "Question",
+                    "name": "أين أجد الجداول المصورة؟",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "توجد روابط الجداول داخل صفحات الأقسام، ويمكن فتحها من بطاقة المسار أو استخدام البحث ولوحة المحطات في DZ Rail."
+                    }
                 }
             ]
         }
+    ]
+}
     </script>
 
     <!-- Google Analytics -->
