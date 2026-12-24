@@ -2770,4 +2770,9 @@
       <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1154574480871310&amp;width=1280&amp;show_text=false&amp;height=720</video:player_loc>
     </video:video>
   </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/dzds.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
