@@ -15,6 +15,7 @@ on:
       - '**/*.html'
       - 'assets/data/sitemap-data.json'
       - 'scripts/audit_open_graph.js'
+      - 'tests/dzds-sector-seo.test.js'
       - 'package.json'
       - '.github/workflows/open-graph-audit.yml'
   workflow_dispatch:
