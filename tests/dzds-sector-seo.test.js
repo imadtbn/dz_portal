@@ -28,8 +28,7 @@ test('DZDS sector page has unique, focused Arabic SEO metadata', () => {
 
 test('Open Graph and Twitter metadata are complete and consistent', () => {
     const get = (key) => {
-        const escaped = key.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
-        const match = html.match(new RegExp('<meta (?:property|name)="' + escaped + '" content="([^"]+)"'));
+        const match = html.match(new RegExp('<meta (?:property|name)="' + key + '" content="([^"]+)"'));
         return match && match[1];
     };
     assert.equal(get('og:url'), PAGE_URL);
