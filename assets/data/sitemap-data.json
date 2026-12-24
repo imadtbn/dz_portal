@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_from": "imadtbn/dz_portal main",
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-24",
   "records": [
     {
       "section_name": "صفحات البوابة",
@@ -3146,12 +3146,46 @@
         "القطاعات والخدمات والأدوات والإجراءات والإشعارات والفيديوهات"
       ],
       "status": "displayable"
+    },
+    {
+      "section_name": "الفيديوهات والشروحات",
+      "sector_name": null,
+      "title": "التسجيل في البوابة الوطنية للخدمات الرقمية DZDS",
+      "path": "pages/video/dzds-guide.html",
+      "content_type": "video",
+      "parent_sector_path": null,
+      "keywords": [
+        "التسجيل في البوابة الوطنية للخدمات الرقمية DZDS",
+        "إنشاء حساب dzds.dz",
+        "تسجيل الدخول إلى DZDS",
+        "الخدمات الحكومية الرقمية الجزائر",
+        "Dzair Digital Services",
+        "inscription DZDS",
+        "services numériques Algérie"
+      ],
+      "status": "displayable"
+    },
+    {
+      "section_name": "القطاعات والخدمات",
+      "sector_name": "المحافظة السامية للرقمنة",
+      "title": "البوابة الوطنية للخدمات الرقمية DZDS",
+      "path": "sectors/dzds.html",
+      "content_type": "sector",
+      "parent_sector_path": null,
+      "keywords": [
+        "البوابة الوطنية للخدمات الرقمية DZDS",
+        "Dzair Digital Services",
+        "الخدمات الحكومية الرقمية الجزائر",
+        "المحافظة السامية للرقمنة",
+        "بوابة dzds.dz"
+      ],
+      "status": "displayable"
     }
   ],
   "summary": {
-    "html_files_in_tree": 222,
-    "records": 222,
-    "displayable": 220,
+    "html_files_in_tree": 224,
+    "records": 224,
+    "displayable": 222,
     "excluded": 2,
     "duplicate_paths": 0,
     "missing_records": 0,
@@ -3166,9 +3200,9 @@
       "procedure": 13,
       "tool": 61,
       "tools-index": 1,
-      "video": 10,
+      "video": 11,
       "video-index": 1,
-      "sector": 83,
+      "sector": 84,
       "service": 30,
       "dynamic-service": 1
     },
@@ -3179,8 +3213,8 @@
       "الإشعارات": 11,
       "الإجراءات الرقمية": 13,
       "الأدوات الرقمية": 62,
-      "الفيديوهات والشروحات": 11,
-      "القطاعات والخدمات": 114
+      "الفيديوهات والشروحات": 12,
+      "القطاعات والخدمات": 115
     }
   },
   "validation": {
