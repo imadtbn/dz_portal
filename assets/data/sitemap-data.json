@@ -3167,17 +3167,23 @@
     },
     {
       "section_name": "القطاعات والخدمات",
-      "sector_name": "المحافظة السامية للرقمنة",
-      "title": "البوابة الوطنية للخدمات الرقمية DZDS",
+      "sector_name": "البوابة الوطنية للخدمات الرقمية DZDS",
+      "title": "البوابة الوطنية للخدمات الرقمية DZDS في الجزائر",
       "path": "sectors/dzds.html",
       "content_type": "sector",
       "parent_sector_path": null,
       "keywords": [
         "البوابة الوطنية للخدمات الرقمية DZDS",
-        "Dzair Digital Services",
+        "بوابة دزاير ديجيتال سيرفيس",
+        "الرابط الرسمي dzds.dz",
+        "التسجيل في DZDS",
         "الخدمات الحكومية الرقمية الجزائر",
+        "تطبيق DZDS",
         "المحافظة السامية للرقمنة",
-        "بوابة dzds.dz"
+        "Dzair Digital Services",
+        "portail national des services numériques",
+        "services publics numériques Algérie",
+        "inscription DZDS"
       ],
       "status": "displayable"
     }
