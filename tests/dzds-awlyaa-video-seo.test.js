@@ -81,7 +81,7 @@ test('video sitemap and video hub expose one matching entry for the SSO watch pa
     assert.ok(hub.includes('href="dzds-guide-registration.html"'));
     const hubData = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const list = hubData['@graph'].find((node) => node['@type'] === 'ItemList');
-    assert.equal(list.numberOfItems, 12);
+    assert.equal(list.numberOfItems, 13);
     assert.ok(list.itemListElement.some((item) => item.url === PAGE_URL));
 
     const sitemapData = JSON.parse(read('assets/data/sitemap-data.json'));
