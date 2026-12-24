@@ -97,4 +97,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run guide-specific regression tests
-        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js tests/video-index-ux.test.js tests/anpdp-otp-video-seo.test.js tests/naftal-video-date.test.js tests/video-embed-indexability.test.js tests/dzds-awlyaa-video-seo.test.js
+        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js tests/video-index-ux.test.js tests/anpdp-otp-video-seo.test.js tests/naftal-video-date.test.js tests/video-embed-indexability.test.js tests/dzds-awlyaa-video-seo.test.js tests/dzds-video-guide.test.js
