@@ -19,6 +19,7 @@ EXPECTED_WATCH_PAGES = [
     "dronet.mdn.html",
     "awlyaa-registration.html",
     "dzds-guide-registration.html",
+    "dzds-guide.html",
     "naftal-tyres.html",
     "markabatidz-registration.html",
     "e-declaration-registration.html",
@@ -88,7 +89,7 @@ def main() -> None:
         if not (PAGE.parent / src).resolve().is_file():
             fail(f"missing local image {src}")
 
-    print("validated video hub: seo=ok structured_data=ok ads=2 watch_pages=12 assets=ok sitemap=ok")
+    print("validated video hub: seo=ok structured_data=ok ads=2 watch_pages=14 assets=ok sitemap=ok")
 
 
 if __name__ == "__main__":
