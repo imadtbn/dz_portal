@@ -17,12 +17,12 @@ function jsonLd() {
 test('DZDS video page has a focused title, description, canonical and H1', () => {
     assert.match(html, /<title>التسجيل في البوابة الوطنية للخدمات الرقمية DZDS/);
     assert.match(html, /<meta name="description" content="[^"]{100,170}">/);
-    assert.match(html, new RegExp('<link rel="canonical" href="' + URL.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '">'));
+    assert.ok(html.includes('<link rel="canonical" href="' + URL + '">'));
     assert.match(html, /<h1>كيفية التسجيل في البوابة الوطنية للخدمات الرقمية DZDS<\\/h1>/);
 });
 
 test('primary Facebook video embed and VideoObject use the same reel', () => {
-    assert.match(html, /facebook\\.com\\/reel\\/1154574480871310/);
+    assert.ok(html.includes('facebook.com/reel/1154574480871310'));
     const graph = jsonLd()['@graph'];
     const video = graph.find((node) => node['@type'] === 'VideoObject');
     assert.ok(video);
@@ -38,12 +38,12 @@ test('guide navigation anchors resolve and obsolete Awlyaa-only copy is absent',
     const hrefs = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
     for (const href of hrefs) assert.ok(ids.includes(href), 'broken in-page link: ' + href);
     assert.doesNotMatch(html, /awlyaa-access-guide|ما المقصود بالدخول الموحد SSO|فضاء الأولياء عبر DZDS/);
-    assert.match(html, /id="dzds-register"/);
+    assert.ok(html.includes('id="dzds-register"'));
 });
 
 test('responsive player and existing AdSense units remain intact', () => {
     assert.match(html, /aspect-ratio:\\s*16\\s*\\/\\s*9/);
-    assert.match(html, /loading="eager"/);
+    assert.ok(html.includes('loading="eager"'));
     for (const slot of ['7867079394', '7319898418', '3143411927']) assert.ok(html.includes('data-ad-slot="' + slot + '"'));
     assert.equal((html.match(/data-ad-slot=/g) || []).length, 3);
     assert.ok(html.includes('ca-pub-5656416032906373'));
