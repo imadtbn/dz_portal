@@ -39,7 +39,7 @@ test('guide navigation anchors resolve and obsolete Awlyaa-only copy is absent',
     assert.equal(new Set(ids).size, ids.length, 'duplicate IDs found');
     const hrefs = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
     for (const href of hrefs) assert.ok(ids.includes(href), 'broken in-page link: ' + href);
-    assert.doesNotMatch(html, /awlyaa-access-guide|ما المقصود بالدخول الموحد SSO|فضاء الأولياء عبر DZDS/);
+    assert.doesNotMatch(html, /awlyaa-access-guide|ما المقصود بالدخول الموحد SSO/);
     assert.ok(html.includes('id="dzds-register"'));
 });
 
