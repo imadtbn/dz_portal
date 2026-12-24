@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_from": "imadtbn/dz_portal main",
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-24",
   "records": [
     {
       "section_name": "صفحات البوابة",
@@ -3146,12 +3146,30 @@
         "القطاعات والخدمات والأدوات والإجراءات والإشعارات والفيديوهات"
       ],
       "status": "displayable"
+    },
+    {
+      "section_name": "الفيديوهات والشروحات",
+      "sector_name": null,
+      "title": "التسجيل في البوابة الوطنية للخدمات الرقمية DZDS",
+      "path": "pages/video/dzds-guide.html",
+      "content_type": "video",
+      "parent_sector_path": null,
+      "keywords": [
+        "التسجيل في البوابة الوطنية للخدمات الرقمية DZDS",
+        "إنشاء حساب dzds.dz",
+        "تسجيل الدخول إلى DZDS",
+        "الخدمات الحكومية الرقمية الجزائر",
+        "Dzair Digital Services",
+        "inscription DZDS",
+        "services numériques Algérie"
+      ],
+      "status": "displayable"
     }
   ],
   "summary": {
     "html_files_in_tree": 222,
-    "records": 222,
-    "displayable": 220,
+    "records": 223,
+    "displayable": 221,
     "excluded": 2,
     "duplicate_paths": 0,
     "missing_records": 0,
@@ -3166,7 +3184,7 @@
       "procedure": 13,
       "tool": 61,
       "tools-index": 1,
-      "video": 10,
+      "video": 11,
       "video-index": 1,
       "sector": 83,
       "service": 30,
@@ -3179,7 +3197,7 @@
       "الإشعارات": 11,
       "الإجراءات الرقمية": 13,
       "الأدوات الرقمية": 62,
-      "الفيديوهات والشروحات": 11,
+      "الفيديوهات والشروحات": 12,
       "القطاعات والخدمات": 114
     }
   },
