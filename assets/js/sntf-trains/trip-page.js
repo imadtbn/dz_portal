@@ -158,10 +158,10 @@ $('photo-dialog').addEventListener('click',event=>{if(event.target===$('photo-di
 async function start(){
  try{
   const id=params.get('trip');
-  if(!id){$('trip-content').innerHTML='<div class="empty">اختر رحلة من <a href="sntf-trains.html#journey-planner">نتائج البحث</a> لعرض تفاصيلها.</div>';return}
+  if(!id){$('trip-content').innerHTML='<section class="trip-hero"><h1>تفاصيل رحلة قطار SNTF</h1><p class="loading">اختر رحلة من <a href="sntf-trains.html#journey-planner">نتائج البحث</a> لعرض تفاصيلها.</p></section>';return}
   const [sd,rd,td,cd,src,hd]=await Promise.all([read('stations','stations'),read('routes','routes'),read('trips','trips'),read('calendars','calendars'),read('sources','sources'),read('holidays','dates')]);
   trip=td.trips.find(t=>t.trip_id===id&&['source_transcribed','verified'].includes(t.data_status));
-  if(!trip){$('trip-content').innerHTML='<div class="empty">هذه الرحلة غير منشورة أو غير موجودة. <a href="sntf-trains.html#journey-planner">ابحث عن رحلة</a>.</div>';return}
+  if(!trip){$('trip-content').innerHTML='<section class="trip-hero"><h1>الرحلة غير متاحة</h1><p>هذه الرحلة غير منشورة أو غير موجودة. <a href="sntf-trains.html#journey-planner">ابحث عن رحلة</a>.</p></section>';return}
   stations=sd.stations;route=rd.routes.find(r=>r.id===trip.route_id);source=src.sources.find(s=>s.id===trip.source_id);
   calendars=cd.calendars;exceptions=cd.exceptions||[];holidays=hd.dates;complete=hd.complete===true;
   calendar=calendars.find(c=>c.id===trip.service_id);
@@ -171,6 +171,6 @@ async function start(){
   to=trip.stop_times.some(s=>s.station_id===params.get('to'))?params.get('to'):'';
   image=safeImage(source?.url)||safeImage(route?.schedule_image);
   render();
- }catch(error){$('trip-content').innerHTML='<div class="empty">تعذر تحميل تفاصيل الرحلة. <a href="sntf-trains.html">ارجع إلى منصة القطارات</a>.</div>';console.error('DZ Rail trip:',error)}
+ }catch(error){$('trip-content').innerHTML='<section class="trip-hero"><h1>تعذر تحميل تفاصيل الرحلة</h1><p>حدث خطأ أثناء تحميل البيانات. <a href="sntf-trains.html">ارجع إلى منصة القطارات</a>.</p></section>';console.error('DZ Rail trip:',error)}
 }
 start();
