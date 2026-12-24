@@ -22,7 +22,7 @@ test('DZDS sector page has unique, focused Arabic SEO metadata', () => {
     assert.ok(html.includes('<meta name="robots" content="index, follow'));
     assert.equal((html.match(/<meta name="description"/g) || []).length, 1);
     assert.equal((html.match(/<meta name="author"/g) || []).length, 1);
-    assert.equal((html.match(/<h1\\b/gi) || []).length, 1);
+    assert.equal((html.match(/<h1/gi) || []).length, 1);
     assert.ok(html.includes('البوابة الوطنية للخدمات الرقمية DZDS'));
 });
 
