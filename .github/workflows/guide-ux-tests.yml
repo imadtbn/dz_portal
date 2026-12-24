@@ -59,7 +59,7 @@ on:
       - 'pages/process/qassimatouka.html'
       - 'pages/process/apostille.html'
       - 'pages/video/awlyaa-registration.html'
-      - 'pages/video/dzds-guide-registration.html'
+      - 'pages/video/dzds-guide-registration.html'\n      - 'pages/video/dzds-guide.html'
       - 'sectors/awlyaa-education.html'
       - 'sectors/hcn.html'
       - 'assets/data/sitemap-data.json'
