@@ -3164,12 +3164,28 @@
         "services numériques Algérie"
       ],
       "status": "displayable"
+    },
+    {
+      "section_name": "القطاعات والخدمات",
+      "sector_name": "المحافظة السامية للرقمنة",
+      "title": "البوابة الوطنية للخدمات الرقمية DZDS",
+      "path": "sectors/dzds.html",
+      "content_type": "sector",
+      "parent_sector_path": null,
+      "keywords": [
+        "البوابة الوطنية للخدمات الرقمية DZDS",
+        "Dzair Digital Services",
+        "الخدمات الحكومية الرقمية الجزائر",
+        "المحافظة السامية للرقمنة",
+        "بوابة dzds.dz"
+      ],
+      "status": "displayable"
     }
   ],
   "summary": {
-    "html_files_in_tree": 223,
-    "records": 223,
-    "displayable": 221,
+    "html_files_in_tree": 224,
+    "records": 224,
+    "displayable": 222,
     "excluded": 2,
     "duplicate_paths": 0,
     "missing_records": 0,
@@ -3186,7 +3202,7 @@
       "tools-index": 1,
       "video": 11,
       "video-index": 1,
-      "sector": 83,
+      "sector": 84,
       "service": 30,
       "dynamic-service": 1
     },
@@ -3198,7 +3214,7 @@
       "الإجراءات الرقمية": 13,
       "الأدوات الرقمية": 62,
       "الفيديوهات والشروحات": 12,
-      "القطاعات والخدمات": 114
+      "القطاعات والخدمات": 115
     }
   },
   "validation": {
