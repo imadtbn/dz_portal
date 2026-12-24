@@ -35,7 +35,7 @@ test('primary Facebook video embed and VideoObject use the same reel', () => {
 });
 
 test('guide navigation anchors resolve and obsolete Awlyaa-only copy is absent', () => {
-    const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+    const ids = [...html.matchAll(/id="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(ids).size, ids.length, 'duplicate IDs found');
     const hrefs = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
     for (const href of hrefs) assert.ok(ids.includes(href), 'broken in-page link: ' + href);
