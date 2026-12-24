@@ -1,0 +1,59 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { test } = require('node:test');
+
+const ROOT = path.resolve(__dirname, '..');
+const PAGE = path.join(ROOT, 'pages/video/dzds-guide.html');
+const URL = 'https://imadtbn.github.io/dz_portal/pages/video/dzds-guide.html';
+const html = fs.readFileSync(PAGE, 'utf8');
+
+function jsonLd() {
+    const match = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+    assert.ok(match, 'JSON-LD block should exist');
+    return JSON.parse(match[1]);
+}
+
+test('DZDS video page has a focused title, description, canonical and H1', () => {
+    assert.match(html, /<title>التسجيل في البوابة الوطنية للخدمات الرقمية DZDS/);
+    assert.match(html, /<meta name="description" content="[^"]{100,170}">/);
+    assert.match(html, new RegExp('<link rel="canonical" href="' + URL.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '">'));
+    assert.match(html, /<h1>كيفية التسجيل في البوابة الوطنية للخدمات الرقمية DZDS<\\/h1>/);
+});
+
+test('primary Facebook video embed and VideoObject use the same reel', () => {
+    assert.match(html, /facebook\\.com\\/reel\\/1154574480871310/);
+    const graph = jsonLd()['@graph'];
+    const video = graph.find((node) => node['@type'] === 'VideoObject');
+    assert.ok(video);
+    assert.match(video.contentUrl, /1154574480871310/);
+    assert.match(video.embedUrl, /1154574480871310/);
+    assert.equal(video.mainEntityOfPage['@id'], URL + '#webpage');
+    assert.ok(video.thumbnailUrl[0].endsWith('/assets/images/dzds.png'));
+});
+
+test('guide navigation anchors resolve and obsolete Awlyaa-only copy is absent', () => {
+    const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(new Set(ids).size, ids.length, 'duplicate IDs found');
+    const hrefs = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+    for (const href of hrefs) assert.ok(ids.includes(href), 'broken in-page link: ' + href);
+    assert.doesNotMatch(html, /awlyaa-access-guide|ما المقصود بالدخول الموحد SSO|فضاء الأولياء عبر DZDS/);
+    assert.match(html, /id="dzds-register"/);
+});
+
+test('responsive player and existing AdSense units remain intact', () => {
+    assert.match(html, /aspect-ratio:\\s*16\\s*\\/\\s*9/);
+    assert.match(html, /loading="eager"/);
+    for (const slot of ['7867079394', '7319898418', '3143411927']) assert.ok(html.includes('data-ad-slot="' + slot + '"'));
+    assert.equal((html.match(/data-ad-slot=/g) || []).length, 3);
+    assert.ok(html.includes('ca-pub-5656416032906373'));
+});
+
+test('video sitemap and library contain the DZDS watch page exactly once', () => {
+    const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+    const hub = fs.readFileSync(path.join(ROOT, 'pages/video/index.html'), 'utf8');
+    assert.equal(sitemap.split(URL).length - 1, 1);
+    assert.ok(hub.includes(URL));
+    const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/sitemap-data.json'), 'utf8'));
+    assert.ok(data.records.some((record) => record.path === 'pages/video/dzds-guide.html'));
+});
