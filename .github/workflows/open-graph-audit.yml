@@ -19,6 +19,9 @@ on:
       - 'assets/data/sitemap-data.json'
       - 'scripts/audit_open_graph.js'
       - 'tests/dzds-sector-seo.test.js'
+      - 'tests/keyword-catalog.test.js'
+      - 'seo/keyword-catalog.json'
+      - 'scripts/build_keyword_catalog.py'
       - 'package.json'
       - '.github/workflows/open-graph-audit.yml'
   workflow_dispatch:
