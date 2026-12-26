@@ -4,9 +4,22 @@
   xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://imadtbn.github.io/dz_portal/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/pages/video/anem-registration.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/amem.png</video:thumbnail_loc>
+      <video:title>طريقة التسجيل في منحة البطالة والبحث عن عمل في الجزائر</video:title>
+      <video:description>شرح مرئي لطريقة التسجيل في منحة البطالة والبحث عن عمل في الجزائر.</video:description>
+      <video:publication_date>2026-12-25</video:publication_date>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1972295413747229&amp;show_text=false</video:player_loc>
+    </video:video>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/apostille-registration.html</loc>
@@ -2659,7 +2672,7 @@
     <priority>0.8</priority>
   </url>
 
-    <url>
+  <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/dzds-guide-registration.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
@@ -2667,7 +2680,8 @@
     <video:video>
       <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/og-awlyaa-education.jpg</video:thumbnail_loc>
       <video:title>الدخول إلى فضاء الأولياء عبر DZDS باستخدام الدخول الموحد SSO</video:title>
-      <video:description>شرح الوصول إلى فضاء الأولياء عبر البوابة الوطنية للخدمات الرقمية DZDS باستخدام الدخول الموحد SSO، مع توضيح مسار الدخول المباشر عبر منصة وزارة التربية الوطنية.</video:description>
+      <video:description>شرح الوصول إلى فضاء الأولياء عبر البوابة الوطنية للخدمات الرقمية DZDS
+        باستخدام الدخول الموحد SSO، مع توضيح مسار الدخول المباشر عبر منصة وزارة التربية الوطنية.</video:description>
       <video:publication_date>2026-12-23</video:publication_date>
       <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1703859208069564&amp;show_text=false</video:player_loc>
     </video:video>
@@ -2765,7 +2779,8 @@
     <video:video>
       <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/dzds.png</video:thumbnail_loc>
       <video:title>التسجيل في البوابة الوطنية للخدمات الرقمية DZDS</video:title>
-      <video:description>شرح مرئي للتعرف على البوابة الوطنية للخدمات الرقمية DZDS وطريقة إنشاء الحساب وتسجيل الدخول واستكشاف الخدمات الرقمية المتاحة.</video:description>
+      <video:description>شرح مرئي للتعرف على البوابة الوطنية للخدمات الرقمية DZDS وطريقة إنشاء
+        الحساب وتسجيل الدخول واستكشاف الخدمات الرقمية المتاحة.</video:description>
       <video:publication_date>2026-08-19</video:publication_date>
       <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1154574480871310&amp;width=1280&amp;show_text=false&amp;height=720</video:player_loc>
     </video:video>
