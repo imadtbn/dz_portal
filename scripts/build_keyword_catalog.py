@@ -89,7 +89,7 @@ def extract(path,previous):
     old=previous.get(relative,{})
     services=extract_services(soup)
     headings=[clean(node.get_text(" ",strip=True)) for node in soup.select("main h1, main h2, main h3, main h4, .sector-title, .service-title")[:24]]
-    candidates=list(old.get("keywords",[]))+ALIASES.get(Path(relative).stem,[])
+    candidates=ALIASES.get(Path(relative).stem,[])+list(old.get("keywords",[]))
     if Path(relative).parent.name in {"bank","assurance"}: candidates+=ALIASES[Path(relative).parent.name]
     candidates += [name,title_name,category_for(relative)]+services+headings
     keywords,seen=[],set()
