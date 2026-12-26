@@ -7,6 +7,9 @@ on:
       - 'assets/data/sitemap-data.json'
       - 'scripts/audit_open_graph.js'
       - 'tests/dzds-sector-seo.test.js'
+      - 'tests/keyword-catalog.test.js'
+      - 'seo/keyword-catalog.json'
+      - 'scripts/build_keyword_catalog.py'
       - 'package.json'
       - '.github/workflows/open-graph-audit.yml'
   push:
@@ -16,6 +19,9 @@ on:
       - 'assets/data/sitemap-data.json'
       - 'scripts/audit_open_graph.js'
       - 'tests/dzds-sector-seo.test.js'
+      - 'tests/keyword-catalog.test.js'
+      - 'seo/keyword-catalog.json'
+      - 'scripts/build_keyword_catalog.py'
       - 'package.json'
       - '.github/workflows/open-graph-audit.yml'
   workflow_dispatch:
@@ -37,6 +43,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Run Open Graph audit
         run: npm run audit
+      - name: Run complete keyword catalog regression tests
+        run: node --test tests/keyword-catalog.test.js
       - name: Run DZDS sector SEO regression tests
         run: node --test tests/dzds-sector-seo.test.js
       - name: Upload audit reports
