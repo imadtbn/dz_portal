@@ -11,6 +11,8 @@ on:
       - 'pages/video/anpdp-ota-protection.html'
       - 'pages/video/naftal-tyres.html'
       - 'pages/video/awlyaa-registration.html'
+      - 'pages/video/anem-registration.html'
+      - 'tests/anem-video-mobile-layout.test.js'
       - 'pages/video/dzds-guide.html'
       - 'pages/video/dzds-guide-registration.html'
       - 'pages/video/apostille-registration.html'
