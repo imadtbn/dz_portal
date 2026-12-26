@@ -13,6 +13,8 @@ on:
       - 'pages/video/awlyaa-registration.html'
       - 'pages/video/anem-registration.html'
       - 'tests/anem-video-mobile-layout.test.js'
+      - 'pages/video/anem-registration.html'
+      - 'tests/anem-video-mobile-layout.test.js'
       - 'pages/video/dzds-guide.html'
       - 'pages/video/dzds-guide-registration.html'
       - 'pages/video/apostille-registration.html'
@@ -52,6 +54,8 @@ on:
       - 'pages/video/anpdp-ota-protection.html'
       - 'pages/video/naftal-tyres.html'
       - 'pages/video/awlyaa-registration.html'
+      - 'pages/video/anem-registration.html'
+      - 'tests/anem-video-mobile-layout.test.js'
       - 'pages/video/dzds-guide.html'
       - 'pages/video/dzds-guide-registration.html'
       - 'pages/video/apostille-registration.html'
@@ -101,4 +105,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run guide-specific regression tests
-        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js tests/video-index-ux.test.js tests/anpdp-otp-video-seo.test.js tests/naftal-video-date.test.js tests/video-embed-indexability.test.js tests/dzds-awlyaa-video-seo.test.js tests/dzds-video-guide.test.js
+        run: node --test tests/guide-ux.test.js tests/process-page-styles.test.js tests/video-index-ux.test.js tests/anpdp-otp-video-seo.test.js tests/naftal-video-date.test.js tests/video-embed-indexability.test.js tests/dzds-awlyaa-video-seo.test.js tests/dzds-video-guide.test.js tests/anem-video-mobile-layout.test.js
