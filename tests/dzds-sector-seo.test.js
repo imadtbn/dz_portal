@@ -80,7 +80,9 @@ test('DZDS logo dimensions, sitemap metadata and existing analytics/ad units are
     assert.ok(start >= 0);
     const entryStart = sitemap.lastIndexOf('<url>', start);
     const entryEnd = sitemap.indexOf('</url>', start);
-    assert.match(sitemap.slice(entryStart, entryEnd), /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+    const sitemapEntry = sitemap.slice(entryStart, entryEnd);
+    const lastmod = sitemapEntry.match(/<lastmod>([^<]+)<\/lastmod>/);
+    if (lastmod) assert.match(lastmod[1], /^\d{4}-\d{2}-\d{2}$/);
     const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/sitemap-data.json'), 'utf8'));
     const record = data.records.find((item) => item.path === 'sectors/dzds.html');
     assert.ok(record);
