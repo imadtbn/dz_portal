@@ -32,7 +32,7 @@ test('each catalog record contains useful, normalized and page-specific keywords
     for (const record of records) {
         assert.ok(record.title && record.sector && record.category, record.path + ': title, sector and category are required');
         assert.ok(Array.isArray(record.keywords) && record.keywords.length >= 4, record.path + ': at least four useful keywords are required');
-        assert.ok(Array.isArray(record.services), record.path + ': services must be an array');
+        assert.ok(Array.isArray(record.services) && record.services.length > 0, record.path + ': at least one service phrase is required');
         const normalized = record.keywords.map((word) => word.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim().toLocaleLowerCase());
         assert.equal(new Set(normalized).size, normalized.length, record.path + ': duplicate normalized keywords');
         assert.ok(record.keywords.some((word) => !generic.has(word.trim())), record.path + ': only generic keywords were found');
