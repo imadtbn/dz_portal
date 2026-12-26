@@ -12,7 +12,7 @@ GENERIC = {"تطبيقات", "خدمات عن بعد", "خدمات الاتصا�
 ALIASES = {
 "wassit":["وسيط الجمهورية","بوابة وسيط الجمهورية","إيداع عريضة","تقديم عريضة إلكترونية","متابعة عريضة","شكوى ضد إدارة عمومية","تظلم إداري","wassit.dz","Médiateur de la République","dépôt de requête","suivi de réclamation"],
 "ostadna":["أستاذنا التعليمية","منصة أستاذنا","فروض واختبارات","حساب المعدل","تقييم المكتسبات","ملخصات الدروس","مذكرات الأستاذ","Ostadna"],
-"dzds":["البوابة الوطنية للخدمات الرقمية","دزاير ديجيتال سيرفيس","DZDS","Dzair Digital Services","الخدمات الحكومية الرقمية","portail national des services numériques"],
+"dzds":["البوابة الوطنية للخدمات الرقمية","التسجيل في البوابة الوطنية للخدمات الرقمية","الدخول إلى البوابة الوطنية للخدمات الرقمية","بوابة DZDS الجزائرية","دزاير ديجيتال سيرفيس","DZDS","Dzair Digital Services","الخدمات الحكومية الرقمية","portail national des services numériques"],
 "dzds-guide-registration":["التسجيل في DZDS","إنشاء حساب DZDS","كيفية التسجيل في البوابة الوطنية للخدمات الرقمية","تفعيل حساب DZDS","inscription DZDS","création compte DZDS"],
 "mtpib":["وزارة الأشغال العمومية والمنشآت القاعدية","شهادة التأهيل والتصنيف المهني","اعتماد مكاتب الدراسات","رخصة شبكة الطرق","محاكي التصنيف","qualification et classification professionnelle"],
 "mvet.gov":["التكوين المهني في الجزائر","التسجيل في التكوين المهني","منصة مهنتي","الدخول التكويني","الامتحانات المهنية","formation professionnelle Algérie","inscription formation professionnelle"],
