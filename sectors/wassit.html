@@ -118,6 +118,8 @@
         .sector-hero .hero-content > .dz-share-slot.dz-share-in-hero {
             position: relative;
             inset: auto;
+            grid-column: 1 / -1;
+            justify-self: stretch;
             width: 100%;
             margin: 14px auto 8px;
             justify-content: center;
@@ -179,7 +181,7 @@
         </div>
     </nav>
 
-    <!-- Hero -->
+    <!-- Hero: مطابق لبنية صفحات القطاعات -->
     <section class="sector-hero">
         <div class="hero-content">
             <div class="hero-text">
@@ -189,15 +191,23 @@
                 </h2>
                 <p>منصة رسمية تتيح للمواطنين إيداع العرائض والانشغالات المرتبطة بسير الإدارات والمرافق العمومية، والتواصل مع هيئة وسيط الجمهورية ومتابعة مآل الملفات عبر الإنترنت.</p>
                 <div class="hero-stats" aria-label="خدمات البوابة">
-                    <div class="hero-stat"><div class="hero-stat-number"><i class="fas fa-file-pen" aria-hidden="true"></i></div><div class="hero-stat-label">إيداع عريضة</div></div>
-                    <div class="hero-stat"><div class="hero-stat-number"><i class="fas fa-list-check" aria-hidden="true"></i></div><div class="hero-stat-label">متابعة الملف</div></div>
-                    <div class="hero-stat"><div class="hero-stat-number"><i class="fas fa-lightbulb" aria-hidden="true"></i></div><div class="hero-stat-label">إرسال اقتراح</div></div>
-                </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">03</div>
+                        <div class="hero-stat-label">خدمات رقمية</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">10/10</div>
+                        <div class="hero-stat-label">استجابة فورية</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">24/7</div>
+                        <div class="hero-stat-label">إمكانية الوصول</div>
+                    </div>
                 </div>
             </div>
             <div class="hero-visual">
                 <img src="../assets/images/wassit.png" alt="شعار هيئة وسيط الجمهورية الجزائرية" class="hero-icon"
-                    loading="eager" width="240" height="240" decoding="async" fetchpriority="high">
+                    loading="eager" width="450" height="377" decoding="async" fetchpriority="high">
             </div>
         </div>
     </section>
