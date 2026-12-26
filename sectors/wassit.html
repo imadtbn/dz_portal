@@ -113,27 +113,21 @@
             .wassit-disclaimer { font-size:.92rem; }
         }
 
-        /* Desktop share control: align to the physical left edge of the hero. */
+        /* Share control follows the shared desktop centering rules from dz-share.css.
+           Keep it in normal flow so it stays centered and never overlaps hero stats. */
         .sector-hero .hero-content > .dz-share-slot.dz-share-in-hero {
-            position: absolute;
-            left: 0;
-            right: auto;
-            bottom: 0;
-            top: auto;
-            width: auto;
-            margin: 0;
-            justify-content: flex-start;
-            align-self: auto;
-            z-index: 5;
+            position: relative;
+            inset: auto;
+            width: 100%;
+            margin: 14px auto 8px;
+            justify-content: center;
+            align-self: center;
+            z-index: 1;
         }
         .wassit-video-link .service-icon { background:#f3e5f5; color:#7b1fa2; }
         .wassit-video-link .service-arrow { color:#7b1fa2; opacity:1; }
         @media (max-width:1024px) {
             .sector-hero .hero-content > .dz-share-slot.dz-share-in-hero {
-                position: relative;
-                left: auto;
-                right: auto;
-                bottom: auto;
                 width: 100%;
                 margin: 14px 0 8px;
                 justify-content: center;
