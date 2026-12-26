@@ -44,7 +44,7 @@ test('new and recently expanded services have their search intents represented',
     const required = {
         'sectors/wassit.html': ['وسيط الجمهورية', 'إيداع عريضة', 'wassit.dz'],
         'sectors/ostadna.html': ['أستاذنا التعليمية', 'حساب المعدل'],
-        'sectors/dzds.html': ['البوابة الوطنية للخدمات الرقمية', 'DZDS'],
+        'sectors/dzds.html': ['البوابة الوطنية للخدمات الرقمية', 'التسجيل في البوابة الوطنية للخدمات الرقمية', 'الدخول إلى البوابة الوطنية للخدمات الرقمية', 'DZDS'],
         'sectors/dzds-guide-registration.html': ['التسجيل في DZDS', 'inscription DZDS'],
         'sectors/mtpib.html': ['شهادة التأهيل والتصنيف المهني'],
         'sectors/mvet.gov.html': ['التكوين المهني في الجزائر', 'منصة مهنتي'],
