@@ -112,6 +112,27 @@
             .wassit-services .service-info { min-width:0; overflow-wrap:anywhere; }
             .wassit-disclaimer { font-size:.92rem; }
         }
+
+        /* Share control follows the shared desktop centering rules from dz-share.css.
+           Keep it in normal flow so it stays centered and never overlaps hero stats. */
+        .sector-hero .hero-content > .dz-share-slot.dz-share-in-hero {
+            position: relative;
+            inset: auto;
+            width: 100%;
+            margin: 14px auto 8px;
+            justify-content: center;
+            align-self: center;
+            z-index: 1;
+        }
+        .wassit-video-link .service-icon { background:#f3e5f5; color:#7b1fa2; }
+        .wassit-video-link .service-arrow { color:#7b1fa2; opacity:1; }
+        @media (max-width:1024px) {
+            .sector-hero .hero-content > .dz-share-slot.dz-share-in-hero {
+                width: 100%;
+                margin: 14px 0 8px;
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 
@@ -196,6 +217,10 @@
                 <i class="fas fa-book-open" aria-hidden="true"></i>
                 <span>دليل الاستخدام</span>
             </a>
+            <a href="#video-guide-entry" class="quick-link">
+                <i class="fas fa-circle-play" aria-hidden="true"></i>
+                <span>الشرح المرئي</span>
+            </a>
         </div>
     </div>
 
@@ -224,6 +249,12 @@
                         <a href="#wasite-guide" class="quick-link">
                             <i class="fas fa-book-open" aria-hidden="true"></i>
                             <span>دليل الاستخدام</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#video-guide-entry" class="quick-link">
+                            <i class="fas fa-circle-play" aria-hidden="true"></i>
+                            <span>الشرح المرئي</span>
                         </a>
                     </li>
                 </ul>
@@ -290,6 +321,11 @@
                         <div class="service-info"><h4>تقديم اقتراح</h4><span class="service-name-fr" lang="fr" dir="ltr">Soumettre une suggestion</span><p>إرسال اقتراح عبر المساحة المخصصة لذلك في البوابة الرسمية.</p></div>
                         <i class="fas fa-arrow-up-right-from-square service-arrow" aria-hidden="true"></i>
                     </a>
+                    <a href="#video-guide-entry" class="service-item wassit-video-link">
+                        <div class="service-icon"><i class="fas fa-video" aria-hidden="true"></i></div>
+                        <div class="service-info"><h4>الشرح المرئي: فتح حساب وإيداع عريضة</h4><span class="service-name-fr" lang="fr" dir="ltr">Guide vidéo : création de compte et dépôt d’une requête</span><p>انتقل إلى قسم الشرح المرئي؛ ستتم إضافة الفيديو التوضيحي لاحقًا.</p></div>
+                        <i class="fas fa-circle-play service-arrow" aria-hidden="true"></i>
+                    </a>
                 </div>
             </section>
 
@@ -325,6 +361,23 @@
                 <ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-h9-h+8-jr+r8"
                     data-ad-client="ca-pub-5656416032906373" data-ad-slot="8546947691"></ins>
             </div>
+
+            <!-- قسم الشرح المرئي: تُربط صفحة الفيديو عند تجهيزها -->
+            <section class="section-card video-guide-entry" id="video-guide-entry" aria-labelledby="video-guide-entry-title">
+                <div class="section-header-card">
+                    <h2 class="section-title" id="video-guide-entry-title">
+                        <i class="fas fa-circle-play" aria-hidden="true"></i> الشرح المرئي لخدمات وسيط الجمهورية
+                    </h2>
+                </div>
+                <a class="service-item wassit-video-link" href="../pages/video/wassit-registration.html">
+                    <div class="service-icon"><i class="fas fa-video" aria-hidden="true"></i></div>
+                    <div class="service-info">
+                        <h3>شرح طريقة فتح حساب وإيداع عريضة أو شكوى أو تظلم</h3>
+                        <p>سيتم ربط هذا القسم بصفحة الشرح المرئي التفصيلي لاحقًا. احتفظ بالرابط للعودة إليه عند نشر الفيديو.</p>
+                    </div>
+                    <i class="fas fa-chevron-left service-arrow" aria-hidden="true"></i>
+                </a>
+            </section>
 
             <!-- دليل استخدام بوابة وسيط الجمهورية -->
             <section class="phase5-guide" id="wasite-guide" aria-labelledby="wassit-guide-title">
