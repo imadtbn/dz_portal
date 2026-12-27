@@ -16,7 +16,7 @@ function graph() {
     return JSON.parse(html.slice(start + marker.length, end))['@graph'];
 }
 function meta(key) {
-    const match = html.match(new RegExp('<meta (?:property|name)="' + key + '" content="([^"]*)"'));
+    const match = html.match(new RegExp('<meta (?:property|name)="' + key + '"\\s+content="([^"]*)"'));
     return match && match[1];
 }
 
