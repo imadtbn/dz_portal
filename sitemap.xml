@@ -35,6 +35,19 @@
     </video:video>
   </url>
   <url>
+    <loc>https://imadtbn.github.io/dz_portal/pages/video/activation-paiement.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/poste.png</video:thumbnail_loc>
+      <video:title>تفعيل الدفع عبر الإنترنت بالبطاقة الذهبية من الشباك الآلي | بريد الجزائر</video:title>
+      <video:description>شرح خطوات تفعيل الدفع عبر الإنترنت لبطاقة Edahabia من موزع بريد الجزائر: إدخال البطاقة والرقم السري، اختيار خدمات النقال، إدخال رقم الهاتف والتحقق من البيانات وتأكيد العملية.</video:description>
+      <video:publication_date>2026-12-26</video:publication_date>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1783464869964605&amp;width=1280&amp;show_text=false&amp;height=720</video:player_loc>
+    </video:video>
+  </url>
+  <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/apostille-registration.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
