@@ -129,6 +129,11 @@ def add_video(node: ET.Element, soup: BeautifulSoup) -> None:
     for key, value in (("thumbnail_loc", thumbnail), ("title", data.get("name")), ("description", data.get("description"))):
         if value:
             ET.SubElement(video, q(VIDEO, key)).text = str(value)
+    upload_date = data.get("uploadDate")
+    if upload_date:
+        publication_date = str(upload_date)[:10]
+        if len(publication_date) == 10:
+            ET.SubElement(video, q(VIDEO, "publication_date")).text = publication_date
     player = data.get("embedUrl") or data.get("contentUrl")
     if player:
         item = ET.SubElement(video, q(VIDEO, "player_loc"), {"allow_embed": "yes"})
