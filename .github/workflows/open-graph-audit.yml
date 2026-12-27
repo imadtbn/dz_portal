@@ -7,6 +7,7 @@ on:
       - 'assets/data/sitemap-data.json'
       - 'scripts/audit_open_graph.js'
       - 'tests/dzds-sector-seo.test.js'
+      - 'tests/wassit-sector-seo.test.js'
       - 'tests/keyword-catalog.test.js'
       - 'seo/keyword-catalog.json'
       - 'scripts/build_keyword_catalog.py'
@@ -47,6 +48,8 @@ jobs:
         run: node --test tests/keyword-catalog.test.js
       - name: Run DZDS sector SEO regression tests
         run: node --test tests/dzds-sector-seo.test.js
+      - name: Run Wassit sector SEO regression tests
+        run: node --test tests/wassit-sector-seo.test.js
       - name: Upload audit reports
         uses: actions/upload-artifact@v4
         with:
