@@ -330,3 +330,31 @@
 @media(prefers-reduced-motion:reduce){
  .video-watch-section *,.video-watch-article *,.video-guide *{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Mobile Facebook Reels: use a tall, edge-to-edge player so portrait video
+   occupies the available phone screen instead of being letterboxed. */
+.video-watch-player--reel {
+    aspect-ratio: 16 / 9;
+}
+@media (max-width: 720px) {
+    .video-watch-player.video-watch-player--reel {
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        aspect-ratio: 9 / 16;
+        background-color: #071f18;
+        border-radius: 12px;
+    }
+    .video-watch-player.video-watch-player--reel > iframe,
+    .video-watch-player.video-watch-player--reel > .video-primary-embed {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: contain;
+    }
+}
+@media (max-width: 380px) {
+    .video-watch-player.video-watch-player--reel {
+        border-radius: 8px;
+    }
+}
