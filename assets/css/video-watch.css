@@ -330,3 +330,39 @@
 @media(prefers-reduced-motion:reduce){
  .video-watch-section *,.video-watch-article *,.video-guide *{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Full-width mobile video treatment for service tutorial pages.
+   The figure's browser-default inline margins and article padding used to
+   shrink the actual player on narrow screens. Break the player out to the
+   viewport edges while retaining the shared 16:9 Dronet player proportions. */
+.video-watch-media--fullbleed {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 18px 0;
+}
+.video-watch-media--fullbleed .video-watch-player {
+    width: 100%;
+    max-width: 100%;
+}
+@media (max-width: 720px) {
+    .video-watch-media--fullbleed {
+        width: 100vw;
+        max-width: 100vw;
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+    }
+    .video-watch-media--fullbleed .video-watch-player {
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+        border-radius: 0;
+    }
+    .video-watch-media--fullbleed .video-watch-player > iframe,
+    .video-watch-media--fullbleed .video-watch-player > .video-primary-embed {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+    }
+}
