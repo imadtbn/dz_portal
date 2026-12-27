@@ -71,7 +71,7 @@ test('thumbnail is a stable 16:9 SVG and player iframe is lazy-loaded', () => {
     assert.ok(svg.includes('شرح إيداع عريضة'));
     assert.ok(html.includes('wassit-video-thumbnail.svg'));
     assert.match(html, /<iframe class="video-primary-embed"[\s\S]*?loading="lazy"/);
-    assert.ok(html.includes('width="1280" height="720"'));
+    assert.ok(html.includes('width="560" height="315"'));
     assert.ok(html.includes('strict-origin-when-cross-origin'));
 });
 
@@ -92,14 +92,14 @@ test('video library includes Wassit with matching visible card and structured li
     const match = hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(match);
     const list = JSON.parse(match[1])['@graph'].find(node => node['@type'] === 'ItemList');
-    assert.equal(list.numberOfItems, 15);
-    assert.equal(list.itemListElement.length, 15);
+    assert.equal(list.numberOfItems, 18);
+    assert.equal(list.itemListElement.length, 18);
     assert.ok(list.itemListElement.some(item => item.url === PAGE_URL));
-    assert.equal((hub.match(/<article class="video-index-card">/g) || []).length, 14);
+    assert.equal((hub.match(/<article class="video-index-card">/g) || []).length, 17);
     const mediaLinks = [...hub.matchAll(/class="(?:video-index-featured-media|video-index-card-media)" href="([^"]+)"/g)].map(match => match[1]);
-    assert.equal(mediaLinks.length, 15);
-    assert.equal(new Set(mediaLinks).size, 15);
-    assert.ok(hub.includes('<strong data-video-count aria-live="polite">15</strong>'));
+    assert.equal(mediaLinks.length, 18);
+    assert.equal(new Set(mediaLinks).size, 18);
+    assert.ok(hub.includes('<strong data-video-count aria-live="polite">18</strong>'));
 });
 
 test('video sitemap matches VideoObject and rebuild logic refreshes stale metadata', () => {
