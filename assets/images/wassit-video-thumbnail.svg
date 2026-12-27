@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">شرح إيداع عريضة لدى وسيط الجمهورية</title>
+  <desc id="desc">صورة مصغرة تعليمية خضراء وذهبية توضح خطوات إنشاء حساب وتقديم طلب ومتابعة ملف لدى وسيط الجمهورية.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#063b2c"/>
+      <stop offset="1" stop-color="#0d7650"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0cb72"/>
+      <stop offset="1" stop-color="#c18b28"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#00251a" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" rx="32" fill="url(#bg)"/>
+  <circle cx="1130" cy="80" r="330" fill="#d9a83d" opacity=".12"/>
+  <circle cx="130" cy="700" r="300" fill="#ffffff" opacity=".045"/>
+  <rect x="18" y="18" width="1244" height="684" rx="28" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>
+  <rect x="90" y="110" width="330" height="66" rx="24" fill="url(#gold)"/>
+  <text x="255" y="153" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="Tajawal, Noto Sans Arabic, Arial, sans-serif" font-size="30" font-weight="700" fill="#123f2d">دليل مرئي</text>
+  <text x="690" y="322" text-anchor="end" direction="rtl" unicode-bidi="plaintext" font-family="Tajawal, Noto Sans Arabic, Arial, sans-serif" font-size="66" font-weight="800" fill="#ffffff">شرح إيداع عريضة</text>
+  <text x="690" y="414" text-anchor="end" direction="rtl" unicode-bidi="plaintext" font-family="Tajawal, Noto Sans Arabic, Arial, sans-serif" font-size="62" font-weight="800" fill="#f0cb72">لدى وسيط الجمهورية</text>
+  <rect x="90" y="490" width="600" height="5" rx="2.5" fill="url(#gold)"/>
+  <text x="690" y="560" text-anchor="end" direction="rtl" unicode-bidi="plaintext" font-family="Tajawal, Noto Sans Arabic, Arial, sans-serif" font-size="31" fill="#edf6ef">إنشاء حساب، تقديم الطلب، متابعة الملف</text>
+  <text x="690" y="630" text-anchor="end" direction="rtl" unicode-bidi="plaintext" font-family="Tajawal, Noto Sans Arabic, Arial, sans-serif" font-size="24" fill="#c6ddce">البوابة الجزائرية للخدمات الرقمية</text>
+  <g filter="url(#shadow)">
+    <rect x="760" y="92" width="400" height="536" rx="42" fill="#ffffff" fill-opacity=".10" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
+    <rect x="855" y="165" width="210" height="345" rx="26" fill="#fbfdfb"/>
+    <path d="M1000 165v65h65" fill="#e3f0e7"/>
+    <rect x="895" y="205" width="70" height="70" rx="18" fill="#176b45"/>
+    <path d="M913 241l15 15 28-32" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="895" y="320" width="145" height="10" rx="5" fill="#8da99a"/>
+    <rect x="895" y="360" width="145" height="10" rx="5" fill="#8da99a"/>
+    <rect x="895" y="400" width="105" height="10" rx="5" fill="#8da99a"/>
+    <circle cx="978" cy="480" r="43" fill="#c89531" stroke="#ffffff" stroke-width="6"/>
+    <path d="M959 480l14 14 26-30" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="870" cy="515" r="85" fill="#ffffff" stroke="#e3bb61" stroke-width="8"/>
+    <path d="M850 472l0 86 72-43z" fill="#07583b"/>
+  </g>
+</svg>

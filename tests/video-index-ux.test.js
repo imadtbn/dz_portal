@@ -65,8 +65,8 @@ test('video library structured data describes a CollectionPage and its watch-pag
     assert.ok(collection);
     assert.equal(collection.url, 'https://imadtbn.github.io/dz_portal/pages/video/');
     assert.ok(list);
-    assert.equal(list.numberOfItems, 13);
-    assert.equal(list.itemListElement.length, 13);
+    assert.equal(list.numberOfItems, 15);
+    assert.equal(list.itemListElement.length, 15);
     assert.ok(list.itemListElement.some((item) => item.url.endsWith('/dzds-guide-registration.html')));
     assert.ok(list.itemListElement.some((item) => item.url.endsWith('/dzds-guide.html')));
     assert.ok(list.itemListElement.every((item) => item.url.startsWith('https://imadtbn.github.io/dz_portal/pages/video/')));
