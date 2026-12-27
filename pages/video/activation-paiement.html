@@ -263,6 +263,17 @@
             line-height: 1.9;
         }
 
+        /* Three clear steps on desktop, then two columns on tablets and one on phones. */
+        #poste-guide .p5-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        @media (max-width: 900px) {
+            #poste-guide .p5-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
         .hero-stat-number i {
             font-size: 1.45rem;
         }
@@ -275,6 +286,10 @@
             .poste-services .service-info {
                 min-width: 0;
                 overflow-wrap: anywhere;
+            }
+
+            #poste-guide .p5-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
 
             .poste-disclaimer {
@@ -374,7 +389,7 @@
 
                 <div class="p5-grid">
                     <article class="p5-card">
-                        <h3><i class="fas fa-credit-card" aria-hidden="true"></i>1. إدخال البطاقة والرقم السري</h3>
+                        <h4><i class="fas fa-credit-card" aria-hidden="true"></i>1. إدخال البطاقة والرقم السري</h4>
                         <ul>
                             <li>توجّه إلى موزع آلي تابع لبريد الجزائر وأدخل بطاقة Edahabia.</li>
                             <li>اختر لغة العرض المناسبة.</li>
@@ -382,7 +397,7 @@
                         </ul>
                     </article>
                     <article class="p5-card">
-                        <h3><i class="fas fa-mobile-screen-button" aria-hidden="true"></i>2. اختيار خدمة الدفع عبر الإنترنت</h3>
+                        <h4><i class="fas fa-mobile-screen-button" aria-hidden="true"></i>2. اختيار خدمة الدفع عبر الإنترنت</h4>
                         <ul>
                             <li>افتح قائمة «خدمات النقال».</li>
                             <li>اختر «تفعيل / إيقاف خدمة الدفع عبر الإنترنت».</li>
@@ -390,7 +405,7 @@
                         </ul>
                     </article>
                     <article class="p5-card">
-                        <h3><i class="fas fa-circle-check" aria-hidden="true"></i>3. مراجعة البيانات وتأكيد العملية</h3>
+                        <h4><i class="fas fa-circle-check" aria-hidden="true"></i>3. مراجعة البيانات وتأكيد العملية</h4>
                         <ul>
                             <li>أدخل رقم هاتفك المحمول وتابع العملية.</li>
                             <li>تحقق من رقم البطاقة ورقم الهاتف المعروضين على شاشة الموزع.</li>
