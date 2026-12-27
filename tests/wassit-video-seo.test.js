@@ -61,7 +61,7 @@ test('VideoObject uses a stable thumbnail and valid original upload timestamp', 
     assert.equal(video.embedUrl, EMBED_URL);
     assert.equal(video.contentUrl, undefined, 'Facebook Reel permalink is not a direct media file URL');
     assert.equal(video.duration, 'PT1M40S');
-    assert.equal(page.dateModified, '2026-12-27T09:12:00+01:00');
+    assert.equal(page.dateModified, '2026-12-27T09:26:38+01:00');
     assert.equal(page.primaryImageOfPage.url, THUMB_URL);
 });
 
@@ -79,6 +79,7 @@ test('Open Graph exposes the video thumbnail and keeps a compatible PNG social i
     assert.equal(meta('property', 'og:image'), 'https://imadtbn.github.io/dz_portal/assets/images/wassit.png');
     assert.equal(meta('property', 'og:video:image'), THUMB_URL);
     assert.equal(meta('property', 'og:image:type'), 'image/png');
+    assert.equal(meta('property', 'og:image:secure_url'), meta('property', 'og:image'));
     assert.equal(meta('name', 'twitter:card'), 'summary_large_image');
     assert.equal(meta('name', 'twitter:image'), meta('property', 'og:image'));
     assert.equal(meta('property', 'og:video:duration'), '100');
