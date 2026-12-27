@@ -26,6 +26,7 @@ test('Wassit sector metadata is unique, canonical and indexable', () => {
     assert.ok(meta('description').length >= 120 && meta('description').length <= 160);
     assert.ok(html.includes('<link rel="canonical" href="' + PAGE_URL + '">'));
     assert.ok(html.includes('<meta name="robots" content="index, follow'));
+    assert.ok(graph().some(node => node['@type'] === 'WebPage' && node.dateModified === '2026-12-27T09:12:00+01:00'));
     assert.equal((html.match(/<h1\b/gi) || []).length, 1);
 });
 test('Wassit ItemList count matches three official service entries', () => {
