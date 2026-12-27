@@ -94,7 +94,10 @@ test('video library includes Wassit with matching visible card and structured li
     assert.equal(list.numberOfItems, 15);
     assert.equal(list.itemListElement.length, 15);
     assert.ok(list.itemListElement.some(item => item.url === PAGE_URL));
-    assert.equal((hub.match(/<article class="video-index-card">/g) || []).length, 15);
+    assert.equal((hub.match(/<article class="video-index-card">/g) || []).length, 14);
+    const mediaLinks = [...hub.matchAll(/class="(?:video-index-featured-media|video-index-card-media)" href="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(mediaLinks.length, 15);
+    assert.equal(new Set(mediaLinks).size, 15);
     assert.ok(hub.includes('<strong data-video-count aria-live="polite">15</strong>'));
 });
 
