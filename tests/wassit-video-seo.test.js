@@ -21,7 +21,7 @@ function jsonLd() {
     return JSON.parse(html.slice(start + marker.length, end));
 }
 function meta(attr, key) {
-    const match = html.match(new RegExp('<meta ' + attr + '="' + key + '" content="([^"]*)"'));
+    const match = html.match(new RegExp('<meta ' + attr + '="' + key + '"\\s+content="([^"]*)"'));
     return match && match[1];
 }
 function videoEntry(xml) {
