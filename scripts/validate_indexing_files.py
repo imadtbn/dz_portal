@@ -12,9 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://imadtbn.github.io/dz_portal/"
 SM = "http://www.sitemaps.org/schemas/sitemap/0.9"
 VIDEO = "http://www.google.com/schemas/sitemap-video/1.1"
-# This page has a visible Facebook player but its original publication timestamp is not verified;
-# keep it outside VideoObject/video-sitemap validation until that source date is confirmed.
-VIDEO_SCHEMA_OPTIONAL = {"pages/video/demande-cheques.html"}
 
 
 def fail(message: str) -> None:
