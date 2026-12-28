@@ -26,10 +26,9 @@ const videoPages = [
   'pages/video/mtpib-presentation.html',
   'pages/video/awlyaa-registration.html',
   'pages/video/takwin-registration.html',
-  'pages/process/awlyaa-process.html',
+  'pages/video/qassimatouka-presentation.html',
   'pages/video/apostille-registration.html',
   'pages/video/markabatidz-registration.html',
-  'pages/video/qassimatouka-presentation.html',
   'pages/video/e-declaration-registration.html',
 ];
 function images(html) { return [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]); }
@@ -103,8 +102,8 @@ test('procedure pages link to dedicated watch pages without embedding primary vi
   ];
   for (const page of processPages) {
     const html = read(page);
-    assert.equal((html.match(/<iframe\\b/gi) || []).length, 0, page + ' must not embed a video');
-    assert.doesNotMatch(html, /"@type"\\s*:\\s*"VideoObject"/, page + ' must not carry VideoObject metadata');
+    assert.equal((html.match(/<iframe\b/gi) || []).length, 0, page + ' must not embed a video');
+    assert.doesNotMatch(html, /"@type"\s*:\s*"VideoObject"/, page + ' must not carry VideoObject metadata');
     assert.match(html, /href="\.\.\/video\//, page + ' must link to a dedicated watch page');
   }
 });
