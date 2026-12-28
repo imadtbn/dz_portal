@@ -18,27 +18,27 @@ function read(relativePath) {
 }
 
 function graphFrom(html) {
-    const match = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i);
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
     assert.ok(match, 'JSON-LD block should exist');
     return JSON.parse(match[1])['@graph'] || [];
 }
 
 function normalizedIframe(html) {
-    const match = html.match(/<iframe\\b[^>]*\\bsrc="([^"]+)"/i);
+    const match = html.match(/<iframe\b[^>]*\bsrc="([^"]+)"/i);
     assert.ok(match, 'watch page must expose an iframe in the initial HTML');
     return match[1].replace(/&amp;/g, '&');
 }
 
 for (const [processPath, watchPath, expectedSrc] of cases) {
-    test(`${processPath} links to a dedicated watch page without embedding a duplicate player`, () => {
+    test(processPath + ' links to a dedicated watch page without embedding a duplicate player', () => {
         const html = read(processPath);
-        assert.doesNotMatch(html, /<iframe\\b/i, 'process page must not embed the video');
-        assert.doesNotMatch(html, /"@type"\\s*:\\s*"VideoObject"/, 'process page must not claim video rich-result eligibility');
+        assert.doesNotMatch(html, /<iframe\b/i, 'process page must not embed the video');
+        assert.doesNotMatch(html, /"@type"\s*:\s*"VideoObject"/, 'process page must not claim video rich-result eligibility');
         assert.doesNotMatch(html, /property="og:video/, 'process page must not expose video Open Graph player metadata');
-        assert.ok(html.includes(`href="../video/${path.basename(watchPath)}"`), 'process page must link to its dedicated watch page');
+        assert.ok(html.includes('href="../video/' + path.basename(watchPath) + '"'), 'process page must link to its dedicated watch page');
     });
 
-    test(`${watchPath} exposes one primary player and matching VideoObject metadata`, () => {
+    test(watchPath + ' exposes one primary player and matching VideoObject metadata', () => {
         const html = read(watchPath);
         const iframe = normalizedIframe(html);
         assert.equal(iframe, expectedSrc, 'watch iframe must use the expected player URL');
@@ -47,7 +47,7 @@ for (const [processPath, watchPath, expectedSrc] of cases) {
         assert.equal(videos[0].embedUrl, iframe, 'VideoObject.embedUrl must match the visible iframe');
         assert.equal(videos[0].mainEntityOfPage['@id'], videos[0]['@id'].replace(/#video$/, '#webpage'));
         assert.equal(videos[0].contentUrl, undefined, 'social post URLs are not direct video-file URLs');
-        const og = html.match(/<meta\\s+property="og:video"\\s+content="([^"]+)"/i);
+        const og = html.match(/<meta\s+property="og:video"\s+content="([^"]+)"/i);
         assert.ok(og, 'watch page must expose Open Graph video metadata');
         assert.equal(og[1].replace(/&amp;/g, '&'), iframe, 'Open Graph player URL must match the iframe');
     });
