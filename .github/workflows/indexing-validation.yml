@@ -9,6 +9,7 @@ on:
       - 'assets/data/sntf/trips.json'
       - 'scripts/rebuild_indexing_files.py'
       - 'scripts/validate_indexing_files.py'
+      - 'scripts/validate_video_indexing.py'
       - 'requirements.txt'
       - '.github/workflows/indexing-validation.yml'
   push:
@@ -53,3 +54,5 @@ jobs:
         run: python scripts/rebuild_indexing_files.py
       - name: Validate generated sitemap
         run: python scripts/validate_indexing_files.py
+      - name: Validate dedicated video watch pages
+        run: python scripts/validate_video_indexing.py
