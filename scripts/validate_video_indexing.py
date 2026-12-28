@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from bs4 import BeautifulSoup
 
-ROOT = Path('/home/ubuntu/dz_portal')
+ROOT = Path(__file__).resolve().parents[1]
 PROCESS = {
     'pages/process/awlyaa-process.html': '../video/awlyaa-registration.html',
     'pages/process/apostille.html': '../video/apostille-registration.html',
@@ -20,9 +20,6 @@ WATCH = [
     'pages/video/naftal-tyres.html',
     'pages/video/arpce-777.html',
     'pages/video/qassimatouka-presentation.html',
-    'pages/video/dzds-guide-registration.html',
-    'pages/video/dzds-guide.html',
-    'pages/video/takwin-registration.html',
 ]
 
 
