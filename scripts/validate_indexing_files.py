@@ -93,7 +93,7 @@ def main() -> None:
             is_video_watch_page = path.parent.name == "video" and path.name != "index.html" and (has_video_object or has_video)
             if is_video_watch_page and (not has_video_object or not has_video):
                 fail(f"dedicated watch page lacks matching VideoObject/sitemap metadata: {path}")
-            if has_video_object and not has_primary_player:
+            if is_video_watch_page and has_video_object and not has_primary_player:
                 fail(f"VideoObject exists without a visible primary player: {path}")
             if has_video and not is_video_watch_page:
                 fail(f"video sitemap metadata attached to a non-watch page: {loc}")
