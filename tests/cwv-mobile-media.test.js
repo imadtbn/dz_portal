@@ -18,22 +18,18 @@ const heroPages = [
   'sectors/education.html',
   'sectors/awlyaa-education.html',
   'sectors/progres.mesrs.html',
-  'pages/process/awlyaa-process.html',
 ];
 const videoPages = [
   'pages/video/arpce-777.html',
   'pages/video/dronet.mdn.html',
-  'pages/process/arpce.html',
-  'pages/process/arpce2.html',
   'pages/video/naftal-tyres.html',
-  'pages/process/apostille.html',
   'pages/video/mtpib-presentation.html',
   'pages/video/awlyaa-registration.html',
   'pages/video/takwin-registration.html',
   'pages/process/awlyaa-process.html',
-  'pages/process/e-mahata.naftal.html',
   'pages/video/apostille-registration.html',
   'pages/video/markabatidz-registration.html',
+  'pages/video/qassimatouka-presentation.html',
   'pages/video/e-declaration-registration.html',
 ];
 function images(html) { return [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]); }
@@ -92,6 +88,24 @@ test('video frames preserve a reserved wrapper and do not affect its intrinsic h
     assert.equal(tags.length, 1, page);
     assert.equal(attr(tags[0], 'width'), '560', page);
     assert.equal(attr(tags[0], 'height'), '315', page);
+  }
+});
+
+
+test('procedure pages link to dedicated watch pages without embedding primary video players', () => {
+  const processPages = [
+    'pages/process/awlyaa-process.html',
+    'pages/process/apostille.html',
+    'pages/process/e-mahata.naftal.html',
+    'pages/process/arpce.html',
+    'pages/process/arpce2.html',
+    'pages/process/qassimatouka.html',
+  ];
+  for (const page of processPages) {
+    const html = read(page);
+    assert.equal((html.match(/<iframe\\b/gi) || []).length, 0, page + ' must not embed a video');
+    assert.doesNotMatch(html, /"@type"\\s*:\\s*"VideoObject"/, page + ' must not carry VideoObject metadata');
+    assert.match(html, /href="\.\.\/video\//, page + ' must link to a dedicated watch page');
   }
 });
 
