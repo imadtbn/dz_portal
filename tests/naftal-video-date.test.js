@@ -31,12 +31,12 @@ test('dedicated Naftal video page uses the confirmed ISO 8601 uploadDate with Al
     const video = graphFrom(watchHtml).find(item => item['@type'] === 'VideoObject');
     assert.ok(video, 'VideoObject must exist');
     assert.equal(video.uploadDate, expectedDate);
-    assert.match(video.uploadDate, /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+01:00$/);
+    assert.match(video.uploadDate, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+01:00$/);
 });
 
 test('Naftal procedure page links to the dedicated watch page without embedding or duplicating video metadata', () => {
-    assert.doesNotMatch(processHtml, /<iframe\\b/i);
-    assert.doesNotMatch(processHtml, /"@type"\\s*:\\s*"VideoObject"/);
+    assert.doesNotMatch(processHtml, /<iframe\b/i);
+    assert.doesNotMatch(processHtml, /"@type"\s*:\s*"VideoObject"/);
     assert.ok(processHtml.includes('href="../video/naftal-tyres.html"'));
     assert.equal(graphFrom(processHtml).filter(item => item['@type'] === 'VideoObject').length, 0);
 });
@@ -48,7 +48,7 @@ test('dedicated watch page player, VideoObject and Open Graph URLs match', () =>
     assert.equal(iframe, embedUrl);
     assert.equal(video.mainEntityOfPage['@id'], video['@id'].replace(/#video$/, '#webpage'));
     assert.equal(video.contentUrl, undefined, 'Facebook post URL is not a direct video file URL');
-    const og = watchHtml.match(/<meta\\s+property="og:video"\\s+content="([^"]+)"/i);
+    const og = watchHtml.match(/<meta\s+property="og:video"\s+content="([^"]+)"/i);
     assert.ok(og);
     assert.equal(og[1].replace(/&amp;/g, '&'), embedUrl);
 });
