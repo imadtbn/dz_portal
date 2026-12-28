@@ -85,12 +85,18 @@ def main() -> None:
         loc = node.findtext(f"{{{SM}}}loc")
         path = expected.get(loc)
         has_video = node.find(f"{{{VIDEO}}}video") is not None
-        if path and path.parent.name == "video" and path.name != "index.html":
+        if path:
             raw = path.read_text(encoding="utf-8", errors="ignore")
-            if "VideoObject" not in raw or not has_video:
-                fail(f"video page lacks matching VideoObject/sitemap metadata: {path}")
-        elif has_video:
-            fail(f"video sitemap metadata attached to non-video page: {loc}")
+            soup = BeautifulSoup(raw, "html.parser")
+            has_video_object = "VideoObject" in raw
+            has_primary_player = soup.select_one("iframe.video-primary-embed") is not None
+            is_video_watch_page = path.parent.name == "video" and path.name != "index.html" and (has_video_object or has_video)
+            if is_video_watch_page and (not has_video_object or not has_video):
+                fail(f"dedicated watch page lacks matching VideoObject/sitemap metadata: {path}")
+            if is_video_watch_page and has_video_object and not has_primary_player:
+                fail(f"VideoObject exists without a visible primary player: {path}")
+            if has_video and not is_video_watch_page:
+                fail(f"video sitemap metadata attached to a non-watch page: {loc}")
     print(f"PASS: {len(expected)} canonical/indexable URLs; unique sitemap entries; query URLs crawlable; robots policy valid.")
 
 

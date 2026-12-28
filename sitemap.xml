@@ -73,7 +73,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/apostille-registration.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
@@ -82,7 +82,7 @@
       <video:description>شرح مرئي لطريقة التسجيل في المنصة الوطنية الرقمية للأبوستيل وتصديق الوثائق
         إلكترونيًا.</video:description>
       <video:publication_date>2026-12-19</video:publication_date>
-      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/2396829551117395&amp;show_text=false</video:player_loc>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2396829551117395&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
   <url>
@@ -114,7 +114,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/arpce-777.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
@@ -128,7 +128,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/awlyaa-registration.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
@@ -137,7 +137,7 @@
       <video:description>شرح مرئي لطريقة التسجيل في فضاء الأولياء ومتابعة الأبناء دراسيًا عبر المنصة
         الرسمية.</video:description>
       <video:publication_date>2026-12-17</video:publication_date>
-      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1480176757550657&amp;show_text=false</video:player_loc>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1480176757550657&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
   <url>
@@ -168,7 +168,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/naftal-tyres.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
@@ -177,7 +177,7 @@
       <video:description>شرح مرئي لطريقة التسجيل في منصة محطتي التابعة لنفطال لاقتناء العجلات
         المطاطية.</video:description>
       <video:publication_date>2026-12-19</video:publication_date>
-      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1126850973718182&amp;show_text=false</video:player_loc>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1126850973718182&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
   <url>
@@ -226,25 +226,25 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/process/apostille.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/process/arpce.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/process/arpce2.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/process/awlyaa-process.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -256,7 +256,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/process/e-mahata.naftal.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -286,7 +286,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/process/qassimatouka.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2760,7 +2760,7 @@
   </url>
   <url>
     <loc>https://imadtbn.github.io/dz_portal/pages/video/qassimatouka-presentation.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
@@ -2770,7 +2770,7 @@
         توضيح خطوات إدخال بيانات المركبة، التحقق من التعريفة، الدفع ببطاقة CIB أو الذهبية، وتحميل
         القسيمة ووصل الدفع.</video:description>
       <video:publication_date>2026-12-15</video:publication_date>
-      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/41117648077848702&amp;show_text=false</video:player_loc>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F41117648077848702&amp;show_text=false</video:player_loc>
     </video:video>
   </url>
   <url>
