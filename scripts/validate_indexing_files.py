@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://imadtbn.github.io/dz_portal/"
 SM = "http://www.sitemaps.org/schemas/sitemap/0.9"
 VIDEO = "http://www.google.com/schemas/sitemap-video/1.1"
+# This page has a visible Facebook player but its original publication timestamp is not verified;
+# keep it outside VideoObject/video-sitemap validation until that source date is confirmed.
+VIDEO_SCHEMA_OPTIONAL = {"pages/video/demande-cheques.html"}
 
 
 def fail(message: str) -> None:
@@ -90,7 +93,7 @@ def main() -> None:
             soup = BeautifulSoup(raw, "html.parser")
             has_video_object = "VideoObject" in raw
             has_primary_player = soup.select_one("iframe.video-primary-embed") is not None
-            is_video_watch_page = path.parent.name == "video" and path.name != "index.html" and (has_primary_player or has_video_object)
+            is_video_watch_page = path.parent.name == "video" and path.name != "index.html" and path.relative_to(ROOT).as_posix() not in VIDEO_SCHEMA_OPTIONAL and (has_primary_player or has_video_object)
             if is_video_watch_page and (not has_video_object or not has_video):
                 fail(f"dedicated watch page lacks matching VideoObject/sitemap metadata: {path}")
             if has_video_object and not has_primary_player:
