@@ -93,7 +93,7 @@ def main() -> None:
             soup = BeautifulSoup(raw, "html.parser")
             has_video_object = "VideoObject" in raw
             has_primary_player = soup.select_one("iframe.video-primary-embed") is not None
-            is_video_watch_page = path.parent.name == "video" and path.name != "index.html" and path.relative_to(ROOT).as_posix() not in VIDEO_SCHEMA_OPTIONAL and (has_primary_player or has_video_object)
+            is_video_watch_page = path.parent.name == "video" and path.name != "index.html" and (has_video_object or has_video)
             if is_video_watch_page and (not has_video_object or not has_video):
                 fail(f"dedicated watch page lacks matching VideoObject/sitemap metadata: {path}")
             if has_video_object and not has_primary_player:
