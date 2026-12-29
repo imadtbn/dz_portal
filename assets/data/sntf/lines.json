@@ -14,6 +14,15 @@
         "reghaia-alger"
       ]
     },
+   {
+      "id": "oran-relizane",
+      "name": "غيليزان - وهران - غيليزان",
+      "category": "suburban",
+      "route_ids": [
+        "oran-relizane",
+        "relizane-oran"
+      ]
+    },
     {
       "id": "alger-affroun",
       "name": "الجزائر – العفرون",
