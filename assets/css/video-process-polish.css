@@ -1,0 +1,439 @@
+/* Targeted visual refinement for the six process guides and five dedicated watch pages.
+   Scoped to these page families; does not change content, embeds, ad slots or SEO metadata. */
+:root {
+  --target-green: #075b3c;
+  --target-green-dark: #06452f;
+  --target-green-soft: #eaf5ee;
+  --target-gold: #e4b84f;
+  --target-ink: #24372d;
+  --target-muted: #5b6b61;
+  --target-border: #dce8e0;
+  --target-shadow: 0 12px 34px rgba(18, 62, 39, .075);
+}
+
+/* Shared typography and page canvas */
+body:has(.video-watch-promo),
+body:has(.video-watch-article) {
+  color: var(--target-ink);
+  background: #f5f8f6;
+  font-family: "Tajawal", sans-serif;
+}
+body:has(.video-watch-promo) a,
+body:has(.video-watch-article) a {
+  text-underline-offset: 3px;
+}
+body:has(.video-watch-promo) a:focus-visible,
+body:has(.video-watch-article) a:focus-visible,
+body:has(.video-watch-promo) button:focus-visible,
+body:has(.video-watch-article) button:focus-visible {
+  outline: 3px solid var(--target-gold);
+  outline-offset: 3px;
+}
+
+/* Process pages */
+body:has(.video-watch-promo) .header {
+  padding: .85rem clamp(1rem, 4vw, 2.25rem);
+  box-shadow: 0 5px 18px rgba(0, 45, 27, .14);
+}
+body:has(.video-watch-promo) .logo-section h1 {
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+body:has(.video-watch-promo) .breadcrumb {
+  padding-block: .8rem;
+  background: #fff;
+}
+body:has(.video-watch-promo) .breadcrumb-content {
+  flex-wrap: wrap;
+  gap: .45rem .7rem;
+  font-size: .92rem;
+  line-height: 1.7;
+}
+body:has(.video-watch-promo) .sector-hero {
+  padding: clamp(2rem, 5vw, 3.6rem) clamp(1rem, 4vw, 2.5rem);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(228,184,79,.18), transparent 25rem),
+    linear-gradient(125deg, #087449 0%, #075b3c 56%, #06452f 100%);
+}
+body:has(.video-watch-promo) .sector-hero .hero-content {
+  width: min(100%, 1220px);
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+}
+body:has(.video-watch-promo) .sector-hero .hero-text h2 {
+  margin-bottom: .55rem;
+  font-size: clamp(1.45rem, 3.6vw, 2.35rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+body:has(.video-watch-promo) .sector-hero .hero-text p {
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.9;
+}
+body:has(.video-watch-promo) .sector-hero .hero-visual {
+  border-color: rgba(228,184,79,.45);
+  box-shadow: 0 14px 38px rgba(0,0,0,.16), inset 0 0 24px rgba(255,255,255,.08);
+}
+body:has(.video-watch-promo) .quick-links {
+  padding: .8rem clamp(1rem, 4vw, 2rem);
+  border-bottom: 1px solid var(--target-border);
+}
+body:has(.video-watch-promo) .quick-links-content {
+  gap: .65rem;
+}
+body:has(.video-watch-promo) .quick-link {
+  min-height: 42px;
+  padding: .55rem 1rem;
+  font-weight: 700;
+}
+body:has(.video-watch-promo) .main-content {
+  width: min(100%, 1320px);
+  padding: clamp(1.1rem, 3vw, 2.4rem) clamp(.85rem, 2.5vw, 1.5rem);
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+body:has(.video-watch-promo) .content-area {
+  min-width: 0;
+  gap: 1.2rem;
+}
+body:has(.video-watch-promo) .sidebar-card,
+body:has(.video-watch-promo) .section-card {
+  border: 1px solid var(--target-border);
+  border-radius: 17px;
+  box-shadow: var(--target-shadow);
+}
+body:has(.video-watch-promo) .sidebar-card {
+  padding: 1.15rem;
+}
+body:has(.video-watch-promo) .sidebar-title {
+  font-size: 1.05rem;
+}
+body:has(.video-watch-promo) .exam-banner {
+  align-items: center;
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 18px;
+  background: linear-gradient(115deg, #a8201b, #cf3c2c);
+  box-shadow: 0 10px 26px rgba(150, 31, 24, .14);
+}
+body:has(.video-watch-promo) .exam-banner-btn {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  border-radius: 11px;
+  font-weight: 800;
+}
+body:has(.video-watch-promo) .section-card {
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+}
+body:has(.video-watch-promo) .section-header-card {
+  min-height: 0;
+  padding: 0 0 .85rem;
+  margin-bottom: .9rem;
+  background: transparent;
+  border-bottom: 1px solid var(--target-border);
+}
+body:has(.video-watch-promo) .section-title {
+  font-size: clamp(1.12rem, 2vw, 1.4rem);
+  line-height: 1.6;
+}
+body:has(.video-watch-promo) .section-card p,
+body:has(.video-watch-promo) .section-card li {
+  color: #3c5145;
+  line-height: 1.95;
+}
+body:has(.video-watch-promo) .video-watch-section.video-watch-promo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid #cfe2d5;
+  border-radius: 19px;
+  background: linear-gradient(135deg, #f0f8f2 0%, #fff 72%);
+  box-shadow: var(--target-shadow);
+}
+body:has(.video-watch-promo) .video-watch-section.video-watch-promo::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -3rem -5rem auto;
+  width: 13rem;
+  height: 13rem;
+  border-radius: 50%;
+  background: rgba(7, 116, 73, .07);
+}
+body:has(.video-watch-promo) .video-watch-heading {
+  max-width: 70ch;
+  margin: 0;
+}
+body:has(.video-watch-promo) .video-watch-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem .75rem;
+  border-radius: 99px;
+  background: #e4f2e9;
+  color: var(--target-green);
+  font-size: .88rem;
+}
+body:has(.video-watch-promo) .video-watch-section h2 {
+  margin: .45rem 0 .5rem;
+  color: var(--target-green-dark);
+  font-size: clamp(1.25rem, 2.7vw, 1.75rem);
+  line-height: 1.55;
+}
+body:has(.video-watch-promo) .video-watch-heading p {
+  color: var(--target-muted);
+  line-height: 1.9;
+}
+body:has(.video-watch-promo) .video-watch-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 50px;
+  padding: .8rem 1.25rem;
+  border: 1px solid var(--target-green);
+  border-radius: 12px;
+  background: var(--target-green);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(7,91,60,.16);
+  transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+body:has(.video-watch-promo) .video-watch-primary:hover {
+  background: var(--target-green-dark);
+  box-shadow: 0 9px 20px rgba(7,91,60,.2);
+  transform: translateY(-1px);
+}
+
+/* Dedicated video watch pages */
+body:has(.video-watch-article) {
+  min-height: 100vh;
+}
+body:has(.video-watch-article) .video-watch-header {
+  padding: .9rem clamp(1rem, 5vw, 4rem);
+  background: linear-gradient(115deg, #087449, #06452f);
+  box-shadow: 0 5px 18px rgba(0,45,27,.15);
+}
+body:has(.video-watch-article) .video-watch-brand {
+  font-size: 1.08rem;
+}
+body:has(.video-watch-article) .video-watch-home {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 42px;
+  padding: .5rem .9rem;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 10px;
+  background: rgba(255,255,255,.1);
+}
+body:has(.video-watch-article) .video-watch-page {
+  width: min(1120px, calc(100% - 32px));
+  padding: clamp(1rem, 2.5vw, 2rem) 0 3rem;
+}
+body:has(.video-watch-article) .video-watch-breadcrumb {
+  gap: .55rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  color: var(--target-muted);
+  font-size: .92rem;
+  line-height: 1.8;
+}
+body:has(.video-watch-article) .video-watch-breadcrumb a {
+  color: var(--target-green);
+  text-decoration: none;
+}
+body:has(.video-watch-article) .video-watch-article {
+  padding: clamp(1rem, 3vw, 2.2rem);
+  border: 1px solid var(--target-border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--target-shadow);
+}
+body:has(.video-watch-article) .video-watch-label {
+  padding: .38rem .8rem;
+  border-radius: 99px;
+  background: #e8f4ec;
+  color: var(--target-green);
+  font-size: .88rem;
+}
+body:has(.video-watch-article) .video-watch-article h1 {
+  margin: .35rem 0 .75rem;
+  color: var(--target-green-dark);
+  font-size: clamp(1.55rem, 4vw, 2.65rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+body:has(.video-watch-article) .video-watch-description {
+  max-width: 76ch;
+  color: var(--target-muted);
+  font-size: clamp(1rem, 1.5vw, 1.08rem);
+  line-height: 1.9;
+}
+body:has(.video-watch-article) .video-watch-player {
+  border: 1px solid rgba(7,91,60,.18);
+  border-radius: 15px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.12);
+  background: #082d22;
+}
+body:has(.video-watch-article) .video-watch-caption {
+  color: var(--target-muted);
+  font-size: .95rem;
+}
+body:has(.video-watch-article) .video-watch-service-link {
+  min-height: 46px;
+  border: 1px solid var(--target-green);
+  border-radius: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+body:has(.video-watch-article) .video-guide {
+  max-width: none;
+  margin-top: 1.25rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid var(--target-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(18,62,39,.05);
+}
+body:has(.video-watch-article) .video-guide__head > span {
+  padding: .3rem .7rem;
+  border-radius: 99px;
+  background: #eaf5ee;
+}
+body:has(.video-watch-article) .video-guide h2 {
+  color: var(--target-green-dark);
+  font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+}
+body:has(.video-watch-article) .video-guide h3 {
+  margin-top: 1.5rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid #e8eee9;
+  color: var(--target-green);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+body:has(.video-watch-article) .video-guide li {
+  padding-inline-start: .25rem;
+  margin-block: .55rem;
+  line-height: 1.9;
+}
+body:has(.video-watch-article) .video-guide__actions a {
+  min-height: 46px;
+  border: 1px solid var(--target-green);
+  border-radius: 11px;
+  box-shadow: 0 4px 12px rgba(7,91,60,.1);
+}
+body:has(.video-watch-article) .video-guide details {
+  background: #fbfdfb;
+}
+body:has(.video-watch-article) .video-guide summary {
+  color: var(--target-green-dark);
+  line-height: 1.7;
+}
+body:has(.video-watch-article) .video-guide__note {
+  border-inline-start-color: #d5a43b;
+  background: #fff9eb;
+}
+body:has(.video-watch-article) .video-guide-related,
+body:has(.video-watch-article) .related-content-links {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--target-border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(18,62,39,.045);
+}
+body:has(.video-watch-article) .video-guide-related h2,
+body:has(.video-watch-article) .related-content-links h2 {
+  color: var(--target-green-dark);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+body:has(.video-watch-article) .reader-footer {
+  margin-top: 2rem;
+  background: #073f2c;
+  color: #fff;
+}
+body:has(.video-watch-article) .reader-footer__inner {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+  padding-block: 2rem;
+}
+body:has(.video-watch-article) .reader-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+}
+body:has(.video-watch-article) .reader-footer__links a {
+  color: #e5f1e9;
+  text-decoration: none;
+}
+body:has(.video-watch-article) .reader-footer__bottom {
+  padding: 1rem;
+  border-top: 1px solid rgba(255,255,255,.14);
+  text-align: center;
+  color: #d7e7dc;
+  font-size: .9rem;
+}
+
+@media (max-width: 700px) {
+  body:has(.video-watch-promo) .sector-hero .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+  body:has(.video-watch-promo) .sector-hero .hero-text h2 {
+    justify-content: center;
+  }
+  body:has(.video-watch-promo) .sector-hero .hero-visual {
+    order: -1;
+    margin: 0 auto;
+  }
+  body:has(.video-watch-promo) .exam-banner {
+    gap: .8rem;
+  }
+  body:has(.video-watch-promo) .video-watch-primary {
+    width: 100%;
+  }
+  body:has(.video-watch-article) .video-watch-header {
+    flex-direction: row;
+    align-items: center;
+  }
+  body:has(.video-watch-article) .video-watch-home {
+    font-size: .88rem;
+  }
+  body:has(.video-watch-article) .video-watch-page {
+    width: calc(100% - 20px);
+    padding-top: .8rem;
+  }
+  body:has(.video-watch-article) .video-watch-article {
+    border-radius: 14px;
+  }
+  body:has(.video-watch-article) .video-watch-player {
+    border-radius: 10px;
+  }
+  body:has(.video-watch-article) .video-guide {
+    border-radius: 14px;
+  }
+}
+@media (max-width: 380px) {
+  body:has(.video-watch-article) .video-watch-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  body:has(.video-watch-article) .video-watch-home {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.video-watch-promo) .video-watch-primary {
+    transition: none;
+  }
+  body:has(.video-watch-promo) .video-watch-primary:hover {
+    transform: none;
+  }
+}
