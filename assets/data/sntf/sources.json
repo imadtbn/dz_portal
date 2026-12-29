@@ -345,6 +345,19 @@
       "verified_at": null,
       "notice": "الأوقات من الصورة الرسمية؛ تُراجع أيام التشغيل غير المذكورة قبل ظهورها في اللوحة."
     },
+
+    {
+      "id": "west-out",
+      "name": "جدول SNTF الغربي: وهران غليزان وهران يوميا",
+      "url": "https://imadtbn.github.io/dz_portal/assets/train-schedules/Western/oran-relizane.jpg",
+      "kind": "official-timetable-image",
+      "official_document": true,
+      "origin_confirmation": "repository_owner",
+      "current_validity": "not_independently_rechecked",
+      "verified_at": null,
+      "notice": "الأوقات من الصورة الرسمية؛ تُراجع أيام التشغيل غير المذكورة قبل ظهورها في اللوحة."
+    },
+
     {
       "id": "west-back",
       "name": "جدول SNTF الغربي: oran-chlef-agha.png",
