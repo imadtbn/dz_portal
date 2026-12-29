@@ -1497,8 +1497,8 @@
     },
     {
       "id": "oran-relizane",
-      "from": "chlef",
-      "to": "khemis_miliana",
+      "from": "relizane",
+      "to": "oran",
       "category": "western",
       "line_id": "oran-relizane-corridor",
       "name": "oran ← relizane",
