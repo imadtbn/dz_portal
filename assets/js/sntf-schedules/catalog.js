@@ -506,7 +506,7 @@ export const schedules = [
     routeId: "",
   },
   {
-    id: "telagh-oran-saida-frenda",
+    id: "oran-relizane",
     title: "وهران غليزان وهران يوميا",
     category: "الخطوط الجهوية الغربية",
     anchor: "western-regional",
