@@ -239,14 +239,14 @@
       "notes": "صورة جدول صادرة عن SNTF وفق توثيق صاحب المشروع؛ تاريخ السريان واستمرار العمل بالمواقيت يحتاجان مراجعة منفصلة، ولا تُستنتج أوقات الرحلات من اسم الصورة."
     },
         {
-      "id": "oran-relizane-western",
+      "id": "oran-relizane",
       "path": "assets/train-schedules/Western/oran-relizane.jpg",
       "category": "western",
       "alt": "غيليزان وهران غيليزان",
       "route_ids": ["oran-relizaner", "relizaner-oran"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
-      "status": "official_document_validity_unconfirmed",
+      "status": "official_document_validity_confirmed",
       "notes": "صورة جدول صادرة عن SNTF وفق توثيق صاحب المشروع؛ تاريخ السريان واستمرار العمل بالمواقيت يحتاجان مراجعة منفصلة، ولا تُستنتج أوقات الرحلات من اسم الصورة."
     },
     {

@@ -19044,7 +19044,7 @@
     },
 
     {
-      "trip_id": "sntf-oran-relizane",
+      "trip_id": "oran-relizane",
       "route_id": "oran-relizane",
       "service_id": "daily",
       "train_number": null,
