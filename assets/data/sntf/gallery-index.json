@@ -8,10 +8,7 @@
       "path": "assets/train-schedules/suburban/alger-thenia.png",
       "category": "suburban",
       "alt": "الجزائر - الثنية",
-      "route_ids": [
-        "alger-thenia",
-        "alger-reghaia"
-      ],
+      "route_ids": ["alger-thenia", "alger-reghaia"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -22,10 +19,7 @@
       "path": "assets/train-schedules/suburban/thenia-alger.png",
       "category": "suburban",
       "alt": "الثنية - الجزائر",
-      "route_ids": [
-        "thenia-alger",
-        "reghaia-alger"
-      ],
+      "route_ids": ["thenia-alger", "reghaia-alger"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -36,9 +30,7 @@
       "path": "assets/train-schedules/suburban/alger-affroun.png",
       "category": "suburban",
       "alt": " الجزائر - العفرون",
-      "route_ids": [
-        "alger-affroun"
-      ],
+      "route_ids": ["alger-affroun"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -49,9 +41,7 @@
       "path": "assets/train-schedules/suburban/affroun-alger-2026-09-19.svg",
       "category": "suburban",
       "alt": "نسخة مرسومة رقميًا من جدول قطارات العفرون إلى الجزائر، ابتداءً من 19 سبتمبر 2026",
-      "route_ids": [
-        "affroun-alger"
-      ],
+      "route_ids": ["affroun-alger"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -62,9 +52,7 @@
       "path": "assets/train-schedules/suburban/alger-zeralda.png",
       "category": "suburban",
       "alt": "آغا - زرالدة",
-      "route_ids": [
-        "alger-zeralda"
-      ],
+      "route_ids": ["alger-zeralda"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -75,9 +63,7 @@
       "path": "assets/train-schedules/suburban/zeralda-alger.png",
       "category": "suburban",
       "alt": "زرالدة - آغا",
-      "route_ids": [
-        "zeralda-agha"
-      ],
+      "route_ids": ["zeralda-agha"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -88,10 +74,7 @@
       "path": "assets/train-schedules/suburban/alger-oued-aissa.png",
       "category": "suburban",
       "alt": "الخط آغا / الثنية - واد عيسى",
-      "route_ids": [
-        "alger-oued-aissi",
-        "thenia-oued-aissi"
-      ],
+      "route_ids": ["alger-oued-aissi", "thenia-oued-aissi"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -102,10 +85,7 @@
       "path": "assets/train-schedules/suburban/oued-aissa-alger.png",
       "category": "suburban",
       "alt": "واد عيسى - آغا / الثنية",
-      "route_ids": [
-        "oued-aissi-alger",
-        "oued-aissi-thenia"
-      ],
+      "route_ids": ["oued-aissi-alger", "oued-aissi-thenia"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -116,10 +96,7 @@
       "path": "assets/train-schedules/suburban/alger-airoport-alger.png",
       "category": "suburban",
       "alt": "آغا - مطار هواري بومدين - آغا",
-      "route_ids": [
-        "alger-airport",
-        "airport-agha"
-      ],
+      "route_ids": ["alger-airport", "airport-agha"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -162,11 +139,7 @@
       "path": "assets/train-schedules/Eastern/alger-bejaia-alger.jpg",
       "category": "eastern",
       "alt": "الجزائر بجاية الجزائر",
-      "route_ids": [
-        "alger-bejaia",
-        "bejaia-alger",
-        "agha-bejaia"
-      ],
+      "route_ids": ["alger-bejaia", "bejaia-alger", "agha-bejaia"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -177,11 +150,7 @@
       "path": "assets/train-schedules/Eastern/alger-batna-alger.jpg",
       "category": "eastern",
       "alt": "الجزائر باتنة الجزائر",
-      "route_ids": [
-        "alger-batna",
-        "batna-alger",
-        "agha-batna"
-      ],
+      "route_ids": ["alger-batna", "batna-alger", "agha-batna"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -192,10 +161,7 @@
       "path": "assets/train-schedules/Eastern/alger-annaba-tj.jpg",
       "category": "eastern",
       "alt": "جدول القطار الليلي الجزائر عنابة يوميًا",
-      "route_ids": [
-        "alger-annaba",
-        "annaba-alger"
-      ],
+      "route_ids": ["alger-annaba", "annaba-alger"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -217,10 +183,7 @@
       "path": "assets/train-schedules/Eastern/alger-tebessa.jpg",
       "category": "eastern",
       "alt": "الجزائر تبسة الجزائر ليلي",
-      "route_ids": [
-        "alger-tebessa",
-        "tebessa-alger"
-      ],
+      "route_ids": ["alger-tebessa", "tebessa-alger"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -247,9 +210,7 @@
       "path": "assets/train-schedules/Western/alger-oran-alger.jpg",
       "category": "western",
       "alt": "الجزائر وهران الجزائر",
-      "route_ids": [
-        "alger-oran"
-      ],
+      "route_ids": ["alger-oran"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -260,10 +221,7 @@
       "path": "assets/train-schedules/Western/chlef-affroun-chlef.jpg",
       "category": "western",
       "alt": "الجزائر وهران الجزائر",
-      "route_ids": [
-        "chlef-affroun",
-        "affroun-chlef"
-      ],
+      "route_ids": ["chlef-affroun", "affroun-chlef"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -274,10 +232,18 @@
       "path": "assets/train-schedules/Western/oran-bechar.jpg",
       "category": "western",
       "alt": "وهران بشار وهران",
-      "route_ids": [
-        "oran-bechar",
-        "bechar-oran"
-      ],
+      "route_ids": ["oran-bechar", "bechar-oran"],
+      "source_page": "sectors/sntf.html",
+      "issuing_authority": "SNTF",
+      "status": "official_document_validity_unconfirmed",
+      "notes": "صورة جدول صادرة عن SNTF وفق توثيق صاحب المشروع؛ تاريخ السريان واستمرار العمل بالمواقيت يحتاجان مراجعة منفصلة، ولا تُستنتج أوقات الرحلات من اسم الصورة."
+    },
+        {
+      "id": "oran-relizane-western",
+      "path": "assets/train-schedules/Western/oran-relizane.jpg",
+      "category": "western",
+      "alt": "غيليزان وهران غيليزان",
+      "route_ids": ["oran-relizaner", "relizaner-oran"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -304,11 +270,7 @@
       "path": "assets/train-schedules/Western/agha-chlef-oran.png",
       "category": "western",
       "alt": "آغا إلى وهران - الشلف ",
-      "route_ids": [
-        "agha-chlef",
-        "agha-oran",
-        "khemis-chlef"
-      ],
+      "route_ids": ["agha-chlef", "agha-oran", "khemis-chlef"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -319,10 +281,7 @@
       "path": "assets/train-schedules/Western/oran-chlef-oran.jpg",
       "category": "western",
       "alt": "شلف - وهران - الشلف ",
-      "route_ids": [
-        "oran-chlef",
-        "chlef-oran"
-      ],
+      "route_ids": ["oran-chlef", "chlef-oran"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -333,11 +292,7 @@
       "path": "assets/train-schedules/Western/telagh-oran-saida-frenda.jpg",
       "category": "western",
       "alt": "تلاغ-وهران-سعيدة-فرندة",
-      "route_ids": [
-        "telagh-oran",
-        "oran-telagh",
-        "telagh-saida-frenda"
-      ],
+      "route_ids": ["telagh-oran", "oran-telagh", "telagh-saida-frenda"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -348,10 +303,7 @@
       "path": "assets/train-schedules/sahara-plateaux/bechar-tindouf.jpg",
       "category": "sahara",
       "alt": "الجزائر بشار تيندوف بشار",
-      "route_ids": [
-        "bechar-tindouf",
-        "tindouf-bechar"
-      ],
+      "route_ids": ["bechar-tindouf", "tindouf-bechar"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -362,11 +314,7 @@
       "path": "assets/train-schedules/sahara-plateaux/alger-teggart.jpg",
       "category": "sahara",
       "alt": "الجزائر تقرت الجزائر",
-      "route_ids": [
-        "alger-touggourt",
-        "agha-touggourt",
-        "touggourt-agha"
-      ],
+      "route_ids": ["alger-touggourt", "agha-touggourt", "touggourt-agha"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
@@ -410,10 +358,7 @@
       "path": "assets/train-schedules/sahara-plateaux/bba-tisemsilte.png",
       "category": "sahara",
       "alt": "تسيمسيلت برج بوعريريج تيسمسيلت ",
-      "route_ids": [
-        "tissemsilt-bordj",
-        "bordj-tissemsilt"
-      ],
+      "route_ids": ["tissemsilt-bordj", "bordj-tissemsilt"],
       "source_page": "sectors/sntf.html",
       "issuing_authority": "SNTF",
       "status": "official_document_validity_unconfirmed",
