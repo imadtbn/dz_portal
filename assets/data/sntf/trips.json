@@ -14269,11 +14269,7 @@
       "editor_note": "أيام التشغيل ووقت الانطلاق والممر مثبتة في صورة SNTF الرسمية بالبوابة؛ جميع مواقيت الوصول والتوقفات غير المنشورة null إلى أن تُدخل من جدول تفصيلي. التاريخ القديم 2026-06-19 غير ظاهر في الصورة، لذلك لم يُستخدم كتاريخ بدء سريان.",
       "time_status": "partial",
       "timetable_validity": "current_validity_not_independently_rechecked",
-      "operating_days": [
-        "monday",
-        "wednesday",
-        "friday"
-      ]
+      "operating_days": ["monday", "wednesday", "friday"]
     },
     {
       "trip_id": "photo-annaba-tunis-sun-tue-thu",
@@ -14324,11 +14320,7 @@
       "editor_note": "أيام التشغيل ووقت الانطلاق والممر مثبتة في صورة SNTF الرسمية بالبوابة؛ جميع مواقيت الوصول والتوقفات غير المنشورة null إلى أن تُدخل من جدول تفصيلي. التاريخ القديم 2026-06-19 غير ظاهر في الصورة، لذلك لم يُستخدم كتاريخ بدء سريان.",
       "time_status": "partial",
       "timetable_validity": "current_validity_not_independently_rechecked",
-      "operating_days": [
-        "sunday",
-        "tuesday",
-        "thursday"
-      ]
+      "operating_days": ["sunday", "tuesday", "thursday"]
     },
     {
       "trip_id": "photo-east-agha-bejaia",
@@ -19050,6 +19042,166 @@
       "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
       "time_status": "partial"
     },
+
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "oran",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "06:10"
+        },
+        {
+          "station_id": "relizane",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
+
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "oran",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "08:00"
+        },
+        {
+          "station_id": "relizane",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
+
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "oran",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "14:00"
+        },
+        {
+          "station_id": "relizane",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
+
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "oran",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "15:45"
+        },
+        {
+          "station_id": "relizane",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "oran",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "17:00"
+        },
+        {
+          "station_id": "relizane",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "oran",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "17:30"
+        },
+        {
+          "station_id": "relizane",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
     {
       "trip_id": "sntf-chlef-oran-0545-20260921",
       "route_id": "chlef-oran",
@@ -19076,6 +19228,169 @@
       "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
       "time_status": "partial"
     },
+
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "relizane",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "05:45"
+        },
+        {
+          "station_id": "oran",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
+
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "relizane",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "06:51"
+        },
+        {
+          "station_id": "oran",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
+
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "relizane",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "10:36"
+        },
+        {
+          "station_id": "oran",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
+
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "relizane",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "11:30"
+        },
+        {
+          "station_id": "oran",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
+
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "relizane",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "18:36"
+        },
+        {
+          "station_id": "oran",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
+
+    {
+      "trip_id": "sntf-oran-relizane",
+      "route_id": "oran-relizane",
+      "service_id": "daily",
+      "train_number": null,
+      "source_id": "sntf-oran-relizane",
+      "data_status": "source_transcribed",
+      "stop_times": [
+        {
+          "station_id": "relizane",
+          "sequence": 1,
+          "arrival": null,
+          "departure": "20:36"
+        },
+        {
+          "station_id": "oran",
+          "sequence": 2,
+          "arrival": null,
+          "departure": null
+        }
+      ],
+      "effective_from": "2026-09-21",
+      "operating_days_note": "أيام التشغيل غير مذكورة في الإعلان الرسمي؛ الخدمة اليومية واردة من الإدخال اليدوي السابق وتحتاج التأكيد.",
+      "editor_note": "توقيت المغادرة فقط مؤكد في إعلان الاستئناف؛ الوصول والمحطات الوسيطة غير مذكورة.",
+      "time_status": "partial"
+    },
+
     {
       "trip_id": "photo-thenia-affroun-B156-157-daily-20260919",
       "route_id": "affroun-thenia",
