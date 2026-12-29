@@ -5,10 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- ==== العنوان والوصف (يُحدَّثان ديناميكياً عبر JS) ==== -->
+    <!-- ==== العنوان والوصف (يُحدَّثان ديناميكياً عبر JS) ==== -->
     <title>عارض جداول مواقيت قطارات SNTF | البوابة الجزائرية</title>
-    <meta name="description" content="راجع جداول مواقيت قطارات SNTF المصوّرة مع إمكانية التكبير والسحب وملء الشاشة. اختر الخط لعرض الجدول الرسمي الكامل.">
-    <meta name="keywords" content="جداول مواقيت SNTF, عارض جداول القطارات, مواقيت القطارات الجزائر, صور جداول SNTF, خطوط القطارات الجزائر, horaires trains SNTF, tableaux horaires trains Algérie, PDF horaires ferroviaires SNTF, consulter horaires de train Algérie, grilles horaires des trains">
+    <meta name="description"
+        content="راجع جداول مواقيت قطارات SNTF المصوّرة مع إمكانية التكبير والسحب وملء الشاشة. اختر الخط لعرض الجدول الرسمي الكامل.">
+    <meta name="keywords"
+        content="جداول مواقيت SNTF, عارض جداول القطارات, مواقيت القطارات الجزائر, صور جداول SNTF, خطوط القطارات الجزائر, horaires trains SNTF, tableaux horaires trains Algérie, PDF horaires ferroviaires SNTF, consulter horaires de train Algérie, grilles horaires des trains">
     <meta name="author" content="البوابة الجزائرية للخدمات الرقمية">
     <meta name="language" content="Arabic">
     <meta name="theme-color" content="#006400">
@@ -43,7 +45,8 @@
     <meta property="og:site_name" content="البوابة الجزائرية للخدمات الرقمية">
     <meta property="og:locale" content="ar_DZ">
     <meta property="og:title" content="عارض جداول مواقيت القطارات SNTF | البوابة الجزائرية">
-    <meta property="og:description" content="راجع جداول مواقيت قطارات SNTF المصوّرة مع أدوات التكبير والسحب وملء الشاشة.">
+    <meta property="og:description"
+        content="راجع جداول مواقيت قطارات SNTF المصوّرة مع أدوات التكبير والسحب وملء الشاشة.">
     <meta property="og:url" content="https://imadtbn.github.io/dz_portal/sectors/sntf-schedule.html">
     <meta property="og:image" content="https://imadtbn.github.io/dz_portal/assets/images/sntf-suburban-hero.webp">
     <meta property="og:image:width" content="1200">
@@ -142,12 +145,12 @@
 
     <!-- ==== JSON-LD ديناميكي (يُملأ عبر page.js) ==== -->
     <script id="schedule-schema" type="application/ld+json">{}</script>
-    
+
     <link rel="manifest" href="../manifest.json">
     <link rel="icon" href="../assets/images/icon.png">
     <!-- Social metadata is defined once in the primary head section. -->
     <link rel="stylesheet" href="../assets/css/sntf-schedule.css?v=20261004-stable">
-    
+
     <script defer src="../assets/js/favorites.js?v=20261104-1"></script>
     <script type="module" src="../assets/js/sntf-schedules/page.js?v=20261104-favorites"></script>
     <script defer src="../assets/js/deferred-homepage.js"></script>
@@ -170,7 +173,7 @@
     <!-- DZ Share: responsive page sharing -->
     <link rel="stylesheet" href="../assets/css/dz-share.css">
     <script defer src="../assets/js/dz-share.js"></script>
-  <link rel="stylesheet" href="../assets/css/sntf-chrome.css?v=20261013">
+    <link rel="stylesheet" href="../assets/css/sntf-chrome.css?v=20261013">
     <link rel="stylesheet" href="../assets/css/phase6-service-guides.css">
 </head>
 
@@ -186,7 +189,9 @@
                     <span>للخدمات الرقمية</span>
                 </div>
             </div>
-            <nav class="rail-header-links" aria-label="تنقل القطارات"><a href="sntf.html">الجداول والخدمات</a><a href="sntf-trains.html">بحث الرحلات</a><a href="../pages/favorites.html">مفضلاتي</a></nav><div class="header-actions">
+            <nav class="rail-header-links" aria-label="تنقل القطارات"><a href="sntf.html">الجداول والخدمات</a><a
+                    href="sntf-trains.html">بحث الرحلات</a><a href="../pages/favorites.html">مفضلاتي</a></nav>
+            <div class="header-actions">
                 <button class="search-trigger" title="بحث">
                     <i class="fas fa-search" alt="بحث"></i>
                 </button>
@@ -255,62 +260,82 @@
         <noscript>
             <p>يلزم تفعيل JavaScript لعرض الجدول والتكبير. <a href="sntf.html">العودة إلى جميع الجداول</a></p>
         </noscript>
-    <section class="service-guide" id="guide-sntf-schedule" aria-labelledby="guide-sntf-schedule-title">
-  <div class="guide-heading">
-    <span class="guide-kicker"><i class="fas fa-table" aria-hidden="true"></i> دليل قراءة جدول القطارات</span>
-    <h3 id="guide-sntf-schedule-title">كيفية قراءة الجدول المصور والتحكم في عرضه</h3>
-    <p>يعرض العارض صورة الجدول المحدد من صفحة الجداول. استخدم أدوات التكبير لقراءة المواقيت بوضوح على الهاتف أو الحاسوب.</p>
-  </div>
-  <div class="guide-grid">
-    <article class="guide-card"><span class="guide-step">01</span><h4>تأكد من عنوان الجدول</h4><p>راجع اسم الخط والفئة والاتجاه الظاهر أعلى الجدول، وتحقق من أنه يطابق مسار رحلتك.</p></article>
-    <article class="guide-card"><span class="guide-step">02</span><h4>كبّر الصورة لقراءة التوقيت</h4><p>استخدم زر (+) أو زر التكبير، ويمكنك اختيار ملء الشاشة أو الحجم الأصلي. على الهاتف استخدم إيماءة إصبعين أو النقر المزدوج عند دعم الجهاز لذلك.</p></article>
-    <article class="guide-card"><span class="guide-step">03</span><h4>تحرك داخل الجدول</h4><p>بعد التكبير اسحب الصورة للوصول إلى الأعمدة والصفوف المطلوبة، واستخدم إعادة الحجم للعودة إلى العرض الافتراضي.</p></article>
-    <article class="guide-card"><span class="guide-step">04</span><h4>افتح النسخة الأصلية عند الحاجة</h4><p>استخدم رابط الصورة الأصلية لعرضها منفصلة أو حفظها، ثم ارجع إلى قائمة الجداول لاختيار خط آخر.</p><a class="guide-inline-link" href="sntf.html">العودة إلى الجداول <i class="fas fa-arrow-left" aria-hidden="true"></i></a></article>
-  </div>
-  <div class="guide-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>الصورة المعروضة تمثل الجدول المدرج في المنصة، ولا تعني بالضرورة أن كل تغيير طارئ قد انعكس فوراً. راجع تحديثات SNTF قبل السفر.</span></div>
-</section>
+        <section class="service-guide" id="guide-sntf-schedule" aria-labelledby="guide-sntf-schedule-title">
+            <div class="guide-heading">
+                <span class="guide-kicker"><i class="fas fa-table" aria-hidden="true"></i> دليل قراءة جدول
+                    القطارات</span>
+                <h3 id="guide-sntf-schedule-title">كيفية قراءة الجدول المصور والتحكم في عرضه</h3>
+                <p>يعرض العارض صورة الجدول المحدد من صفحة الجداول. استخدم أدوات التكبير لقراءة المواقيت بوضوح على الهاتف
+                    أو الحاسوب.</p>
+            </div>
+            <div class="guide-grid">
+                <article class="guide-card"><span class="guide-step">01</span>
+                    <h4>تأكد من عنوان الجدول</h4>
+                    <p>راجع اسم الخط والفئة والاتجاه الظاهر أعلى الجدول، وتحقق من أنه يطابق مسار رحلتك.</p>
+                </article>
+                <article class="guide-card"><span class="guide-step">02</span>
+                    <h4>كبّر الصورة لقراءة التوقيت</h4>
+                    <p>استخدم زر (+) أو زر التكبير، ويمكنك اختيار ملء الشاشة أو الحجم الأصلي. على الهاتف استخدم إيماءة
+                        إصبعين أو النقر المزدوج عند دعم الجهاز لذلك.</p>
+                </article>
+                <article class="guide-card"><span class="guide-step">03</span>
+                    <h4>تحرك داخل الجدول</h4>
+                    <p>بعد التكبير اسحب الصورة للوصول إلى الأعمدة والصفوف المطلوبة، واستخدم إعادة الحجم للعودة إلى العرض
+                        الافتراضي.</p>
+                </article>
+                <article class="guide-card"><span class="guide-step">04</span>
+                    <h4>افتح النسخة الأصلية عند الحاجة</h4>
+                    <p>استخدم رابط الصورة الأصلية لعرضها منفصلة أو حفظها، ثم ارجع إلى قائمة الجداول لاختيار خط آخر.</p>
+                    <a class="guide-inline-link" href="sntf.html">العودة إلى الجداول <i class="fas fa-arrow-left"
+                            aria-hidden="true"></i></a>
+                </article>
+            </div>
+            <div class="guide-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>الصورة المعروضة تمثل
+                    الجدول المدرج في المنصة، ولا تعني بالضرورة أن كل تغيير طارئ قد انعكس فوراً. راجع تحديثات SNTF قبل
+                    السفر.</span></div>
+        </section>
 
-    <section id="related-services" class="section-card related-services-wrapper"
-                aria-label="خدمات إدارية ورقمية ذات صلة">
-                <div class="section-header-card">
-                    <h3 class="section-title">
-                        <i class="fas fa-link"></i> خدمات قد تحتاجها أيضاً
-                    </h3>
-                </div>
-                <div class="services-grid">
-                    <a href="poste.html" class="service-item" title="بريد الجزائر">
-                        <div class="service-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="service-info">
-                            <h4>بريد الجزائر</h4>
-                            <p>الخدمات البريدية والحسابات والدفع الإلكتروني عن بعد</p>
-                        </div>
-                        <i class="fas fa-chevron-left service-arrow"></i>
-                    </a>
-                    <a href="education.html" class="service-item" title="student-dz">
-                        <div class="service-icon">
-                            <i class="fas fa-circle-question" aria-hidden="true"></i>
-                        </div>
-                        <div class="service-info">
-                            <h4>مساعد الطالب</h4>
-                            <p>كل ما يحتاجه الطالب الجزائري في مكان واحد</p>
-                        </div>
-                        <i class="fas fa-chevron-left service-arrow"></i>
-                    </a>
-                    <a href="../pages/tools/index.html" class="service-item" title="Tools">
-                        <div class="service-icon">
-                            <i class="fas fa-tools"></i>
-                        </div>
-                        <div class="service-info">
-                            <h4>Tools-DZ</h4>
-                            <p>كل الأدوات التي تحتاجها في مكان واحد</p>
-                        </div>
-                        <i class="fas fa-chevron-left service-arrow"></i>
-                    </a>
-                </div>
-            </section>
-</main>
+        <section id="related-services" class="section-card related-services-wrapper"
+            aria-label="خدمات إدارية ورقمية ذات صلة">
+            <div class="section-header-card">
+                <h3 class="section-title">
+                    <i class="fas fa-link"></i> خدمات قد تحتاجها أيضاً
+                </h3>
+            </div>
+            <div class="services-grid">
+                <a href="poste.html" class="service-item" title="بريد الجزائر">
+                    <div class="service-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="service-info">
+                        <h4>بريد الجزائر</h4>
+                        <p>الخدمات البريدية والحسابات والدفع الإلكتروني عن بعد</p>
+                    </div>
+                    <i class="fas fa-chevron-left service-arrow"></i>
+                </a>
+                <a href="education.html" class="service-item" title="student-dz">
+                    <div class="service-icon">
+                        <i class="fas fa-circle-question" aria-hidden="true"></i>
+                    </div>
+                    <div class="service-info">
+                        <h4>مساعد الطالب</h4>
+                        <p>كل ما يحتاجه الطالب الجزائري في مكان واحد</p>
+                    </div>
+                    <i class="fas fa-chevron-left service-arrow"></i>
+                </a>
+                <a href="../pages/tools/index.html" class="service-item" title="Tools">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="service-info">
+                        <h4>Tools-DZ</h4>
+                        <p>كل الأدوات التي تحتاجها في مكان واحد</p>
+                    </div>
+                    <i class="fas fa-chevron-left service-arrow"></i>
+                </a>
+            </div>
+        </section>
+    </main>
     <dialog id="schedule-dialog" aria-labelledby="dialog-title">
         <div class="dialog-heading"><strong id="dialog-title">الجدول المصوّر</strong><button id="close-dialog"
                 type="button" class="schedule-button">إغلاق ×</button></div>
@@ -342,7 +367,8 @@
                     الرقمية من مكان واحد، دون تعقيد أو تنقل إداري.
                 </p>
                 <div class="social-links">
-                    <a href="https://www.facebook.com/fadaa.digital" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.facebook.com/fadaa.digital" title="فيسبوك"><i
+                            class="fab fa-facebook-f"></i></a>
                     <!--
                      <a href="#" title="تويتر"><i class="fab fa-twitter"></i></a>
                     <a href="#" title="إنستغرام"><i class="fab fa-instagram"></i></a>
@@ -416,7 +442,7 @@
                 <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
                     <p style="color: var(--gray-300); font-size: 0.9rem;">
                         <i class="fas fa-code" style="color: var(--gold); margin-left: 0.5rem;"></i> آخر تحديث <span
-                            class="heart">:</span> في 2026/10/04
+                            class="heart">:</span> في 2026/12/24
                     </p>
                 </div>
             </div>
