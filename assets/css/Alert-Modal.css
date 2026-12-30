@@ -1645,3 +1645,121 @@ body {
         min-height: 46px;
     }
 }
+
+
+/* Algeria Post security dialog refinements */
+.poste-theme .alert-content {
+    width: min(100%, 560px);
+    max-height: min(88vh, 780px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(1.1rem, 3.5vw, 2rem);
+    border: 1px solid rgba(0, 86, 166, .12);
+    border-top: 6px solid var(--alert-color);
+    scrollbar-gutter: stable;
+}
+.poste-theme .alert-icon {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 12px;
+    font-size: 1.8rem;
+}
+.poste-theme .alert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin: 0 auto .75rem;
+    padding: .35rem .8rem;
+    border-radius: 999px;
+    background: var(--alert-bg);
+    color: var(--alert-color);
+    font-size: .82rem;
+    font-weight: 800;
+}
+.poste-theme .alert-content h2 {
+    margin: .25rem 0 .75rem;
+    font-size: clamp(1.2rem, 4vw, 1.55rem);
+    line-height: 1.5;
+}
+.poste-theme .alert-intro {
+    margin: 0 0 1rem;
+    line-height: 1.85;
+}
+.poste-theme .tips-list {
+    display: grid;
+    gap: .65rem;
+    margin: 1rem 0;
+    text-align: right;
+}
+.poste-theme .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    padding: .8rem .9rem;
+    border: 1px solid #e4edf5;
+    border-inline-start: 3px solid var(--alert-color);
+    border-radius: 12px;
+    background: #f8fbff;
+    color: #263746;
+    line-height: 1.8;
+}
+.poste-theme .tip-item > i {
+    flex: 0 0 1.25rem;
+    margin-top: .3rem;
+    color: var(--alert-color);
+    text-align: center;
+}
+.poste-theme .tip-item a {
+    color: #004b91;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.poste-theme .alert-btn {
+    min-height: 48px;
+    padding: .8rem 1.5rem;
+    border: 0;
+    cursor: pointer;
+}
+.poste-theme .alert-close:focus-visible,
+.poste-theme .alert-btn:focus-visible,
+.poste-theme .tip-item a:focus-visible {
+    outline: 3px solid #f0b323;
+    outline-offset: 3px;
+}
+.poste-theme .alert-footer {
+    margin: .35rem 0 0;
+    font-size: .9rem;
+}
+@media (max-width: 600px) {
+    .poste-theme.alert-modal {
+        align-items: center;
+        padding: .65rem;
+    }
+    .poste-theme .alert-content {
+        max-height: 92dvh;
+        padding: 1.15rem .9rem;
+        border-radius: 16px;
+    }
+    .poste-theme .alert-close {
+        top: .45rem;
+        left: .55rem;
+        font-size: 2rem;
+    }
+    .poste-theme .alert-icon {
+        width: 54px;
+        height: 54px;
+        font-size: 1.45rem;
+    }
+    .poste-theme .tip-item {
+        padding: .7rem;
+        font-size: .94rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .poste-theme.alert-modal,
+    .poste-theme .alert-content {
+        animation: none !important;
+        transition: none !important;
+    }
+}
