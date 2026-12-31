@@ -20,8 +20,6 @@
     <link rel="manifest" href="../manifest.json">
     <meta name="theme-color" content="#006400">
 
-
-
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5656416032906373"
         crossorigin="anonymous"></script>
@@ -161,7 +159,7 @@
                 "@id": "https://imadtbn.github.io/dz_portal/sectors/cnr.html#itemlist"
             },
             "datePublished": "2026-08-15T07:56:50+00:00",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-31",
             "keywords": [
                 "الصندوق الوطني للتقاعد CNR",
                 "فضاء المتقاعد CNR",
@@ -169,6 +167,9 @@
                 "تاريخ صب المعاش",
                 "حساب المعاش",
                 "تثمين المعاش",
+                "pension de retraite",
+                "pension",
+                "retraite",
                 "خدمات المتقاعدين الجزائر",
                 "فضاء أرباب العمل CNR"
             ]
@@ -346,6 +347,17 @@
                         "description": "تحميل تطبيق الحساب الفردي للأجير",
                         "alternateName": "Application Compte individuel salarié (CIS)"
                     }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 14,
+                    "item": {
+                        "@type": "Service",
+                        "name": "حاسبة معاش التقاعد في الجزائر",
+                        "url": "https://imadtbn.github.io/tools-dz/tools/retirement-calculator.html",
+                        "description": "حاسبة معاش التقاعد في الجزائر 2026- قدّر معاشك التقاعدي بإدخال الأجر المرجعي وعدد سنوات العمل المعتمدة، وفق قاعدة 2.5% لكل سنة.",
+                        "alternateName": "Calculateur de pension de retraite en Algérie"
+                    }
                 }
             ]
         },
@@ -382,10 +394,6 @@
 </head>
 
 <body>
-
-
-
-
     <!-- Header -->
     <header class="header">
         <div class="header-content">
@@ -467,7 +475,6 @@
     <!-- Quick Links -->
     <div class="quick-links">
         <div class="quick-links-content">
-
             <a href="#cnr" class="quick-link">
                 <i class="fas fa-person-cane"></i>
                 <span>CNR الجزائر | خدمات التقاعد والضمان الاجتماعي</span>
@@ -485,12 +492,12 @@
 
             <a href="#cnas" class="quick-link active">
                 <i class="fas fa-building-columns"></i>
-                <span>الصندوق الوطني للضمان الاجتماعي للعمال الأجراء</span>
+                <span>ص و ض للعمال الاجراء</span>
             </a>
 
             <a href="#casnos" class="quick-link">
                 <i class="fas fa-user-tie"></i>
-                <span>الصندوق الوطني للضمان الاجتماعي لغير الأجراء</span>
+                <span>ص و ض لغير الأجراء</span>
             </a>
 
             <a href="#application" class="quick-link">
@@ -508,37 +515,42 @@
             <div class="sidebar-card">
                 <h3 class="sidebar-title">التنقل السريع</h3>
                 <ul class="sidebar-menu">
-
-                    <a href="#cnr" class="quick-link">
-                        <i class="fas fa-person-cane"></i>
-                        <span>CNR الجزائر | خدمات التقاعد والضمان الاجتماعي</span>
-                    </a>
-
-                    <a href="#patron" class="quick-link">
-                        <i class="fas fa-user-tie"></i>
-                        <span>فضاء أرباب العمل</span>
-                    </a>
-
-                    <a href="#employee" class="quick-link">
-                        <i class="fas fa-user"></i>
-                        <span>فضاء العامل الأجير</span>
-                    </a>
-
-                    <a href="#cnas" class="quick-link active">
-                        <i class="fas fa-building-columns"></i>
-                        <span>ص و ض للعمال الاجراء</span>
-                    </a>
-
-                    <a href="#casnos" class="quick-link">
-                        <i class="fas fa-user-tie"></i>
-                        <span>ص و ض لغير الأجراء</span>
-                    </a>
-
-                    <a href="#application" class="quick-link">
-                        <i class="fas fa-mobile-alt"></i>
-                        <span>تطبيقات</span>
-                    </a>
-
+                    <li>
+                        <a href="#cnr" class="quick-link">
+                            <i class="fas fa-person-cane"></i>
+                            <span>CNR الجزائر | خدمات التقاعد والضمان الاجتماعي</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#patron" class="quick-link">
+                            <i class="fas fa-user-tie"></i>
+                            <span>فضاء أرباب العمل</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#employee" class="quick-link">
+                            <i class="fas fa-user"></i>
+                            <span>فضاء العامل الأجير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#cnas" class="quick-link active">
+                            <i class="fas fa-building-columns"></i>
+                            <span>الصندوق الوطني للضمان الاجتماعي للعمال الأجراء</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#casnos" class="quick-link">
+                            <i class="fas fa-user-tie"></i>
+                            <span>الصندوق الوطني للضمان الاجتماعي لغير الأجراء</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#application" class="quick-link">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>تطبيقات</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
 
@@ -564,8 +576,6 @@
 
         <!-- Content -->
         <main class="content-area">
-
-
 
             <!-- Exam Banner -->
             <div class="exam-banner">
@@ -662,6 +672,21 @@
                                 style="display:block;font-size:.82em;opacity:.82;margin-top:.2rem">Revalorisation de la
                                 pension</span>
                             <p>تثمين المعاش</p>
+                        </div>
+                        <i class="fas fa-chevron-left service-arrow"></i>
+                    </a>
+
+                    <a href="https://imadtbn.github.io/tools-dz/tools/retirement-calculator.html" target="_blank"
+                        class="service-item">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="service-info">
+                            <h4>حاسبة معاش التقاعد (تقديري)</h4><span class="service-name-fr" lang="fr" dir="ltr"
+                                style="display:block;font-size:.82em;opacity:.82;margin-top:.2rem">Calculateur de
+                                pension de retraite en Algérie</span>
+                            <p>قدّر معاشك التقاعدي بإدخال الأجر المرجعي وعدد سنوات العمل المعتمدة، وفق قاعدة 2.5% لكل
+                                سنة. (حاسبة تقديرية وليست دقيقة)</p>
                         </div>
                         <i class="fas fa-chevron-left service-arrow"></i>
                     </a>
@@ -1091,7 +1116,7 @@
                 <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
                     <p style="color: var(--gray-300); font-size: 0.9rem;">
                         <i class="fas fa-code" style="color: var(--gold); margin-left: 0.5rem;"></i> آخر تحديث <span
-                            class="heart">:</span> في 2026/12/24
+                            class="heart">:</span> في 2026/12/31
                     </p>
                 </div>
             </div>
