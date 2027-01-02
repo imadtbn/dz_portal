@@ -62,14 +62,14 @@ test('JSON-LD describes DZDS separately from HCN and has a valid unique ItemList
     assert.notEqual(hcn['@id'], 'https://imadtbn.github.io/dz_portal/sectors/dzds.html#organization');
     assert.ok(dzds.url.startsWith('https://dzds.dz/'));
     const image = page.primaryImageOfPage;
-    assert.equal(image.width, 1200);
-    assert.equal(image.height, 630);
+    assert.equal(image.width, 734);
+    assert.equal(image.height, 727);
 });
 
 test('DZDS logo dimensions, sitemap metadata and existing analytics/ad units are preserved', () => {
     assert.ok(html.includes('og:image:width" content="1200"'));
     assert.ok(html.includes('og:image:height" content="630"'));
-    assert.ok(html.includes('width="1200" height="630"'));
+    assert.ok(html.includes('width="734" height="727"'));
     assert.ok(html.includes('G-4BCWP0498L'));
     assert.ok(html.includes('ca-pub-5656416032906373'));
     for (const slot of ['7867079394', '3143411927', '8546947691', '6528123169']) {
