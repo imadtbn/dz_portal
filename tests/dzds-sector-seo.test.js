@@ -37,7 +37,7 @@ test('Open Graph and Twitter metadata are complete and consistent', () => {
     assert.equal(get('og:image'), get('twitter:image'));
     assert.equal(get('og:type'), 'website');
     assert.equal(get('twitter:card'), 'summary_large_image');
-    assert.ok(get('og:image').endsWith('/assets/images/dzds.png'));
+    assert.equal(get('og:image'), 'https://imadtbn.github.io/dz_portal/assets/images/og/og-dzds-2027.webp');
     for (const key of ['og:title', 'og:description', 'og:type', 'og:url', 'og:image', 'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) {
         const count = (html.match(new RegExp('<meta (?:property|name)="' + key + '"', 'g')) || []).length;
         assert.equal(count, 1, 'duplicate or missing metadata key: ' + key);
@@ -62,14 +62,14 @@ test('JSON-LD describes DZDS separately from HCN and has a valid unique ItemList
     assert.notEqual(hcn['@id'], 'https://imadtbn.github.io/dz_portal/sectors/dzds.html#organization');
     assert.ok(dzds.url.startsWith('https://dzds.dz/'));
     const image = page.primaryImageOfPage;
-    assert.equal(image.width, 734);
-    assert.equal(image.height, 727);
+    assert.equal(image.width, 1200);
+    assert.equal(image.height, 630);
 });
 
 test('DZDS logo dimensions, sitemap metadata and existing analytics/ad units are preserved', () => {
-    assert.ok(html.includes('og:image:width" content="734"'));
-    assert.ok(html.includes('og:image:height" content="727"'));
-    assert.ok(html.includes('width="734" height="727"'));
+    assert.ok(html.includes('og:image:width" content="1200"'));
+    assert.ok(html.includes('og:image:height" content="630"'));
+    assert.ok(html.includes('width="1200" height="630"'));
     assert.ok(html.includes('G-4BCWP0498L'));
     assert.ok(html.includes('ca-pub-5656416032906373'));
     for (const slot of ['7867079394', '3143411927', '8546947691', '6528123169']) {
