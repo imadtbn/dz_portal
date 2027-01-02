@@ -39,7 +39,7 @@ test('VideoObject upload date and Facebook embed URL match the actual player', (
     assert.equal(page.mainEntity['@id'], video['@id']);
     assert.equal(video.thumbnailUrl[0], 'https://imadtbn.github.io/dz_portal/assets/images/anpdp.png');
     assert.equal(video.contentUrl, undefined);
-    assert.ok(html.includes('src="' + embedUrl + '"'), 'iframe source should match VideoObject.embedUrl');
+    assert.ok(html.includes('src="' + embedUrl.replace(/&/g, '&amp;') + '"'), 'iframe source should match VideoObject.embedUrl');
 });
 
 test('OTP guide contains practical safety steps and official sources', () => {

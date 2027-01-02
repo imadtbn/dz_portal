@@ -2847,4 +2847,48 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/istimarat.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/pages/video/carte-business-cashless.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/og/og-business-cashless.jpg</video:thumbnail_loc>
+      <video:title>كيفية طلب بطاقة BUSINESS-CASHLESS عبر E-CCP | بريد الجزائر</video:title>
+      <video:description>شرح مرئي لطريقة طلب بطاقة BUSINESS-CASHLESS المخصصة للمهنيين عبر فضاء E-CCP لبريد الجزائر.</video:description>
+      <video:publication_date>2026-12-30</video:publication_date>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1783464869964605&amp;show_text=false</video:player_loc>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/pages/video/plateforme-onta.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://imadtbn.github.io/dz_portal/assets/images/og/madr-og.webp</video:thumbnail_loc>
+      <video:title>شرح منصة ONTA: إيداع ملف استصلاح الأراضي في إطار الامتياز</video:title>
+      <video:description>شرح مرئي لطريقة إيداع ملف استصلاح الأراضي الفلاحية في إطار الامتياز عبر منصة الديوان الوطني للأراضي الفلاحية ONTA.</video:description>
+      <video:publication_date>2027-01-01</video:publication_date>
+      <video:player_loc allow_embed="yes">https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/2110441906155125&amp;show_text=false</video:player_loc>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/sntf-trip.html?trip=oran-relizane</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://imadtbn.github.io/dz_portal/sectors/sntf-trip.html?trip=sntf-oran-relizane</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

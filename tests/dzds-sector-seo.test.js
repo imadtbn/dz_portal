@@ -16,7 +16,7 @@ function metadata() {
 }
 
 test('DZDS sector page has unique, focused Arabic SEO metadata', () => {
-    assert.ok(html.includes('<title>البوابة الوطنية للخدمات الرقمية DZDS في الجزائر | دليل الخدمات</title>'));
+    assert.ok(html.includes('<title>البوابة الوطنية للخدمات الرقمية DZDS في الجزائر | الخدمات</title>'));
     assert.match(html, /<meta name="description" content="[^"]{110,160}">/);
     assert.ok(html.includes('<link rel="canonical" href="' + PAGE_URL + '">'));
     assert.ok(html.includes('<meta name="robots" content="index, follow'));
@@ -37,7 +37,7 @@ test('Open Graph and Twitter metadata are complete and consistent', () => {
     assert.equal(get('og:image'), get('twitter:image'));
     assert.equal(get('og:type'), 'website');
     assert.equal(get('twitter:card'), 'summary_large_image');
-    assert.ok(get('og:image').endsWith('/assets/images/dzds.png'));
+    assert.equal(get('og:image'), 'https://imadtbn.github.io/dz_portal/assets/images/og/og-dzds-2027.webp');
     for (const key of ['og:title', 'og:description', 'og:type', 'og:url', 'og:image', 'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) {
         const count = (html.match(new RegExp('<meta (?:property|name)="' + key + '"', 'g')) || []).length;
         assert.equal(count, 1, 'duplicate or missing metadata key: ' + key);
@@ -67,8 +67,8 @@ test('JSON-LD describes DZDS separately from HCN and has a valid unique ItemList
 });
 
 test('DZDS logo dimensions, sitemap metadata and existing analytics/ad units are preserved', () => {
-    assert.ok(html.includes('og:image:width" content="734"'));
-    assert.ok(html.includes('og:image:height" content="727"'));
+    assert.ok(html.includes('og:image:width" content="1200"'));
+    assert.ok(html.includes('og:image:height" content="630"'));
     assert.ok(html.includes('width="734" height="727"'));
     assert.ok(html.includes('G-4BCWP0498L'));
     assert.ok(html.includes('ca-pub-5656416032906373'));

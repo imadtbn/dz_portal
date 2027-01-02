@@ -69,6 +69,6 @@ test('Facebook video metadata is consistent on the dedicated watch page', () => 
     assert.ok(video, 'Dedicated watch page must include VideoObject structured data.');
     assert.equal(video.embedUrl, iframeSrc, 'embedUrl must match the actual Facebook iframe player URL.');
     assert.equal(video.uploadDate, '2026-12-17T21:28:00+01:00');
-    assert.deepEqual(video.thumbnailUrl, ['https://imadtbn.github.io/dz_portal/assets/images/og-e-declaration.webp']);
+    assert.deepEqual(video.thumbnailUrl, ['https://imadtbn.github.io/dz_portal/assets/images/og/og-e-declaration.webp']);
     assert.equal('contentUrl' in video, false, 'Do not retain a stale or non-owned YouTube content URL.');
 });
