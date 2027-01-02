@@ -31,7 +31,7 @@ test('primary Facebook video embed and VideoObject use the same reel', () => {
     assert.ok(video.contentUrl.includes('1154574480871310'));
     assert.ok(video.embedUrl.includes('1154574480871310'));
     assert.equal(video.mainEntityOfPage['@id'], URL + '#webpage');
-    assert.ok(video.thumbnailUrl[0].endsWith('/assets/images/dzds.png'));
+    assert.equal(video.thumbnailUrl[0], 'https://imadtbn.github.io/dz_portal/assets/images/og/og-dzds-2027.webp');
 });
 
 test('guide navigation anchors resolve and obsolete Awlyaa-only copy is absent', () => {
