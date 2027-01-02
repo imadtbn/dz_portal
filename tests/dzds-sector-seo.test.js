@@ -16,7 +16,7 @@ function metadata() {
 }
 
 test('DZDS sector page has unique, focused Arabic SEO metadata', () => {
-    assert.ok(html.includes('<title>البوابة الوطنية للخدمات الرقمية DZDS في الجزائر | دليل الخدمات</title>'));
+    assert.ok(html.includes('<title>البوابة الوطنية للخدمات الرقمية DZDS في الجزائر | الخدمات</title>'));
     assert.match(html, /<meta name="description" content="[^"]{110,160}">/);
     assert.ok(html.includes('<link rel="canonical" href="' + PAGE_URL + '">'));
     assert.ok(html.includes('<meta name="robots" content="index, follow'));
