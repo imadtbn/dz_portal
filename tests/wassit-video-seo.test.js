@@ -98,7 +98,7 @@ test('video library includes Wassit with matching visible card and structured li
     assert.equal((hub.match(/<article class="video-index-card">/g) || []).length, 19);
     const mediaLinks = [...hub.matchAll(/class="(?:video-index-featured-media|video-index-card-media)" href="([^"]+)"/g)].map(match => match[1]);
     assert.equal(mediaLinks.length, 20);
-    assert.equal(new Set(mediaLinks).size, 18);
+    assert.equal(new Set(mediaLinks).size, 20);
     assert.ok(hub.includes('<strong data-video-count aria-live="polite">20</strong>'));
 });
 
