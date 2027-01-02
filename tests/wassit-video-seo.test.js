@@ -92,14 +92,14 @@ test('video library includes Wassit with matching visible card and structured li
     const match = hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(match);
     const list = JSON.parse(match[1])['@graph'].find(node => node['@type'] === 'ItemList');
-    assert.equal(list.numberOfItems, 18);
-    assert.equal(list.itemListElement.length, 18);
+    assert.equal(list.numberOfItems, 20);
+    assert.equal(list.itemListElement.length, 20);
     assert.ok(list.itemListElement.some(item => item.url === PAGE_URL));
-    assert.equal((hub.match(/<article class="video-index-card">/g) || []).length, 17);
+    assert.equal((hub.match(/<article class="video-index-card">/g) || []).length, 19);
     const mediaLinks = [...hub.matchAll(/class="(?:video-index-featured-media|video-index-card-media)" href="([^"]+)"/g)].map(match => match[1]);
-    assert.equal(mediaLinks.length, 18);
+    assert.equal(mediaLinks.length, 20);
     assert.equal(new Set(mediaLinks).size, 18);
-    assert.ok(hub.includes('<strong data-video-count aria-live="polite">18</strong>'));
+    assert.ok(hub.includes('<strong data-video-count aria-live="polite">20</strong>'));
 });
 
 test('video sitemap matches VideoObject and rebuild logic refreshes stale metadata', () => {
